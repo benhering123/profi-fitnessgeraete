@@ -1,0 +1,493 @@
+/* profi-fitnessgeraete.de: measurement-sheet world.
+   Ground: cool security paper with a millimetre grid. Ink: blue-black.
+   One accent: stamp violet, used for marks and interaction only. */
+
+:root {
+  --ground: #dde4e1;
+  --grid: rgba(15, 27, 42, 0.055);
+  --sheet: #f3f6f4;
+  --ink: #0f1b2a;
+  --ink-2: #3a4a57;
+  --rule: #0f1b2a;
+  --hair: #a9b6b3;
+  --violet: #5a2d82;
+  --violet-tint: #e7deef;
+  --on-ink: #eef2f0;
+  --on-ink-2: #b9c6c3;
+
+  --sans: var(--font-plex), "Helvetica Neue", Arial, sans-serif;
+  --mono: var(--font-martian), ui-monospace, "SF Mono", Menlo, monospace;
+
+  --pad: clamp(16px, 3.2vw, 40px);
+  --measure: 68ch;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--ink-2) var(--ground);
+  color-scheme: light;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(90, 45, 130, 0.15);
+}
+
+body {
+  margin: 0;
+  background-color: var(--ground);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 8px 8px;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--violet);
+  color: var(--on-ink);
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  color: var(--violet);
+}
+
+:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+}
+
+.skip:focus {
+  left: 16px;
+  top: 16px;
+  z-index: 10;
+  background: var(--sheet);
+  padding: 8px 12px;
+  border: 1px solid var(--ink);
+}
+
+/* ---------- Sheet ---------- */
+
+.sheet {
+  max-width: 1120px;
+  margin: clamp(0px, 4vw, 48px) auto;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  box-shadow: 0 18px 40px -24px rgba(15, 27, 42, 0.35);
+}
+
+/* ---------- Issuer block ---------- */
+
+.issuer {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  align-items: end;
+  gap: 12px 40px;
+  padding: var(--pad);
+  border-bottom: 2px solid var(--rule);
+}
+
+.wordmark {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.wordmark:hover {
+  color: var(--ink);
+}
+
+.wordmark__name {
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 1rem + 2.2vw, 2.25rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+/* Dimension line under the wordmark: tick, line, label, line, tick. */
+.wordmark__dim {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 12px;
+  position: relative;
+  padding: 0 1px;
+}
+
+.wordmark__dim::before,
+.wordmark__dim::after {
+  content: "";
+  width: 1px;
+  height: 12px;
+  background: var(--violet);
+}
+
+.wordmark__line {
+  flex: 1;
+  height: 1px;
+  background: var(--violet);
+  transform-origin: center;
+  animation: dimension 900ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both;
+}
+
+.wordmark__line:first-of-type {
+  transform-origin: right center;
+}
+
+.wordmark__line:last-of-type {
+  transform-origin: left center;
+}
+
+.wordmark__tld {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--violet);
+}
+
+@keyframes dimension {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark__line {
+    animation: none;
+  }
+}
+
+.issuer__scope {
+  margin: 0;
+  max-width: 44ch;
+  justify-self: end;
+  text-align: right;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+/* ---------- Nav as a row of field cells ---------- */
+
+.fields ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--rule);
+}
+
+.fields li + li {
+  border-left: 1px solid var(--hair);
+}
+
+.fields a {
+  display: block;
+  padding: 12px var(--pad);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  min-height: 44px;
+}
+
+.fields a:hover {
+  background: var(--violet-tint);
+  color: var(--ink);
+}
+
+/* ---------- Lead panel (H1 printed inverted) ---------- */
+
+.lead {
+  margin: 0;
+  padding: clamp(28px, 6vw, 72px) var(--pad) clamp(24px, 4vw, 44px);
+  background: var(--ink);
+  color: var(--on-ink);
+  font-weight: 800;
+  font-size: clamp(2.125rem, 1.2rem + 4.4vw, 4.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+/* ---------- Byline: three labelled cells ---------- */
+
+.byline {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2.4fr);
+  border-bottom: 1px solid var(--rule);
+}
+
+.cell {
+  padding: 10px var(--pad) 12px;
+  min-width: 0;
+}
+
+.cell + .cell {
+  border-left: 1px solid var(--hair);
+}
+
+.cell dt {
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.cell dd {
+  margin: 2px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.cell time {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+}
+
+/* ---------- Body copy ---------- */
+
+.body {
+  padding: clamp(28px, 4vw, 48px) var(--pad) 8px;
+}
+
+.body p {
+  max-width: var(--measure);
+  margin: 0 0 1em;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  text-wrap: pretty;
+}
+
+.block {
+  padding: clamp(28px, 4vw, 48px) var(--pad) clamp(28px, 4vw, 48px);
+}
+
+.block + .block {
+  border-top: 1px solid var(--hair);
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-weight: 750;
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.note {
+  margin: 0 0 16px;
+  max-width: var(--measure);
+  color: var(--ink-2);
+}
+
+/* ---------- Data grid ---------- */
+
+.grid {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 2px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.grid caption {
+  caption-side: top;
+  text-align: left;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--violet);
+  padding-bottom: 6px;
+}
+
+.grid th,
+.grid td {
+  text-align: left;
+  vertical-align: top;
+  padding: 12px 16px 12px 0;
+  border-bottom: 1px solid var(--hair);
+}
+
+.grid thead th {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  padding-top: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.grid tbody th {
+  font-weight: 700;
+  width: 30%;
+}
+
+.grid tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.grid .value {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+}
+
+/* Status is a mark, not a hue. */
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.mark::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--violet);
+}
+
+.mark--done::before {
+  background: var(--violet);
+}
+
+/* ---------- Footer: validation block ---------- */
+
+.validation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 32px;
+  padding: 16px var(--pad) 20px;
+  border-top: 2px solid var(--rule);
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+
+.validation__disclosure {
+  margin: 0;
+}
+
+.validation__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 24px;
+}
+
+.validation__links a {
+  display: inline-block;
+  padding: 10px 0;
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 760px) {
+  .issuer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .issuer__scope {
+    justify-self: start;
+    text-align: left;
+  }
+
+  .fields ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fields li:nth-child(3) {
+    border-left: 0;
+  }
+
+  .fields li:nth-child(n + 3) {
+    border-top: 1px solid var(--hair);
+  }
+
+  .byline {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .cell--wide {
+    grid-column: 1 / -1;
+    border-left: 0 !important;
+    border-top: 1px solid var(--hair);
+  }
+
+  .grid thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .grid tr {
+    display: block;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--hair);
+  }
+
+  .grid tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .grid th,
+  .grid td {
+    display: grid;
+    grid-template-columns: 9.5em minmax(0, 1fr);
+    gap: 12px;
+    width: auto !important;
+    padding: 4px 0;
+    border: 0;
+  }
+
+  .grid tbody th::before,
+  .grid td::before {
+    content: attr(data-label);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--ink-2);
+    padding-top: 0.25em;
+  }
+}
+
+@media (max-width: 400px) {
+  .grid th,
+  .grid td {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
