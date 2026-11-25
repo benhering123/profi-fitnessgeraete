@@ -6,3 +6,11 @@ out
 *.tsbuildinfo
 next-env.d.ts
 .impeccable/
+
+# Internal planning, kept out of the public repo (Ben, 2026-11-25)
+docs/
+HANDOFF.md
+PRODUCT.md
+.claude/
+.impeccable/
+.playwright-mcp/
