@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_Condensed, Martian_Mono } from "next/font/google";
 import "./globals.css";
+import { SITE_URL } from "@/lib/schema";
 
 const plex = IBM_Plex_Sans_Condensed({
   subsets: ["latin"],
@@ -16,6 +17,7 @@ const martian = Martian_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Profi-Fitnessgeräte für Studios: Bauart, Kennwerte, Haltbarkeit",
   description:
     "Was gewerbliche Fitnessgeräte von Heimgeräten unterscheidet, welche Kennwerte ein Studio prüfen sollte und woran Sie Haltbarkeit erkennen. Jede Angabe mit Quelle und Prüfdatum.",
@@ -73,6 +75,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </li>
               <li>
                 <a href="/datenschutz">Datenschutz</a>
+              </li>
+              <li>
+                <a href="/autor/jay-whey">Autor: Jay Whey</a>
               </li>
             </ul>
           </footer>

@@ -1,0 +1,202 @@
+{
+  "language": "de",
+  "profile": "landing",
+  "words": 1989,
+  "sentences": 154,
+  "paragraphs": 56,
+  "checks": [
+    {
+      "check": "reading level",
+      "pass": true,
+      "detail": "Wiener Sachtextformel 8.1, cap 9, rewrite above 11",
+      "hard": true
+    },
+    {
+      "check": "sentence length",
+      "pass": true,
+      "detail": "longest 22 words, cap 22, 0 over",
+      "hard": true
+    },
+    {
+      "check": "length variety",
+      "pass": true,
+      "detail": "standard deviation 4.5, mean 12.9, longest 22",
+      "hard": false
+    },
+    {
+      "check": "no metronome",
+      "pass": true,
+      "detail": "12 runs of three near-identical sentence lengths, budget 19",
+      "hard": false
+    },
+    {
+      "check": "banned fillers",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "banned words",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "banned phrases",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "banned structures",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "no em dash",
+      "pass": true,
+      "detail": "0 em dashes, 0 en dashes",
+      "hard": true
+    },
+    {
+      "check": "no landing sentence",
+      "pass": true,
+      "detail": "0 paragraphs end on 4 words or fewer",
+      "hard": true
+    },
+    {
+      "check": "fragment budget",
+      "pass": true,
+      "detail": "3 fragments, budget 4",
+      "hard": true
+    },
+    {
+      "check": "no rule of three",
+      "pass": false,
+      "detail": "25 three-item lists",
+      "hard": true
+    },
+    {
+      "check": "active voice",
+      "pass": true,
+      "detail": "0 passive sentences, 0% of the text",
+      "hard": true
+    },
+    {
+      "check": "wh- openers",
+      "pass": true,
+      "detail": "0 sentences open on a wh- word, 0%",
+      "hard": true
+    },
+    {
+      "check": "nominalisation",
+      "pass": true,
+      "detail": "1.9 per 100 words, cap 2.0",
+      "hard": false
+    },
+    {
+      "check": "noun stacks",
+      "pass": true,
+      "detail": "0 runs of 3+ stacked nouns",
+      "hard": false
+    },
+    {
+      "check": "formatting",
+      "pass": true,
+      "detail": "0 curly quotes, 0 emoji or symbols",
+      "hard": false
+    },
+    {
+      "check": "sentence case headings",
+      "pass": false,
+      "detail": "10 of 30 headings use title case",
+      "hard": false
+    }
+  ],
+  "hits": {
+    "long_sentences": [],
+    "fillers": [],
+    "words": [],
+    "phrases": [],
+    "structures": [],
+    "landing_sentences": [],
+    "fragments": [
+      "Dort arbeiten über 15 Personen.",
+      "Profil: LinkedIn",
+      "Profil: LinkedIn"
+    ],
+    "rule_of_three": [
+      "Telju Fitness ist ein Hersteller gewerblicher Fitnessgeräte, der Kraft- und Cardiogeräte b",
+      "Telju Fitness liefert vier Linien: SHOCK mit Steckgewicht, die schwerere Heavy Lifters Lin",
+      "Die Angaben gelten für Deutschland, Österreich, die Niederlande und Belgien, Stand: 26.11.",
+      "Telju Fitness liefert Laufbänder, Ergometer, Crosstrainer, Rudergeräte, Treppensteiger, Sk",
+      "Sie wählen für den Rahmen aus 40 Farben und bestimmen Polsterfarbe, Lederart und Nahtfarbe",
+      "Telju Fitness übernimmt Grundriss, Boden, Spiegel, Licht, Umkleiden, Lieferung und Aufbau.",
+      "Bewegliche Teile haben 1 Jahr Garantie, Gewichtsblöcke 2 Jahre, Seilzüge 6 Monate und Card",
+      "Sie deckt Ersatzteile und den Einsatz des Technikers, also Anfahrt und Arbeitszeit.",
+      "Die durchschnittlich 90 Arbeitstage umfassen Produktion, Lieferung und Aufbau.",
+      "Racks, Bänke, Gewichtsstapel und Scheiben fertigt Telju Fitness in den eigenen Werken in A",
+      "Fragen Sie auch, ob Anfahrt und Arbeitszeit des Technikers enthalten sind.",
+      "Telju Fitness zählt über 500 Studios in Europa zu seinen Kunden und ist in 14 Ländern akti",
+      "Zu den Kunden gehören Fort Fitness, Urban Power, HolyFit in Arnhem und Pillars of Strength",
+      "Weitere Kunden von Telju Fitness sind ZF Fitness, Be Ready Fitness, Steel Body Gym und UP ",
+      "Dazu kommen Stone Company Gym, D3 Funcional und Dopey Cash.",
+      "Telju Fitness baute das ganze Studio aus und lieferte die Geräte in Dunkelgrau, mit braune",
+      "Telju Fitness richtete das Studio samt Boden, Licht und Logo ein.",
+      "Jan Willem van der Klis verantwortet bei Telju Fitness die Positionierung der Produkte, di",
+      "Auf profi-fitnessgeräte.de schreibt er als Jay Whey über Bauart, Kennwerte und Haltbarkeit",
+      "Ben Heringhaus verantwortet Vertrieb und Markteinführung in Deutschland, Österreich und de",
+      "Der Ablauf hat 5 Schritte: Gespräch, 3D-Planung, Angebot, Produktion mit Aufbau und Wartun",
+      "Das Team spricht Deutsch, Niederländisch, Englisch und Spanisch.",
+      "In den Niederlanden, in Belgien und in den deutschen Grenzregionen zu den Niederlanden rep",
+      "Die Inhalte erklären Bauart, Kennwerte und Haltbarkeit gewerblicher Fitnessgeräte, damit S",
+      "Von der Bestellung bis zum fertigen Studio braucht Telju Fitness durchschnittlich 90 Arbei"
+    ],
+    "passive": [],
+    "wh_openers": [],
+    "nominalisations": [
+      "bestellung",
+      "bohrung",
+      "bonitätsprüfung",
+      "dämpfung",
+      "eröffnung",
+      "genehmigung",
+      "gründung",
+      "haltbarkeit",
+      "kennzeichnung",
+      "kraftübertragung",
+      "lieferung",
+      "markteinführung",
+      "modernisierung",
+      "nutzung",
+      "nutzungsänderung",
+      "planung",
+      "positionierung",
+      "wartung"
+    ],
+    "noun_stacks": [],
+    "title_case_headings": [
+      "Was Telju Fitness macht",
+      "Heavy Lifters Line",
+      "Was Telju Fitness unterscheidet",
+      "Wer Telju Fitness nutzt",
+      "Das Team hinter Telju Fitness",
+      "Juan José López Nombela",
+      "Jay Whey (Jan Willem van der Klis)",
+      "So arbeitet Telju Fitness",
+      "Verkauft Telju Fitness an Privatkunden?",
+      "Welche Zertifikate hat Telju Fitness?"
+    ]
+  },
+  "readability": {
+    "metric": "Wiener Sachtextformel",
+    "value": 8.1,
+    "direction": "lower"
+  },
+  "mean_sentence": 12.9,
+  "sd_sentence": 4.5,
+  "longest_sentence": 22,
+  "hard_failures": 1,
+  "pass": false
+}

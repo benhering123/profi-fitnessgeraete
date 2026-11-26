@@ -10,7 +10,7 @@ export function Byline({ author, date }: BylineProps) {
     <dl className="byline">
       <div className="cell">
         <dt>Autor</dt>
-        <dd>{author}</dd>
+        <dd>{author === "Jay Whey" ? <a href="/autor/jay-whey">{author}</a> : author}</dd>
       </div>
       <div className="cell">
         <dt>Stand</dt>

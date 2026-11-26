@@ -10,7 +10,7 @@ export default function Home() {
   return (
     <article>
       <h1 className="lead">Profi-Fitnessgeräte für Studios: Bauart, Kennwerte, Haltbarkeit</h1>
-      <Byline author="[Autor folgt]" date="2026-11-25" />
+      <Byline author="Jay Whey" date="2026-11-25" />
 
       <div className="body">
         <p>

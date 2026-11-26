@@ -1,0 +1,34 @@
+## about: ueber-uns.html
+PASS  exactly one H1
+PASS  no skipped heading levels  [1, 2, 3, 3, 3, 3, 3, 3, 3, 3, 2, 3, 3, 3, 3, 3, 2, 2, 3, 3, 3, 3, 2, 3, 2, 2, 3, 3, 3, 3, 3]
+PASS  JSON-LD parses  types=['Organization', 'Person', 'FAQPage', 'BreadcrumbList']
+PASS  facts <dl> has 16 rows  rows=16, dt=16
+PASS  facts labels exact and in order  ['Firmenname', 'Typ', 'Gegründet', 'Gründer', 'Hauptsitz', 'Website', 'Kernangebot', 'Preise', 'Vertragsbedingungen', 'Leistungen', 'Kommunikation', 'Bekannte Kunden', 'Kunden', 'Projekte', 'Wettbewerber', 'Social']
+PASS  8-section H2 order  ['Was Telju Fitness macht', 'Was Telju Fitness unterscheidet', 'Wer Telju Fitness nutzt', 'Das Team hinter Telju Fitness', 'So arbeitet Telju Fitness', 'Fakten auf einen Blick', 'Häufige Fragen']
+PASS  service H3s in order  ['SHOCK', 'Heavy Lifters Line', 'PEAK', 'Cardio', 'Individualisierung', '3D-Planung', 'Komplettausbau', 'Leasing']
+PASS  value-prop sentence shape  Telju Fitness ist ein Hersteller gewerblicher Fitnessgeräte, der Kraft- und Cardiogeräte baut und aufstellt für neue Fitnessstudios mit 300 bis 800 m².
+PASS  FAQPage: mainEntity Question+acceptedAnswer.text
+PASS  FAQ answers visible on page
+PASS  Organization: name, url, address, sameAs
+PASS  Person: name, url, sameAs (3), worksFor
+PASS  BreadcrumbList: ListItem position/name/item
+PASS  banned term absent: 20957
+PASS  banned term absent: EN 957
+PASS  banned term absent: Klasse S
+PASS  banned term absent: Home-Gym
+PASS  banned term absent: Homegym
+
+## author: jay-whey.html
+PASS  exactly one H1
+PASS  no skipped heading levels  [1, 2, 2]
+PASS  JSON-LD parses  types=['Person', 'Organization', 'BreadcrumbList']
+PASS  Organization: name, url, address, sameAs
+PASS  Person: name, url, sameAs (3), worksFor
+PASS  BreadcrumbList: ListItem position/name/item
+PASS  banned term absent: 20957
+PASS  banned term absent: EN 957
+PASS  banned term absent: Klasse S
+PASS  banned term absent: Home-Gym
+PASS  banned term absent: Homegym
+
+RESULT: PASS

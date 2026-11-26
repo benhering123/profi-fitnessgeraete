@@ -1,0 +1,28 @@
+
+  DE  |  landing  |  164 words, 15 sentences, 5 paragraphs
+  Wiener Sachtextformel: 8.6
+  sentences: mean 10.9, spread 5.9, longest 22
+
+  pass  reading level           Wiener Sachtextformel 8.6, cap 9, rewrite above 11
+  pass  sentence length         longest 22 words, cap 22, 0 over
+  pass  length variety          standard deviation 5.9, mean 10.9, longest 22
+  pass  no metronome            0 runs of three near-identical sentence lengths, budget 1
+  pass  banned fillers          0 hits
+  pass  banned words            0 hits
+  pass  banned phrases          0 hits
+  pass  banned structures       0 hits
+  pass  no em dash              0 em dashes, 0 en dashes
+  pass  no landing sentence     0 paragraphs end on 4 words or fewer
+  pass  fragment budget         1 fragments, budget 1
+  FAIL  no rule of three        1 three-item lists
+  pass  active voice            0 passive sentences, 0% of the text
+  pass  wh- openers             0 sentences open on a wh- word, 0%
+  pass  nominalisation          1.8 per 100 words, cap 2.0
+  pass  noun stacks             0 runs of 3+ stacked nouns
+  pass  formatting              0 curly quotes, 0 emoji or symbols
+  pass  sentence case headings  0 of 2 headings use title case
+
+    rule of three: Auf profi-fitnessgeräte.de erklärt Jay Whey Bauart, Kennwerte und Haltbarkeit gewerblicher
+
+  FAIL, 1 hard failures
+
