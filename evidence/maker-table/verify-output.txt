@@ -1,0 +1,10 @@
+cards: 11
+first card: telju-fitness
+telju label: True
+external links: 692, telju.de followed: 65, problems: []
+schema: [('BreadcrumbList', None)]
+schema: [('ItemList', 11)]
+table cells: 99 | each has source link or Nicht angegeben: True
+Korrektur links (GitHub file): 11
+mailto info@telju.de: True
+375px (Playwright, 26.11.2026): documentElement.scrollWidth 375 = innerWidth 375; 11 cards; the table scrolls inside its own region

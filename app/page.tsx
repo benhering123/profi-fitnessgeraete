@@ -22,6 +22,10 @@ export default function Home() {
           Jeder Wert nennt seine Quelle und das Datum, an dem wir ihn geprüft haben. Fehlt eine Angabe des
           Herstellers, steht dort „nicht angegeben“.
         </p>
+        <p>
+          Die Kennwerte der elf verglichenen Hersteller stehen unter{" "}
+          <a href="/profi-fitnessgeraete">Profi-Fitnessgeräte im Vergleich</a>.
+        </p>
       </div>
 
       <section aria-labelledby="inhalt-titel" className="block">
