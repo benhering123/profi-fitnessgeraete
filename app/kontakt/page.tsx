@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Byline } from "../_components/byline";
 import { ContactForm } from "@/components/ContactForm";
+import { breadcrumbs, graph, organization } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Anfrage zu Kennwerten | Kontakt",
@@ -72,6 +73,7 @@ const styles = `
 export default function KontaktPage() {
   return (
     <article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: graph(breadcrumbs([{ name: "Startseite", path: "/" }, { name: "Kontakt", path: "/kontakt" }])) }} />
       <style>{styles}</style>
       <h1 className="lead">Anfrage zu Kennwerten</h1>
       <Byline author="Redaktion" date="2026-11-26" />

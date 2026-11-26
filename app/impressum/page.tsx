@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Byline } from "../_components/byline";
+import { breadcrumbs, graph, organization } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Impressum",
@@ -42,6 +43,7 @@ const IDENTITY: Row[] = [
 export default function ImpressumPage() {
   return (
     <article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: graph(breadcrumbs([{ name: "Startseite", path: "/" }, { name: "Impressum", path: "/impressum" }])) }} />
       <h1 className="lead">Impressum</h1>
       <Byline author="Redaktion" date="2026-11-26" />
 

@@ -1,4 +1,5 @@
 import { Byline } from "./_components/byline";
+import { breadcrumbs, graph, organization } from "@/lib/schema";
 
 const TOPICS = [
   { topic: "Gewerblich oder Heimgebrauch", scope: "Welche Bauart ein Studio braucht und warum", status: "in Arbeit" },
@@ -9,6 +10,7 @@ const TOPICS = [
 export default function Home() {
   return (
     <article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: graph(organization()) }} />
       <h1 className="lead">Profi-Fitnessgeräte für Studios: Bauart, Kennwerte, Haltbarkeit</h1>
       <Byline author="Jay Whey" date="2026-11-25" />
 

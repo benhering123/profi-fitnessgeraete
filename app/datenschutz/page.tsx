@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Byline } from "../_components/byline";
+import { breadcrumbs, graph, organization } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Datenschutzhinweise",
@@ -41,6 +42,7 @@ const ANALYTICS_FIELDS = [
 export default function DatenschutzPage() {
   return (
     <article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: graph(breadcrumbs([{ name: "Startseite", path: "/" }, { name: "Datenschutz", path: "/datenschutz" }])) }} />
       <h1 className="lead">Datenschutzhinweise</h1>
       <Byline author="Redaktion" date="2026-11-26" />
 
