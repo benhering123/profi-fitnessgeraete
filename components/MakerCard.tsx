@@ -25,7 +25,7 @@ export function Refs({ maker, field }: { maker: Maker; field: FieldKey | FieldKe
       {urls.map((url) => {
         const n = maker.sources.indexOf(url) + 1;
         return (
-          <a key={url} href={url} target="_blank" rel={relFor(url)} title={`Quelle ${n}: ${shortUrl(url)}`}>
+          <a key={url} href={url} target="_blank" rel={relFor(url)} aria-label={`Quelle ${n}`}>
             [{n}]
           </a>
         );
@@ -35,9 +35,9 @@ export function Refs({ maker, field }: { maker: Maker; field: FieldKey | FieldKe
 }
 
 /** Full numbered source list of one maker. */
-export function SourceList({ maker }: { maker: Maker }) {
+export function SourceList({ maker, id }: { maker: Maker; id?: string }) {
   return (
-    <ol className="srcs">
+    <ol className="srcs" id={id}>
       {maker.sources.map((url) => (
         <li key={url}>
           <a href={url} target="_blank" rel={relFor(url)}>
@@ -74,6 +74,11 @@ function summary(m: Maker): string {
   return `Hersteller von ${range}${from ? ` aus ${from}` : ""}${year ? `, am Markt seit ${year}` : ""}.`;
 }
 
+/** Buyer fit without the superlative opener the data files use ("Beste Wahl für ..."). */
+function fitLine(m: Maker): string {
+  return text(m, "best_fit_buyer").replace(/^Beste Wahl für\s+/, "Geeignet für ");
+}
+
 export function MakerCard({ maker, index }: { maker: Maker; index: number }) {
   const name = text(maker, "name");
   const p = price(maker);
@@ -85,7 +90,7 @@ export function MakerCard({ maker, index }: { maker: Maker; index: number }) {
         </span>
         <h3 className="mk__name">{name}</h3>
         <p className="mk__fit">
-          {text(maker, "best_fit_buyer")} <Refs maker={maker} field="best_fit_buyer" />
+          {fitLine(maker)} <Refs maker={maker} field="best_fit_buyer" />
         </p>
       </header>
 
@@ -137,7 +142,7 @@ export function MakerCard({ maker, index }: { maker: Maker; index: number }) {
             Quellen <span className="v">({maker.sources.length})</span>, Stand{" "}
             <time dateTime={maker.checked}>{fmtDate(maker.checked)}</time>
           </summary>
-          <SourceList maker={maker} />
+          <SourceList maker={maker} id={`quellen-${maker.slug}`} />
         </details>
         <p className="mk__fix">
           Korrektur melden:{" "}

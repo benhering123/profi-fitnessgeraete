@@ -1,0 +1,37 @@
+
+  DE  |  landing  |  2159 words, 178 sentences, 70 paragraphs
+  Wiener Sachtextformel: 8.3
+  sentences: mean 12.1, spread 3.5, longest 21
+
+  pass  reading level           Wiener Sachtextformel 8.3, cap 9, rewrite above 11
+  pass  sentence length         longest 21 words, cap 22, 0 over
+  pass  length variety          standard deviation 3.5, mean 12.1, longest 21
+  pass  no metronome            14 runs of three near-identical sentence lengths, budget 22
+  pass  banned fillers          0 hits
+  pass  banned words            0 hits
+  pass  banned phrases          0 hits
+  pass  banned structures       0 hits
+  pass  no em dash              0 em dashes, 0 en dashes
+  pass  no landing sentence     0 paragraphs end on 4 words or fewer
+  pass  fragment budget         2 fragments, budget 5
+  FAIL  no rule of three        32 three-item lists
+  pass  active voice            0 passive sentences, 0% of the text
+  pass  wh- openers             8 sentences open on a wh- word, 4%
+  note  nominalisation          2.3 per 100 words, cap 2.0
+  pass  noun stacks             0 runs of 3+ stacked nouns
+  note  formatting              8 curly quotes, 0 emoji or symbols
+  note  sentence case headings  7 of 22 headings use title case
+
+    rule of three: Alle Angaben gelten für gewerbliche Studios (B2B) in Deutschland, Österreich und der Schwe
+    rule of three: Für den gewerblichen Kauf zählt auch, wer Ersatzteile liefert und wie weit der nächste Tec
+    rule of three: Für Kraftstudios mit schweren Lasten passen gym80, Technogym, Prime Fitness und Panatta.
+    rule of three: Atlantis, Life Fitness und Precor nennen je 10 Jahre für Kraftgeräte.
+    rule of three: Eine eigene Cardio-Linie führen Life Fitness, Precor, Technogym und Telju Fitness.
+    rule of three: Bei einer Neueröffnung übernimmt Telju Fitness Planung, Ausbau und Montage.
+    rule of three: Einen Ansprechpartner in Deutschland haben DHZ Fitness, Life Fitness, Matrix, Precor und T
+    rule of three: Cardiogeräte, Freihanteln und die Funktionslinie Iron Captain ergänzen das Programm.
+    rule of three: Telju Fitness lackiert den Rahmen in 40 RAL-Farben und passt Polster, Naht und Logo an, ab
+    rule of three: Von der Auftragsbestätigung bis zur Übergabe vergehen im Schnitt 90 Arbeitstage, inklusive
+
+  FAIL, 1 hard failures
+

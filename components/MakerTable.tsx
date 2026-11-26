@@ -1,6 +1,5 @@
 import { COLUMNS, dataMonth, getMakers, text, type Maker } from "@/lib/makers";
 import { graph, SITE_URL } from "@/lib/schema";
-import { Refs, SourceList } from "./MakerCard";
 
 function itemList(makers: Maker[], pagePath: string) {
   return {
@@ -54,7 +53,6 @@ export function MakerTable({ pagePath = "/profi-fitnessgeraete" }: { pagePath?: 
                   return (
                     <td key={c.key} data-state={s.state} data-col={c.key}>
                       <span className="mt__v">{s.text}</span>
-                      {s.state !== "na" && <Refs maker={m} field={s.field} />}
                     </td>
                   );
                 })}
@@ -78,23 +76,24 @@ export function MakerTable({ pagePath = "/profi-fitnessgeraete" }: { pagePath?: 
           die der Hersteller für den Rahmen nennt. Gelten für Kraft- und Cardiogeräte verschiedene Fristen, stehen beide
           in der Karte des Herstellers.
         </p>
-        <p>Die Zahlen in eckigen Klammern führen direkt zur Quelle jedes Werts.</p>
+        <p>
+          Die Quelle jedes Werts steht in der Karte des Herstellers: Die Zahl in eckigen Klammern hinter dem Wert führt
+          direkt auf die Seite des Herstellers.
+        </p>
       </div>
 
-      <details className="mt__srcs">
-        <summary>Quellen zur Übersichtstabelle</summary>
-        {makers.map((m) => (
-          <section key={m.slug}>
-            <h4>{text(m, "name")}</h4>
-            <SourceList maker={m} />
-          </section>
-        ))}
-      </details>
-
-      <p className="mt__tm">
-        Alle genannten Marken und Produktnamen gehören ihren Inhabern. Die Nennung dient nur dem Vergleich der
-        Geräte. Außer mit Telju Fitness steht diese Website mit keinem der genannten Hersteller in Verbindung.
-      </p>
+      <nav className="mt__srcs" aria-label="Quellen zur Übersichtstabelle">
+        <p className="mt__srcs-h">Quellen zur Übersichtstabelle, je Hersteller:</p>
+        <ul>
+          {makers.map((m) => (
+            <li key={m.slug}>
+              <a href={`#quellen-${m.slug}`}>
+                {text(m, "name")} ({m.sources.length})
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <style href="maker-table" precedence="default">
         {CSS}
@@ -135,7 +134,7 @@ const CSS = `
 .body .mt__notes p, .mt__notes p { margin: 0 0 0.6em; font-size: 0.875rem; }
 .mt__notes strong { color: var(--ink); font-family: var(--mono); font-size: 0.8125rem; font-weight: 500; }
 .mt__srcs { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--hair); font-size: 0.8125rem; }
-.mt__srcs summary { cursor: pointer; font-weight: 600; min-height: 32px; display: flex; align-items: center; }
-.mt__srcs h4 { margin: 12px 0 2px; font-size: 0.8125rem; }
-.body .mt__tm, .mt__tm { margin: 16px 0 0; padding-top: 10px; border-top: 1px solid var(--hair); font-size: 0.75rem; color: var(--ink-2); max-width: var(--measure); }
+.body .mt__srcs-h, .mt__srcs-h { margin: 0 0 4px; font-size: 0.8125rem; font-weight: 600; }
+.mt__srcs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 18px; }
+.mt__srcs a { display: inline-block; padding: 6px 0; font-family: var(--mono); font-size: 0.75rem; }
 `;

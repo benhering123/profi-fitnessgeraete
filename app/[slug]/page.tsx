@@ -1,15 +1,26 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
-import type { ComponentProps, ComponentType } from "react";
+import type { ComponentType } from "react";
 import { notFound } from "next/navigation";
-import { breadcrumbs, graph } from "@/lib/schema";
+import { breadcrumbs, graph, JAY_WHEY, pageDoc } from "@/lib/schema";
 
 // Flat routes (/<slug>) served from content/pages/*.mdx. Each file exports
 // `meta` with its URL slug, so the file name and the URL may differ
 // (content/pages/money.mdx serves /profi-fitnessgeraete).
 
-type PageMeta = { slug: string; title: string; description: string; crumb: string };
+type PageMeta = {
+  slug: string;
+  title: string;
+  description: string;
+  crumb: string;
+  /** Visible H1; falls back to the title. */
+  headline?: string;
+  /** "WebPage" for the money page, "Article" (default) for posts. */
+  type?: "WebPage" | "Article";
+  published?: string; // ISO date
+  modified?: string; // ISO date
+};
 type PageModule = { default: ComponentType<{ components?: Record<string, unknown> }>; meta: PageMeta };
 
 const PAGES_DIR = path.join(process.cwd(), "content", "pages");
@@ -42,22 +53,30 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-// External links open in a new tab; internal links stay as plain anchors.
-function A({ href = "", ...rest }: ComponentProps<"a">) {
-  if (/^https?:\/\//.test(href)) return <a href={href} target="_blank" rel="noopener" {...rest} />;
-  return <a href={href} {...rest} />;
-}
-
 export default async function FlatPage({ params }: { params: Promise<{ slug: string }> }) {
   const page = (await loadPages()).get((await params).slug);
   if (!page) notFound();
   const { default: Content, meta } = page;
-  const jsonLd = graph(
+  const nodes = [
     breadcrumbs([
       { name: "Startseite", path: "/" },
       { name: meta.crumb, path: `/${meta.slug}` },
     ]),
-  );
+  ];
+  if (meta.published) {
+    nodes.unshift(
+      pageDoc({
+        type: meta.type ?? "Article",
+        path: `/${meta.slug}`,
+        headline: meta.headline ?? meta.title,
+        description: meta.description,
+        datePublished: meta.published,
+        dateModified: meta.modified ?? meta.published,
+        author: JAY_WHEY,
+      }),
+    );
+  }
+  const jsonLd = graph(...nodes);
 
   return (
     <article className="flat">
@@ -71,7 +90,8 @@ export default async function FlatPage({ params }: { params: Promise<{ slug: str
           <li aria-current="page">{meta.crumb}</li>
         </ol>
       </nav>
-      <Content components={{ a: A }} />
+      {/* Links (external new tab, internal route guard) come from mdx-components.tsx. */}
+      <Content />
     </article>
   );
 }
@@ -83,4 +103,21 @@ const CSS = `
 .flat__crumbs li + li::before { content: "/"; margin-right: 10px; color: var(--hair); }
 .flat .body { padding-bottom: clamp(28px, 4vw, 48px); }
 .flat .body > h2 { margin-top: clamp(36px, 5vw, 56px); padding-top: clamp(24px, 3vw, 36px); border-top: 2px solid var(--rule); }
+.flat .body > h3 { margin: 32px 0 10px; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem); font-weight: 700; line-height: 1.2; }
+.flat .body > ul, .flat .body > ol { max-width: var(--measure); margin: 0 0 1.2em; padding-left: 1.3em; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); }
+.flat .body > ul li, .flat .body > ol li { margin-bottom: 0.5em; }
+.flat .body > ol li::marker { font-family: var(--mono); font-size: 0.875em; color: var(--violet); }
+.flat .body .stand { margin: 0; font-family: var(--mono); font-size: 0.75rem; color: var(--ink-2); }
+.flat .fig { margin: 24px 0 28px; max-width: 760px; border: 1px solid var(--rule); background: var(--ink); }
+.flat .fig--narrow { max-width: 380px; }
+.flat .fig img { display: block; width: 100%; height: auto; }
+.flat .faq section { max-width: var(--measure); padding: 14px 0 6px; border-top: 1px solid var(--hair); }
+.flat .faq section:first-child { border-top: 2px solid var(--rule); }
+.flat .faq h3 { margin: 0 0 8px; font-size: 1.0625rem; font-weight: 700; line-height: 1.3; }
+.flat .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin: 36px 0 8px; padding: 20px; background: var(--ink); color: var(--on-ink); }
+.flat .body .cta p { margin: 0; flex: 1 1 22rem; }
+.flat .cta__btn { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; background: var(--violet); color: var(--on-ink);
+  font-weight: 700; text-decoration: none; border: 1px solid var(--on-ink); }
+.flat .cta__btn:hover { background: var(--on-ink); color: var(--ink); }
+.flat .body .tm { margin: 28px 0 0; padding-top: 10px; border-top: 1px solid var(--hair); font-size: 0.75rem; color: var(--ink-2); }
 `;

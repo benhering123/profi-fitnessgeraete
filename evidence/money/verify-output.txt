@@ -1,0 +1,24 @@
+Verify /profi-fitnessgeraete, 26.11.2026
+
+npm run build: success, 0 warnings (11/11 static pages; /profi-fitnessgeraete SSG).
+Turbopack whole-project tracing warnings from fs.readdirSync in app/sitemap.ts and mdx-components.tsx silenced with /*turbopackIgnore: true*/.
+
+Demo (production server, Playwright):
+- First H2 "Was sind Profi-Fitnessgeräte?" Layer 1: 77 words (<=120). PASS
+- QuickPick renders: 6 rows. PASS
+- FAQ: 5 questions rendered + FAQPage JSON-LD. PASS
+- CTA button href: /kontakt. PASS
+- 375px: documentElement.scrollWidth 375, body 375, no element overflows outside a scroll container. PASS
+- Console: 2 x 404 (/_vercel/insights/script.js, /favicon.ico). Expected off Vercel / no favicon yet; not from this slice.
+
+Rendered HTML checks:
+- H1 1, H2 7, guarded internal links rendered as text 12/12, outbound links 2 with target _blank.
+- Source links: 164 unique source_url values in data files, 0 missing from the page.
+
+Size (.next/server/app/profi-fitnessgeraete.html):
+- before: 524,019 bytes
+- after: 459,545 bytes (HTML part ~155 KB; inline RSC payload the rest); gzip 63,788 bytes.
+- The remaining weight is mostly the 120 per-value ref links in the maker cards and their duplicate in the RSC payload.
+
+Lint (write-right lint.py --lang de --profile landing): see lint-draft.txt, lint-final.txt/json.
+Final: 1 hard failure left, rule of three (32 lists, mostly maker-name lists from data). Everything else passes.

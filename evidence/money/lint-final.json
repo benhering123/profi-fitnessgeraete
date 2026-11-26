@@ -1,0 +1,219 @@
+{
+  "language": "de",
+  "profile": "landing",
+  "words": 2159,
+  "sentences": 178,
+  "paragraphs": 70,
+  "checks": [
+    {
+      "check": "reading level",
+      "pass": true,
+      "detail": "Wiener Sachtextformel 8.3, cap 9, rewrite above 11",
+      "hard": true
+    },
+    {
+      "check": "sentence length",
+      "pass": true,
+      "detail": "longest 21 words, cap 22, 0 over",
+      "hard": true
+    },
+    {
+      "check": "length variety",
+      "pass": true,
+      "detail": "standard deviation 3.5, mean 12.1, longest 21",
+      "hard": false
+    },
+    {
+      "check": "no metronome",
+      "pass": true,
+      "detail": "14 runs of three near-identical sentence lengths, budget 22",
+      "hard": false
+    },
+    {
+      "check": "banned fillers",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "banned words",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "banned phrases",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "banned structures",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "no em dash",
+      "pass": true,
+      "detail": "0 em dashes, 0 en dashes",
+      "hard": true
+    },
+    {
+      "check": "no landing sentence",
+      "pass": true,
+      "detail": "0 paragraphs end on 4 words or fewer",
+      "hard": true
+    },
+    {
+      "check": "fragment budget",
+      "pass": true,
+      "detail": "2 fragments, budget 5",
+      "hard": true
+    },
+    {
+      "check": "no rule of three",
+      "pass": false,
+      "detail": "32 three-item lists",
+      "hard": true
+    },
+    {
+      "check": "active voice",
+      "pass": true,
+      "detail": "0 passive sentences, 0% of the text",
+      "hard": true
+    },
+    {
+      "check": "wh- openers",
+      "pass": true,
+      "detail": "8 sentences open on a wh- word, 4%",
+      "hard": true
+    },
+    {
+      "check": "nominalisation",
+      "pass": false,
+      "detail": "2.3 per 100 words, cap 2.0",
+      "hard": false
+    },
+    {
+      "check": "noun stacks",
+      "pass": true,
+      "detail": "0 runs of 3+ stacked nouns",
+      "hard": false
+    },
+    {
+      "check": "formatting",
+      "pass": false,
+      "detail": "8 curly quotes, 0 emoji or symbols",
+      "hard": false
+    },
+    {
+      "check": "sentence case headings",
+      "pass": false,
+      "detail": "7 of 22 headings use title case",
+      "hard": false
+    }
+  ],
+  "hits": {
+    "long_sentences": [],
+    "fillers": [],
+    "words": [],
+    "phrases": [],
+    "structures": [],
+    "landing_sentences": [],
+    "fragments": [
+      "in Moerdijk (NL).",
+      "Die Spalte Max."
+    ],
+    "rule_of_three": [
+      "Alle Angaben gelten für gewerbliche Studios (B2B) in Deutschland, Österreich und der Schwe",
+      "Für den gewerblichen Kauf zählt auch, wer Ersatzteile liefert und wie weit der nächste Tec",
+      "Für Kraftstudios mit schweren Lasten passen gym80, Technogym, Prime Fitness und Panatta.",
+      "Atlantis, Life Fitness und Precor nennen je 10 Jahre für Kraftgeräte.",
+      "Eine eigene Cardio-Linie führen Life Fitness, Precor, Technogym und Telju Fitness.",
+      "Bei einer Neueröffnung übernimmt Telju Fitness Planung, Ausbau und Montage.",
+      "Einen Ansprechpartner in Deutschland haben DHZ Fitness, Life Fitness, Matrix, Precor und T",
+      "Cardiogeräte, Freihanteln und die Funktionslinie Iron Captain ergänzen das Programm.",
+      "Telju Fitness lackiert den Rahmen in 40 RAL-Farben und passt Polster, Naht und Logo an, ab",
+      "Von der Auftragsbestätigung bis zur Übergabe vergehen im Schnitt 90 Arbeitstage, inklusive",
+      "Im Cardio-Programm von Telju Fitness stehen Laufbänder, Ergometer, Crosstrainer, Rudergerä",
+      "Auf den Laufbandmotor gibt Telju Fitness 2 Jahre Garantie, auf Bildschirme und Elektronik ",
+      "Ihr Logo bringt Telju Fitness gestickt, geprägt oder gelasert an.",
+      "Die Garantie von Telju Fitness deckt Teile, Anfahrt des Technikers und Arbeitszeit.",
+      "Für einzelne Bauteile an Kraftgeräten gelten eigene Fristen: Polster und Seilzüge 6 Monate",
+      "In den Niederlanden, in Belgien und in den deutschen Grenzregionen zu den Niederlanden rep",
+      "Wie die Fertigung abläuft, beschreibt Produktion und Qualität bei Telju Fitness.",
+      "Telju Fitness empfiehlt, Genehmigung oder Nutzungsänderung für Ihre Fläche vor der Bestell",
+      "Der Komplettausbau umfasst Fläche, Boden, Spiegel, Licht, Lieferung und Montage.",
+      "Elf Hersteller stehen im Vergleich: Telju Fitness, Atlantis, DHZ Fitness, gym80, Gymleco, ",
+      "Jede Herstellerkarte zeigt Werke, maximales Steckgewicht, Rahmengarantie, Lieferzeit, Vert",
+      "Steckgewicht, Rahmengarantie, Zahl der Steckgewicht-Linien, Zahl der Plate-Loaded-Linien, ",
+      "Matrix, Technogym und Prime Fitness nennen auf ihren Websites keine Rahmengarantie.",
+      "Für Polster, Seilzüge oder Elektronik gelten oft kürzere Fristen.",
+      "Die Qualität professioneller Fitnessgeräte prüfen Sie in fünf Schritten: Rahmen, Steckgewi",
+      "Der Bewegungsablauf soll ohne Ruck laufen, auch für große und kleine Testpersonen.",
+      "Wer Fitnessgeräte professionell betreibt, plant Wartung und Ersatzteile von Anfang an ein.",
+      "Bei Profi-Fitnessgeräten vergleichen Sie das Steckgewicht jeder Station, die Rahmengaranti",
+      "Telju Fitness nennt im Schnitt 90 Arbeitstage von der Auftragsbestätigung bis zur Übergabe",
+      "Der Rahmen trägt jede Wiederholung, darum zählen Stahlprofil, Schweißnähte und eine schrif",
+      "Wie lange ein Gerät im Dauerbetrieb läuft, hängt an Wartung, Ersatzteilen und den Garantie",
+      "Sind Lieferung, Montage und Planung im Angebot enthalten, oder kosten sie extra?"
+    ],
+    "passive": [],
+    "wh_openers": [
+      "Welche Profi-Fitnessgeräte zu einem Studio passen, hängt vom Studiotyp",
+      "Wer ein Studio lange nutzen will, achtet auf die veröffentlichte Rahme",
+      "Wie die Fertigung abläuft, beschreibt Produktion und Qualität bei Telj",
+      "Wie Studios Wartung planen, beschreibt Wartung im Studioalltag.",
+      "Wer Fitnessgeräte professionell betreibt, plant Wartung und Ersatzteil",
+      "Wie lange ein Gerät im Dauerbetrieb läuft, hängt an Wartung, Ersatztei",
+      "Was deckt die Garantie ab, und zahlt der Hersteller auch Anfahrt und A",
+      "Wer repariert in meiner Region, und wie schnell ist ein Techniker vor "
+    ],
+    "nominalisations": [
+      "auftragsbestätigung",
+      "bestellung",
+      "bonitätsprüfung",
+      "eröffnung",
+      "fertigung",
+      "genehmigung",
+      "gesellschaft",
+      "haltbarkeit",
+      "individualisierung",
+      "kennzeichnung",
+      "konformitätserklärung",
+      "kraftübertragung",
+      "lieferung",
+      "neueröffnung",
+      "nutzungsänderung",
+      "planung",
+      "qualität",
+      "stabilität",
+      "stahlqualität",
+      "verbindung",
+      "verlängerung",
+      "wartung",
+      "wiederholung"
+    ],
+    "noun_stacks": [],
+    "title_case_headings": [
+      "Was sind Profi-Fitnessgeräte?",
+      "Was Telju Fitness bietet",
+      "SHOCK und Heavy Lifters Line",
+      "PEAK: Plate Loaded",
+      "Cardio, Freihantel und Iron Captain",
+      "Übersichtstabelle: Kennwerte im Vergleich",
+      "Häufige Fragen zu Profi-Fitnessgeräten"
+    ]
+  },
+  "readability": {
+    "metric": "Wiener Sachtextformel",
+    "value": 8.3,
+    "direction": "lower"
+  },
+  "mean_sentence": 12.1,
+  "sd_sentence": 3.5,
+  "longest_sentence": 21,
+  "hard_failures": 1,
+  "pass": false
+}

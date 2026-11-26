@@ -142,3 +142,32 @@ export function breadcrumbs(items: Crumb[]): Thing {
 export function graph(...nodes: Thing[]): string {
   return JSON.stringify({ "@context": "https://schema.org", "@graph": nodes }).replace(/</g, "\\u003c");
 }
+
+export type PageDoc = {
+  type: "WebPage" | "Article";
+  path: string;
+  headline: string;
+  description: string;
+  datePublished: string; // ISO date
+  dateModified: string; // ISO date
+  author: Author;
+};
+
+/** WebPage (money page) or Article node with author, publisher and dates. */
+export function pageDoc(doc: PageDoc): Thing {
+  const url = `${SITE_URL}${doc.path}`;
+  return {
+    "@type": doc.type,
+    "@id": `${url}#${doc.type.toLowerCase()}`,
+    url,
+    headline: doc.headline,
+    ...(doc.type === "WebPage" ? { name: doc.headline } : {}),
+    description: doc.description,
+    datePublished: doc.datePublished,
+    dateModified: doc.dateModified,
+    inLanguage: "de-DE",
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    author: { "@type": "Person", "@id": `${authorUrl(doc.author)}#person`, name: doc.author.name, url: authorUrl(doc.author) },
+    publisher: { "@type": "Organization", "@id": ORG_ID, name: "Telju Fitness BeNeLux B.V." },
+  };
+}
