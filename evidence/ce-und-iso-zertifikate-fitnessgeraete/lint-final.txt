@@ -1,0 +1,38 @@
+
+  DE  |  blog  |  1951 words, 144 sentences, 42 paragraphs
+  Wiener Sachtextformel: 7.5
+  sentences: mean 13.5, spread 4.3, longest 24
+
+  pass  reading level           Wiener Sachtextformel 7.5, cap 9, rewrite above 11
+  pass  sentence length         longest 24 words, cap 25, 0 over
+  pass  length variety          standard deviation 4.3, mean 13.5, longest 24
+  note  no metronome            21 runs of three near-identical sentence lengths, budget 18
+  pass  banned fillers          0 hits
+  pass  banned words            0 hits
+  pass  banned phrases          0 hits
+  pass  banned structures       0 hits
+  pass  no em dash              0 em dashes, 0 en dashes
+  FAIL  no landing sentence     1 paragraphs end on 4 words or fewer
+  pass  fragment budget         2 fragments, budget 4
+  FAIL  no rule of three        12 three-item lists
+  pass  active voice            1 passive sentences, 1% of the text
+  pass  wh- openers             4 sentences open on a wh- word, 3%
+  note  nominalisation          3.1 per 100 words, cap 2.0
+  pass  noun stacks             0 runs of 3+ stacked nouns
+  pass  formatting              0 curly quotes, 0 emoji or symbols
+  note  sentence case headings  5 of 26 headings use title case
+
+    landing sentence: Angebot anfragen
+    rule of three: Alle Angaben gelten für gewerbliche Fitnessstudios in Deutschland, Österreich und der Schw
+    rule of three: Qualität vergleichen Sie am Gerät selbst, etwa an Rahmen und Polstern, und an Garantie und
+    rule of three: Darin nennt er das Gerät, seinen eigenen Namen und die Vorschriften, die das Gerät erfüllt
+    rule of three: Legen Sie für jedes Gerät einen Ordner an, in dem Erklärung und Handbuch liegen.
+    rule of three: Ein Zertifikat nach ISO 9001 vergibt eine Zertifizierungsstelle an eine Organisation, unab
+    rule of three: ISO 14001 betrifft den Umgang des Werks mit der Umwelt, etwa mit Energie und Abfall.
+    rule of three: Ob und nach welchem Teil ein Gerät geprüft wurde, steht im Prüfbericht oder in der EU-Konf
+    rule of three: CE und Zertifikate prüfen Sie vor dem Kauf in drei Schritten: am Typenschild, in der EU-Ko
+    rule of three: In der EU-Konformitätserklärung lesen Sie, welche Vorschriften und Normen der Hersteller f
+    rule of three: Auf dem ISO-Zertifikat prüfen Sie den Namen des Inhabers, das Werk, den Geltungsbereich un
+
+  FAIL, 2 hard failures
+

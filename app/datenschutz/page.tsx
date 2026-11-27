@@ -121,7 +121,7 @@ export default function DatenschutzPage() {
               "Name, Unternehmen (optional), E-Mail, Telefon (Pflicht), Gerätetyp oder Kennwert (optional), Nachricht",
             ],
             ["Rechtsgrundlage", "Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Anfrage)"],
-            ["Übermittlung USA", "[Grundlage der Übermittlung in die USA wird ergänzt]"],
+            ["Übermittlung USA", "EU-Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO), nach Angabe von Formspree"],
           ]}
         />
         <p className="note" style={{ marginTop: 16 }}>

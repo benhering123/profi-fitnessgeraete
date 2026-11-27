@@ -1,0 +1,184 @@
+{
+ "page": "/ce-und-iso-zertifikate-fitnessgeraete",
+ "run": "2026-11-27",
+ "attempts": 2,
+ "method": "Seven checks per Layer 1 block after Layer 1, before any Layer 2. Score = 100 minus 12 per failed check minus up to 8 for weak but passing items. Word count = whitespace tokens. Attempt 1 failed word_budget in blocks 2, 3, 4, 6, 7 (106-119 words); one recompose added content facts (no filler); attempt 2 passes all blocks. No block failed twice.",
+ "psb_extras": {
+  "keyword_in_sentence_1": "pass ('CE-Kennzeichnung bei Fitnessgeräten' in sentence 1)",
+  "scope_jurisdiction_date_within_200_words": "pass (gewerbliche Fitnessstudios, B2B, DE/AT/CH, Stand 26.11.2026)",
+  "no_meta_intro": "pass"
+ },
+ "compliance": {
+  "iso_20957_claim_for_any_maker": "none",
+  "en_957_or_klasse_s_claim": "none (EN 957 named only as the superseded series)",
+  "telju_claims": "ISO 9001:2015, ISO 14001:2015 (telju.de/ueber-uns), CE (Herstellerangabe)",
+  "keine_rechtsberatung": "H2 2 and H2 7"
+ },
+ "blocks": [
+  {
+   "n": 1,
+   "h2": "Was bedeutet die CE-Kennzeichnung bei Fitnessgeräten?",
+   "type": "definitional (PSB)",
+   "words": 87,
+   "budget": "<=120",
+   "attempt_1": {
+    "result": "PASS"
+   },
+   "self_contained": "pass",
+   "answer_first": "pass",
+   "word_budget": "pass",
+   "entity_consistency": "pass",
+   "type_match": "pass",
+   "no_context_dependency": "pass",
+   "attribution_ready": "pass",
+   "score": 95,
+   "result": "PASS",
+   "failures": []
+  },
+  {
+   "n": 2,
+   "h2": "Welche Fitnessgeräte brauchen eine CE-Kennzeichnung?",
+   "type": "factual",
+   "words": 131,
+   "budget": "120-150",
+   "attempt_1": {
+    "words": 106,
+    "result": "FAIL",
+    "failures": [
+     "word_budget: under 120"
+    ],
+    "score": 88
+   },
+   "self_contained": "pass",
+   "answer_first": "pass",
+   "word_budget": "pass",
+   "entity_consistency": "pass",
+   "type_match": "pass",
+   "no_context_dependency": "pass",
+   "attribution_ready": "pass",
+   "score": 92,
+   "result": "PASS",
+   "failures": []
+  },
+  {
+   "n": 3,
+   "h2": "Wer vergibt das CE-Zeichen, und welche Unterlagen gehören dazu?",
+   "type": "procedural",
+   "words": 131,
+   "budget": "120-150",
+   "attempt_1": {
+    "words": 109,
+    "result": "FAIL",
+    "failures": [
+     "word_budget: under 120"
+    ],
+    "score": 88
+   },
+   "self_contained": "pass",
+   "answer_first": "pass",
+   "word_budget": "pass",
+   "entity_consistency": "pass",
+   "type_match": "pass",
+   "no_context_dependency": "pass",
+   "attribution_ready": "pass",
+   "score": 92,
+   "result": "PASS",
+   "failures": []
+  },
+  {
+   "n": 4,
+   "h2": "Was bedeuten ISO 9001 und ISO 14001 bei Fitnessgeräte-Herstellern?",
+   "type": "definitional",
+   "words": 132,
+   "budget": "120-150",
+   "attempt_1": {
+    "words": 119,
+    "result": "FAIL",
+    "failures": [
+     "word_budget: under 120"
+    ],
+    "score": 88
+   },
+   "self_contained": "pass",
+   "answer_first": "pass",
+   "word_budget": "pass",
+   "entity_consistency": "pass",
+   "type_match": "pass",
+   "no_context_dependency": "pass",
+   "attribution_ready": "pass",
+   "score": 92,
+   "result": "PASS",
+   "failures": []
+  },
+  {
+   "n": 5,
+   "h2": "Was regelt die Normenreihe EN ISO 20957?",
+   "type": "definitional",
+   "words": 120,
+   "budget": "120-150",
+   "attempt_1": {
+    "result": "PASS"
+   },
+   "self_contained": "pass",
+   "answer_first": "pass",
+   "word_budget": "pass",
+   "entity_consistency": "pass",
+   "type_match": "pass",
+   "no_context_dependency": "pass",
+   "attribution_ready": "pass",
+   "score": 95,
+   "result": "PASS",
+   "failures": []
+  },
+  {
+   "n": 6,
+   "h2": "Welche Zertifikate hat Telju Fitness?",
+   "type": "factual",
+   "words": 120,
+   "budget": "120-150",
+   "attempt_1": {
+    "words": 105,
+    "result": "FAIL",
+    "failures": [
+     "word_budget: under 120"
+    ],
+    "score": 88
+   },
+   "self_contained": "pass",
+   "answer_first": "pass",
+   "word_budget": "pass",
+   "entity_consistency": "pass",
+   "type_match": "pass",
+   "no_context_dependency": "pass",
+   "attribution_ready": "pass",
+   "score": 92,
+   "result": "PASS",
+   "failures": []
+  },
+  {
+   "n": 7,
+   "h2": "Wie prüfen Sie CE und Zertifikate vor dem Kauf?",
+   "type": "procedural",
+   "words": 133,
+   "budget": "120-150",
+   "attempt_1": {
+    "words": 115,
+    "result": "FAIL",
+    "failures": [
+     "word_budget: under 120"
+    ],
+    "score": 88
+   },
+   "self_contained": "pass",
+   "answer_first": "pass",
+   "word_budget": "pass",
+   "entity_consistency": "pass",
+   "type_match": "pass",
+   "no_context_dependency": "pass",
+   "attribution_ready": "pass",
+   "score": 92,
+   "result": "PASS",
+   "failures": []
+  }
+ ]
+}

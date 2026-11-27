@@ -1,0 +1,19 @@
+verify: /ce-und-iso-zertifikate-fitnessgeraete, SHOW_DRAFTS=1 production build, 27.11.2026
+H1: ['CE-Kennzeichnung bei Fitnessgeräten: Was CE, ISO 9001 und ISO 14001 bedeuten'] | keyword-first: True
+  internal /profi-fitnessgeraete: 1 link
+  internal /wartung-fitnessgeraete-worauf-achten: 1 link
+  internal /bewegungsablauf-kraftgeraete-worauf-achten: 0 link, 1 unpublished-text (post not written yet)
+  internal /telju-produktion-und-qualitaet: 0 link, 1 unpublished-text (post not written yet)
+internal in-body total: 4 anchors (2 live links now, 4 once the two target posts publish)
+outbound authoritative: 3 [europa.eu Your Europe CE, iso.org/standard/81908, de.wikipedia.org/wiki/ISO_9001]
+competitor source links: 5 (Panatta, Refs) all nofollow: True; telju.de/ueber-uns followed
+images: 5 all width/height/lazy/alt: True (alt from manifest.json, site=profi; 4 previously unused)
+schema types: Answer, BlogPosting, BreadcrumbList, FAQPage, ListItem, Organization, Person, Question, WebPage, WebSite
+FAQ questions in FAQPage: 5
+body words (rendered, incl. FAQ): 2142
+prose words (lint, body + FAQ): 1950
+H2: 7 content + FAQ
+compliance: no ISO 20957 / EN 957 / Klasse S claim for any maker; EN 957 named once as the superseded series; Telju only ISO 9001:2015, ISO 14001:2015, CE (Herstellerangabe); "keine Rechtsberatung" in H2 2, H2 7 and FAQ 2
+gate: 7/7 Layer 1 blocks PASS on attempt 2 (attempt 1: word budget under 120 in blocks 2, 3, 4, 6, 7)
+lint: 2 hard failures left (rule of three: factual enumerations, kept; landing sentence: CTA button label "Angebot anfragen"); Wiener Sachtextformel 7.4 (cap 9)
+builds: npm run build exit 0; SHOW_DRAFTS=1 npm run build exit 0 (page prerendered)

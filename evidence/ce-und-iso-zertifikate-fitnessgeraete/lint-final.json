@@ -1,0 +1,197 @@
+{
+  "language": "de",
+  "profile": "blog",
+  "words": 1951,
+  "sentences": 144,
+  "paragraphs": 42,
+  "checks": [
+    {
+      "check": "reading level",
+      "pass": true,
+      "detail": "Wiener Sachtextformel 7.5, cap 9, rewrite above 11",
+      "hard": true
+    },
+    {
+      "check": "sentence length",
+      "pass": true,
+      "detail": "longest 24 words, cap 25, 0 over",
+      "hard": true
+    },
+    {
+      "check": "length variety",
+      "pass": true,
+      "detail": "standard deviation 4.3, mean 13.5, longest 24",
+      "hard": false
+    },
+    {
+      "check": "no metronome",
+      "pass": false,
+      "detail": "21 runs of three near-identical sentence lengths, budget 18",
+      "hard": false
+    },
+    {
+      "check": "banned fillers",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "banned words",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "banned phrases",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "banned structures",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "no em dash",
+      "pass": true,
+      "detail": "0 em dashes, 0 en dashes",
+      "hard": true
+    },
+    {
+      "check": "no landing sentence",
+      "pass": false,
+      "detail": "1 paragraphs end on 4 words or fewer",
+      "hard": true
+    },
+    {
+      "check": "fragment budget",
+      "pass": true,
+      "detail": "2 fragments, budget 4",
+      "hard": true
+    },
+    {
+      "check": "no rule of three",
+      "pass": false,
+      "detail": "12 three-item lists",
+      "hard": true
+    },
+    {
+      "check": "active voice",
+      "pass": true,
+      "detail": "1 passive sentences, 1% of the text",
+      "hard": true
+    },
+    {
+      "check": "wh- openers",
+      "pass": true,
+      "detail": "4 sentences open on a wh- word, 3%",
+      "hard": true
+    },
+    {
+      "check": "nominalisation",
+      "pass": false,
+      "detail": "3.1 per 100 words, cap 2.0",
+      "hard": false
+    },
+    {
+      "check": "noun stacks",
+      "pass": true,
+      "detail": "0 runs of 3+ stacked nouns",
+      "hard": false
+    },
+    {
+      "check": "formatting",
+      "pass": true,
+      "detail": "0 curly quotes, 0 emoji or symbols",
+      "hard": false
+    },
+    {
+      "check": "sentence case headings",
+      "pass": false,
+      "detail": "5 of 26 headings use title case",
+      "hard": false
+    }
+  ],
+  "hits": {
+    "long_sentences": [],
+    "fillers": [],
+    "words": [],
+    "phrases": [],
+    "structures": [],
+    "landing_sentences": [
+      "Angebot anfragen"
+    ],
+    "fragments": [
+      "Rechtsstand und Herstellerdaten: November 2026.",
+      "Angebot anfragen"
+    ],
+    "rule_of_three": [
+      "Alle Angaben gelten für gewerbliche Fitnessstudios in Deutschland, Österreich und der Schw",
+      "Qualität vergleichen Sie am Gerät selbst, etwa an Rahmen und Polstern, und an Garantie und",
+      "Darin nennt er das Gerät, seinen eigenen Namen und die Vorschriften, die das Gerät erfüllt",
+      "Legen Sie für jedes Gerät einen Ordner an, in dem Erklärung und Handbuch liegen.",
+      "Ein Zertifikat nach ISO 9001 vergibt eine Zertifizierungsstelle an eine Organisation, unab",
+      "ISO 14001 betrifft den Umgang des Werks mit der Umwelt, etwa mit Energie und Abfall.",
+      "Ob und nach welchem Teil ein Gerät geprüft wurde, steht im Prüfbericht oder in der EU-Konf",
+      "CE und Zertifikate prüfen Sie vor dem Kauf in drei Schritten: am Typenschild, in der EU-Ko",
+      "In der EU-Konformitätserklärung lesen Sie, welche Vorschriften und Normen der Hersteller f",
+      "Auf dem ISO-Zertifikat prüfen Sie den Namen des Inhabers, das Werk, den Geltungsbereich un",
+      "So können Sie die Angebote vergleichen, auch wenn Cardio und Kraft von verschiedenen Herst",
+      "Prüfen Sie, ob Gerät und Hersteller darin zu Ihrem Angebot passen."
+    ],
+    "passive": [
+      "Telju Fitness wurde 1985 gegründet und fertigt Kraft- und Cardiogeräte für den gewerbliche"
+    ],
+    "wh_openers": [
+      "Welche Kontrollen im Studio regelmäßig anfallen, lesen Sie unter Wartu",
+      "Wie die Norm für Qualitätsmanagement aufgebaut ist, beschreibt der Wik",
+      "Wie sich eine Bewegung für Ihre Mitglieder anfühlt, prüfen Sie am best",
+      "Wie die Werke in Alcabón und Torrijos arbeiten, lesen Sie unter ISO 90"
+    ],
+    "nominalisations": [
+      "bestellung",
+      "bewegung",
+      "erklärung",
+      "eröffnung",
+      "fassung",
+      "fertigung",
+      "haltbarkeit",
+      "kennzeichnung",
+      "konformitätserklärung",
+      "lieferung",
+      "maschinenverordnung",
+      "mindestanforderung",
+      "modellbezeichnung",
+      "neueröffnung",
+      "produktsicherheit",
+      "prüfung",
+      "qualität",
+      "rechtsberatung",
+      "sicherheit",
+      "verantwortung",
+      "verarbeitung",
+      "versicherung",
+      "zertifizierung"
+    ],
+    "noun_stacks": [],
+    "title_case_headings": [
+      "Woran Sie Qualität vergleichen",
+      "Der Wechsel zur Maschinenverordnung",
+      "Welche Zertifikate hat Telju Fitness?",
+      "Häufige Fragen zur CE-Kennzeichnung bei Fitnessgeräten",
+      "Ist CE ein Qualitätssiegel?"
+    ]
+  },
+  "readability": {
+    "metric": "Wiener Sachtextformel",
+    "value": 7.5,
+    "direction": "lower"
+  },
+  "mean_sentence": 13.5,
+  "sd_sentence": 4.3,
+  "longest_sentence": 24,
+  "hard_failures": 2,
+  "pass": false
+}

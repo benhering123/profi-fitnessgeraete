@@ -29,7 +29,7 @@ export function organization(): Thing {
       addressLocality: "Moerdijk",
       addressCountry: "NL",
     },
-    vatID: "NL92601855B01",
+    vatID: "NL866112881B01",
     areaServed: ["DE", "AT", "NL", "BE", "LU"],
     numberOfEmployees: { "@type": "QuantitativeValue", minValue: 20 },
     knowsLanguage: ["de", "nl", "en", "es"],
