@@ -1,0 +1,22 @@
+{
+  "page": "/polster-und-bezuege-vergleich",
+  "run": "2026-11-27",
+  "checks": ["self_contained","answer_first","word_budget","entity_consistency","type_match","no_context_dependency","attribution_ready"],
+  "drafter": "write-right-drafter agent (profile blog, de)",
+  "attempts": [
+    {"attempt": 1, "blocks": [
+      {"h2": "Was gehört zu den Polstern von Fitnessgeräten?", "type": "definitional", "words": 66, "budget": "<=120", "result": "pass", "score": 94, "failures": []},
+      {"h2": "Schnell wählen: Welche Polster passen zu welchem Fitnessstudio?", "type": "comparison", "words": 144, "budget": "120-150", "result": "pass", "score": 88, "failures": [], "edit": "'Eine längere Polstergarantie' -> 'Eine Polstergarantie' (comparative without baseline)"},
+      {"h2": "Was Telju Fitness bei Polstern bietet", "type": "factual", "words": 139, "budget": "120-150", "result": "pass", "score": 90, "failures": [], "edit": "'90 Arbeitstagen' -> 'im Schnitt 90 Arbeitstagen' (data file: durchschnittlich)"},
+      {"h2": "Polster und Bezüge der Hersteller im Einzelnen", "type": "factual", "words": 131, "budget": "120-150", "result": "fail", "score": 76, "failures": ["attribution_ready: 'zehn von elf veröffentlichen Angaben zu Polstern' is wrong; Matrix and Technogym publish no upholstery colours or terms, so the count is eight", "entity_consistency: Prime Fitness missing from the list of makers without a Polster warranty"]},
+      {"h2": "Übersichtstabelle: Polsterfarben, Logo und Polstergarantie", "type": "factual", "words": 129, "budget": "120-150", "result": "fail", "score": 80, "failures": ["attribution_ready: 'Die anderen Hersteller geben zum Aufpreis nichts an' too wide; Gymleco publishes a 10 % surcharge for frame colours"]},
+      {"h2": "Woran erkennen Sie gute Polster für Fitnessgeräte?", "type": "procedural", "words": 122, "budget": "120-150", "result": "fail", "score": 82, "failures": ["attribution_ready: 'veröffentlicht kein Hersteller Dichte oder Dicke' and 'Preise für Ersatzpolster veröffentlicht kein Hersteller' claim absence beyond what the data files checked"]}
+    ]},
+    {"attempt": 2, "note": "recompose of blocks 4-6 only", "blocks": [
+      {"h2": "Polster und Bezüge der Hersteller im Einzelnen", "result": "pass", "score": 90, "change": "count set to eight with names; Matrix, Prime Fitness, Technogym named as publishing no upholstery colours; warranty sentence limited to Panatta and Precor (the three others moved to their own paragraph)"},
+      {"h2": "Übersichtstabelle: Polsterfarben, Logo und Polstergarantie", "result": "pass", "score": 90, "change": "'Zum Aufpreis für Polsterfarben machen die anderen Hersteller keine Angabe.'; table scope set to eight makers"},
+      {"h2": "Woran erkennen Sie gute Polster für Fitnessgeräte?", "result": "pass", "score": 88, "change": "'In den Daten dieses Vergleichs nennt kein Hersteller ...' and 'nennt keiner der verglichenen Hersteller auf seiner Website'; question list moved to the H3 in Layer 2"}
+    ]}
+  ],
+  "final": "PASS (all six blocks), no block failed twice"
+}

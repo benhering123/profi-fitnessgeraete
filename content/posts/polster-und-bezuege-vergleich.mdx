@@ -1,0 +1,564 @@
+import { QuickPick } from "@/components/QuickPick";
+import { Refs, SourceList } from "@/components/MakerCard";
+import { fmtDate, getMakers, text } from "@/lib/makers";
+import { graph, SITE_URL } from "@/lib/schema";
+
+export const meta = {
+  slug: "polster-und-bezuege-vergleich",
+  title: "Polster für Fitnessgeräte: Bezüge und Schaum im Vergleich",
+  headline: "Polster für Fitnessgeräte: Bezüge und Schaum im Vergleich",
+  description:
+    "Polster für Fitnessgeräte im Studio: Polsterfarben, Logo, Bezug und Polstergarantie von acht Herstellern im Vergleich, dazu fünf Fragen fürs Angebot.",
+  crumb: "Polster und Bezüge im Vergleich",
+  published: "2026-11-26",
+  modified: "2026-11-26",
+  draft: true,
+  image: "/img/brustpresse-gruen-cognac-leder.webp",
+  keywords: ["Polster Fitnessgeräte", "Ersatzpolster für Fitnessgeräte", "Polsterfarben", "Polstergarantie", "Lederpolster Kraftgeräte"],
+  related: [
+    { slug: "profi-cardiogeraete-vergleich", title: "Profi-Cardiogeräte im Vergleich: Laufband bis Ergometer" },
+    { slug: "gewerbliche-vs-private-fitnessgeraete", title: "Gewerbliche vs. private Fitnessgeräte: Die Unterschiede" },
+    { slug: "gewichtsstapel-vergleich", title: "Gewichtsstapel bei Kraftgeräten im Vergleich" },
+  ],
+};
+
+export const PAGE = "/polster-und-bezuege-vergleich";
+
+export const makers = new Map(getMakers().map((m) => [m.slug, m]));
+
+export const picks = [
+  {
+    studio: "Studio mit eigenem Corporate Design",
+    need: "Große Auswahl an Polsterfarben",
+    field: "customisation",
+    makers: [
+      { slug: "panatta", note: "über 2.000 Farbkombinationen für Rahmen und Polster" },
+      { slug: "gym80", note: "18 Standard-Polsterfarben, Wunsch-Nahtfarbe" },
+      { slug: "atlantis", note: "12 Standard-Polsterfarben, 44 weitere auf Anfrage" },
+      { slug: "telju-fitness", note: "Polsterfarbe frei, ohne Aufpreis" },
+    ],
+  },
+  {
+    studio: "Studio mit Logo auf jedem Gerät",
+    need: "Logo direkt auf dem Polster",
+    field: "customisation",
+    makers: [
+      { slug: "gym80", note: "gestickt oder gelasert" },
+      { slug: "panatta", note: "Stickerei bis 14 × 14 cm" },
+      { slug: "telju-fitness", note: "Stickerei im Leder" },
+      { slug: "atlantis", note: "Logos auf dem Polster" },
+    ],
+  },
+  {
+    studio: "Studio mit hoher Auslastung der Polster",
+    need: "Veröffentlichte Polstergarantie von 1 Jahr",
+    field: "frame_warranty",
+    makers: [
+      { slug: "gym80", note: "1 Jahr auf Verfärbung und Schaumstoff (SYGNUM)" },
+      { slug: "gymleco", note: "1 Jahr auf Polster" },
+    ],
+  },
+  {
+    studio: "Studio, dem Standardfarben reichen",
+    need: "Feste Polsterfarben ohne Sonderwunsch",
+    field: "customisation",
+    makers: [
+      { slug: "gymleco", note: "Schwarz, Rot oder Braun" },
+      { slug: "precor", note: "Schwarz, weitere Farben mit längerer Lieferzeit" },
+    ],
+  },
+  {
+    studio: "Neubau mit festem Budget und Wunschfarben",
+    need: "Individuelle Polster ohne Aufpreis",
+    field: "customisation",
+    makers: [{ slug: "telju-fitness", note: "ohne Aufpreis, ab einem Gerät" }],
+  },
+];
+
+export const telju = [
+  { part: "Bezug", value: "Leder, Farbe und Lederart frei wählbar" },
+  { part: "Nähte", value: "Kontrastnähte in Wunschfarbe" },
+  { part: "Logo", value: "Stickerei im Leder" },
+  { part: "Aufpreis", value: "keiner, ab einem Gerät" },
+  { part: "Polstergarantie", value: "6 Monate, mit Teilen, Anfahrt und Arbeitszeit" },
+];
+
+export const cards = [
+  {
+    slug: "telju-fitness",
+    line: "Telju Fitness aus Spanien bezieht die Polster seiner Kraftgeräte mit Leder. Farbe, Lederart, Nähte und Logo wählt der Kunde ohne Aufpreis.",
+    farben: "Polsterfarbe frei, Kontrastnähte",
+    logo: "Stickerei im Leder",
+    garantie: "6 Monate",
+    stark: ["Individuelle Polster ohne Aufpreis, schon ab einem Gerät", "Nachbestellung in denselben Polsterfarben garantiert"],
+    weniger: [
+      "Sie eine Polstergarantie über 6 Monate wollen: gym80 und Gymleco nennen je 1 Jahr.",
+      "Sie die Geräte in wenigen Wochen brauchen: Telju Fitness rechnet im Schnitt mit 90 Arbeitstagen bis zur Übergabe.",
+    ],
+    preis: "Einzelgeräte ab 1.800 €, genauer Preis im Angebot",
+  },
+  {
+    slug: "atlantis",
+    line: "Atlantis aus Kanada fertigt Rahmen und Polster unter einem Dach in Laval, Québec, und nennt 12 Standard-Polsterfarben.",
+    farben: "12 Standard, 44 weitere auf Anfrage",
+    logo: "Logos auf dem Polster",
+    garantie: "180 Tage",
+    stark: ["44 weitere Polsterfarben auf Anfrage", "Eigene Polsterei im Werk in Laval"],
+    weniger: [
+      "Sie den Aufpreis für Sonderfarben oder Logos vorab kennen wollen: Atlantis nennt ihn nicht.",
+      "Sie wissen müssen, wer in Ihrer Region wartet: Atlantis nennt für DACH keinen Servicepartner.",
+    ],
+  },
+  {
+    slug: "dhz-fitness",
+    line: "DHZ Fitness aus China nennt Polsterfarben je Serie, bei S FORCE zum Beispiel 5 Polsterfarben, dazu Logo-Branding auf den Geräten.",
+    farben: "je Serie, S FORCE: 5",
+    logo: "Logo-Branding auf den Geräten",
+    garantie: "6 Monate",
+    stark: ["Ersatzteile im deutschen Zentrallager und eigenes Serviceteam", "Rahmen-, Applikations- und Polsterfarben je Serie"],
+    weniger: [
+      "Sie viele Polsterfarben je Serie suchen: Bei S FORCE nennt DHZ Fitness 5.",
+      "Sie den Aufpreis für Farben vorab kennen wollen: DHZ Fitness nennt ihn nicht.",
+    ],
+  },
+  {
+    slug: "gym80",
+    line: "gym80 aus Gelsenkirchen nennt 18 Standard-Polsterfarben mit Wunsch-Nahtfarbe und bringt Logos gestickt oder gelasert auf das Polster.",
+    farben: "18 Standard, Wunsch-Nahtfarbe",
+    logo: "gestickt oder gelasert",
+    garantie: "1 Jahr (Verfärbung, Schaumstoff)",
+    stark: ["Polstergarantie von 1 Jahr auf Verfärbung und Schaumstoff (SYGNUM)", "18 Standard-Polsterfarben, weitere Optionen auf Anfrage"],
+    weniger: [
+      "Sie den Aufpreis für Farben und Logos vorab kennen wollen: gym80 nennt ihn nicht.",
+    ],
+  },
+  {
+    slug: "gymleco",
+    line: "Gymleco aus Schweden liefert Polster standardmäßig in Schwarz, Rot oder Braun und gibt 1 Jahr Garantie auf Polster.",
+    farben: "Schwarz, Rot oder Braun",
+    logo: "Nicht angegeben",
+    garantie: "1 Jahr",
+    stark: ["Polstergarantie von 1 Jahr", "Standard-Ersatzteile auf Lager"],
+    weniger: [
+      "Sie Polster in Ihrer Markenfarbe wollen: Gymleco nennt drei Standardfarben.",
+      "Sie ein Logo auf dem Polster planen: Gymleco nennt keine Logo-Optionen.",
+    ],
+  },
+  {
+    slug: "life-fitness",
+    line: "Life Fitness aus den USA bietet Farbe und Materialauswahl auf Anfrage über einen Vertriebsmitarbeiter an.",
+    farben: "auf Anfrage",
+    logo: "Nicht angegeben",
+    garantie: "3 Monate (Polster / Kosmetik)",
+    stark: ["Materialauswahl für die Ausführung auf Anfrage", "Reparatur durch werkseitig zertifizierte Techniker"],
+    weniger: [
+      "Sie Polsterfarben vorab vergleichen wollen: Life Fitness nennt sie erst über den Vertrieb.",
+      "Sie eine Polstergarantie über 3 Monate suchen: Life Fitness nennt 3 Monate auf Polster und Kosmetik.",
+    ],
+  },
+  {
+    slug: "panatta",
+    line: "Panatta aus Italien nennt über 2.000 Farbkombinationen für Rahmen und Polster, Logo-Stickerei und optionale Sonder-Texturen.",
+    farben: "über 2.000 Kombinationen",
+    logo: "Stickerei, vorne bis 14 × 14 cm",
+    garantie: "Nicht angegeben",
+    stark: ["Über 2.000 Farbkombinationen für Rahmen und Polster", "Logo-Stickerei vorne bis 14 × 14 cm, seitlich bis 20 × 4 cm"],
+    weniger: [
+      "Sie eine Garantie auf Polster ohne Zusatzvertrag wollen: Panatta nennt keine Standardgarantie.",
+      "Sie den Aufpreis für Logo und Texturen vorab kennen wollen: Panatta kennzeichnet beides als „Optional“, ohne Preis.",
+    ],
+  },
+  {
+    slug: "precor",
+    line: "Precor aus den USA liefert Polster standardmäßig in Schwarz. Das Datenblatt der Resolute-Beinpresse nennt 12 weitere Polsterfarben.",
+    farben: "Schwarz, 12 weitere",
+    logo: "Nicht angegeben",
+    garantie: "Nicht angegeben",
+    stark: ["12 weitere Polsterfarben im Datenblatt der Resolute-Beinpresse", "Eigener Kundendienst in Deutschland"],
+    weniger: [
+      "Sie Sonderfarben ohne Wartezeit wollen: Bei weiteren Polsterfarben nennt Precor längere Lieferzeiten.",
+      "Sie eine Polstergarantie vorab sehen wollen: Precor nennt Polster nicht in der Garantie.",
+    ],
+  },
+];
+
+export const itemList = {
+  "@type": "ItemList",
+  name: "Hersteller von Kraftgeräten: Polster und Bezüge im Vergleich",
+  itemListOrder: "https://schema.org/ItemListUnordered",
+  numberOfItems: cards.length,
+  itemListElement: cards.map((c, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    url: `${SITE_URL}${PAGE}#hersteller-${c.slug}`,
+    item: { "@type": "Organization", name: text(makers.get(c.slug), "name"), url: new URL(makers.get(c.slug).fields.name.sources[0]).origin },
+  })),
+};
+
+export const faq = [
+  {
+    q: "Wie lange halten Polster an Fitnessgeräten im Studio?",
+    a: [
+      "Wie lange Polster an Fitnessgeräten halten, veröffentlichen die Hersteller nicht als feste Zahl. Telju Fitness nennt als Erfahrungswert über 10 Jahre bei intensiver Nutzung im Studio, mit einer Auffrischung im Schnitt nach 10 Jahren.",
+      "Die Polstergarantie ist kürzer. Sie reicht bei den verglichenen Herstellern von 3 Monaten bis 1 Jahr, Stand 26.11.2026.",
+    ],
+  },
+  {
+    q: "Bekommt man Ersatzpolster für Fitnessgeräte?",
+    a: [
+      "Ersatzpolster für Fitnessgeräte bekommen Sie beim Hersteller oder bei seinem Servicepartner. Preise für Ersatzpolster nennt keiner der verglichenen Hersteller auf seiner Website.",
+      "Telju Fitness garantiert Nachbestellungen in denselben Polsterfarben. Fragen Sie bei jedem Hersteller vor dem Kauf, wie lange er Ihre Farbe nachliefert.",
+    ],
+  },
+  {
+    q: "Kostet eine eigene Polsterfarbe Aufpreis?",
+    a: [
+      "Ob eine eigene Polsterfarbe Aufpreis kostet, nennen die meisten Hersteller nicht. Telju Fitness bietet Polsterfarbe, Nähte und Logo ohne Aufpreis an, schon ab einem Gerät.",
+      "Gymleco berechnet 10 % Aufpreis für Sonderfarben am Rahmen. Precor nennt für weitere Polsterfarben eine längere Lieferzeit.",
+    ],
+  },
+  {
+    q: "Kann man ein Logo auf das Polster sticken lassen?",
+    a: [
+      "Ein Logo auf dem Polster bieten Atlantis, gym80, Panatta und Telju Fitness an. gym80 stickt oder lasert, Panatta stickt vorne bis 14 × 14 cm.",
+      "Telju Fitness stickt das Logo ins Leder. Fragen Sie nach einer Vorlage, bevor die Serie gefertigt wird.",
+    ],
+  },
+  {
+    q: "Welche Garantie gilt auf Polster von Kraftgeräten?",
+    a: [
+      "Die Garantie auf Polster von Kraftgeräten liegt bei den verglichenen Herstellern zwischen 3 Monaten und 1 Jahr. gym80 und Gymleco nennen 1 Jahr, Atlantis 180 Tage, Telju Fitness und DHZ Fitness 6 Monate, Life Fitness 3 Monate.",
+      "Klären Sie, ob die Garantie Teile, Anfahrt und Arbeitszeit deckt. Bei Telju Fitness ist das der Fall.",
+    ],
+  },
+];
+
+export const PolsterCard = ({ card, index }) => {
+  const m = makers.get(card.slug);
+  if (!m) throw new Error(`polster card: no data file for "${card.slug}"`);
+  return (
+    <article className={`pc${m.isOperator ? " pc--op" : ""}`} id={`hersteller-${m.slug}`}>
+      <header className="pc__head">
+        <span className="pc__no" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+        <h3 className="pc__name">{text(m, "name")}</h3>
+        {m.isOperator && <p className="pc__fit">Betreiber dieser Website</p>}
+      </header>
+      <p className="pc__sum">{card.line} <Refs maker={m} field={["country_of_origin", "customisation"]} /></p>
+      <dl className="pc__spec">
+        <div><dt>Polsterfarben</dt><dd><span className="v">{card.farben}</span> <Refs maker={m} field="customisation" /></dd></div>
+        <div><dt>Logo auf dem Polster</dt><dd>{card.logo === "Nicht angegeben" ? <span className="v na">Nicht angegeben</span> : <><span className="v">{card.logo}</span> <Refs maker={m} field="customisation" /></>}</dd></div>
+        <div><dt>Polstergarantie</dt><dd>{card.garantie === "Nicht angegeben" ? <span className="v na">Nicht angegeben</span> : <><span className="v">{card.garantie}</span> <Refs maker={m} field="frame_warranty" /></>}</dd></div>
+      </dl>
+      <div className="pc__verdict">
+        <section>
+          <h4>Stark bei:</h4>
+          <ul>{card.stark.map((s) => <li key={s}>{s}</li>)}</ul>
+        </section>
+        <section>
+          <h4>Weniger geeignet, wenn:</h4>
+          <ul>{card.weniger.map((s) => <li key={s}>{s}</li>)}</ul>
+        </section>
+      </div>
+      <p className="pc__price">
+        <span className="pc__label">Preis:</span> <strong className="v">{card.preis ?? "auf Anfrage"}</strong> <Refs maker={m} field="price_publication" />
+      </p>
+      <footer className="pc__foot">
+        <details className="pc__src">
+          <summary>Quellen <span className="v">({m.sources.length})</span>, Stand <time dateTime={m.checked}>{fmtDate(m.checked)}</time></summary>
+          <SourceList maker={m} />
+        </details>
+      </footer>
+    </article>
+  );
+};
+
+export const Cell = ({ slug, field, v, note }) => {
+  const m = makers.get(slug);
+  return (
+    <td data-state={v === "Nicht angegeben" ? "na" : v === "Auf Anfrage" ? "anfrage" : "value"}>
+      <span className="pt__v">{v}{note && <sup>{note}</sup>}</span> {v !== "Nicht angegeben" && <Refs maker={m} field={field} />}
+    </td>
+  );
+};
+
+export const CSS = `
+.pcs { margin: 16px 0 32px; border-top: 2px solid var(--rule); }
+.pc { padding: 20px 0 22px; border-bottom: 1px solid var(--rule); scroll-margin-top: 16px; }
+.pc__head { display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: 12px; align-items: baseline; }
+.pc__no { font-family: var(--mono); font-size: 0.8125rem; color: var(--violet); }
+.body .pc__name { margin: 0; font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); font-weight: 700; line-height: 1.15; }
+.body .pc__fit { grid-column: 2; margin: 8px 0 0; justify-self: start; padding: 3px 8px; border: 1.5px solid var(--violet);
+  font-family: var(--mono); font-size: 0.6875rem; color: var(--violet); }
+.pc--op .pc__fit { background: var(--violet); color: var(--on-ink); }
+.pc > :not(.pc__head) { margin-left: calc(3rem + 12px); }
+.body .pc__sum { margin-top: 12px; margin-bottom: 14px; max-width: var(--measure); }
+.pc__spec { margin: 0 0 16px; border-top: 1px solid var(--rule); max-width: 880px; }
+.pc__spec > div { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--hair); }
+.pc__spec dt { font-size: 0.75rem; font-weight: 500; color: var(--ink-2); padding-top: 0.2em; }
+.pc__spec dd { margin: 0; font-family: var(--mono); font-size: 0.8125rem; line-height: 1.5; overflow-wrap: anywhere; }
+.pc .na { color: var(--ink-2); }
+.pc__verdict { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; max-width: 880px; }
+.body .pc__verdict h4 { margin: 0 0 6px; font-size: 0.9375rem; font-weight: 700; }
+.pc__verdict ul { margin: 0 0 12px; padding-left: 1.1em; }
+.pc__verdict li { margin-bottom: 0.35em; font-size: 0.9375rem; line-height: 1.45; }
+.pc__verdict section:last-child li::marker { content: "– "; color: var(--ink-2); }
+.body .pc__price { margin-top: 4px; margin-bottom: 12px; font-size: 1rem; }
+.pc__label { font-weight: 700; }
+.pc__price .v { font-family: var(--mono); font-size: 0.9375rem; }
+.pc__foot { font-size: 0.8125rem; color: var(--ink-2); }
+.pc__src summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; gap: 4px; }
+.pc__src .v, .pc__src time { font-family: var(--mono); font-size: 0.75rem; }
+.ref { white-space: nowrap; font-family: var(--mono); font-size: 0.6875rem; font-weight: 400; vertical-align: 0.25em; }
+.ref a { color: var(--violet); text-decoration: none; padding: 0 1px; }
+.ref a:hover { text-decoration: underline; }
+.srcs { margin: 6px 0 4px; padding-left: 2.2em; font-family: var(--mono); font-size: 0.75rem; line-height: 1.5; }
+.srcs a { display: inline-block; padding: 4px 0; overflow-wrap: anywhere; }
+.pw { width: 100%; max-width: 620px; margin: 12px 0 24px; border-collapse: collapse; border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); font-size: 0.9375rem; }
+.pw caption { caption-side: top; text-align: left; padding: 0 0 8px; font-size: 0.8125rem; font-weight: 600; color: var(--violet); }
+.pw th, .pw td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--hair); }
+.pw td { font-family: var(--mono); font-size: 0.875rem; }
+.pt { margin: 16px 0 24px; }
+.pt__scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); background: var(--sheet); }
+.pt__t { border-collapse: separate; border-spacing: 0; min-width: 900px; width: 100%; font-size: 0.875rem; }
+.pt__t caption { caption-side: top; text-align: left; padding: 8px 0; font-size: 0.8125rem; font-weight: 600; color: var(--violet); }
+.pt__t th, .pt__t td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--hair); }
+.pt__t thead th { font-size: 0.75rem; font-weight: 600; background: var(--violet-tint); border-bottom: 1px solid var(--rule); }
+.pt__t tbody tr:last-child > * { border-bottom: 0; }
+.pt__t tbody th { font-weight: 700; min-width: 9rem; }
+.pt__t th:first-child { position: sticky; left: 0; z-index: 1; background: var(--sheet); border-right: 1px solid var(--rule); }
+.pt__t thead th:first-child { background: var(--violet-tint); z-index: 2; }
+.pt__t td { font-family: var(--mono); font-size: 0.8125rem; line-height: 1.45; }
+.pt__t td[data-state="na"] .pt__v { color: var(--ink-2); font-style: italic; }
+.pt__notes { margin-top: 12px; max-width: var(--measure); color: var(--ink-2); }
+.body .pt__notes p { margin: 0 0 0.5em; font-size: 0.875rem; }
+@media (max-width: 760px) {
+  .pc > :not(.pc__head) { margin-left: 0; }
+  .pc__spec > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .pc__verdict { grid-template-columns: minmax(0, 1fr); }
+}
+`;
+
+<style href="polster-post" precedence="default">{CSS}</style>
+
+<p className="stand">Daten der Hersteller von deren Websites, Stand November 2026.</p>
+
+## Was gehört zu den Polstern von Fitnessgeräten?
+
+Polster von Fitnessgeräten bilden Sitz, Rückenlehne und Pads und bestehen aus Schaumstoff unter einem Bezug aus Leder oder einem anderen Material. Der Vergleich richtet sich an Betreiber gewerblicher Fitnessstudios im B2B-Einkauf. Alle Herstellerdaten gelten für Deutschland, Österreich und die Schweiz, Stand 26.11.2026.
+
+Vor der Bestellung prüfen Sie drei Punkte:
+
+- Polsterfarbe und Logo: Passen Farbe, Nähte und Logo zu Ihrem Studio, und kostet eine Wunschfarbe Aufpreis?
+- Polstergarantie: Wie lange gilt sie, und deckt sie Teile, Anfahrt und Arbeitszeit?
+- Nachbestellung und Ersatzpolster: Liefert der Hersteller später ein Polster in derselben Farbe nach?
+
+Polster tragen im Studio jeden Tag viele Mitglieder. Welche Rolle sie neben Rahmen und Stapel spielen, zeigt die Übersicht [Merkmale gewerblicher Fitnessgeräte](/profi-fitnessgeraete). Was Studiogeräte von Heimgeräten trennt, lesen Sie unter [gewerbliche und private Fitnessgeräte](/gewerbliche-vs-private-fitnessgeraete). Wie [Leder](https://de.wikipedia.org/wiki/Leder) entsteht und welche Arten es gibt, erklärt Wikipedia.
+
+<figure className="fig">
+  <img src="/img/brustpresse-gruen-cognac-leder.webp" alt="Telju-Brustpresse mit grünem Rahmen und cognacfarbenem Lederpolster" width="800" height="533" loading="lazy" decoding="async" />
+</figure>
+
+## Schnell wählen: Welche Polster passen zu welchem Fitnessstudio?
+
+Welche Polster zu einem Fitnessstudio passen, hängt davon ab, ob das Studio eigene Farben, ein Logo auf dem Polster, eine längere Polstergarantie oder Standardfarben braucht. Alle Angaben stammen von den Herstellern, Stand 26.11.2026.
+
+Eigene Farben bietet Panatta mit über 2.000 Farbkombinationen für Rahmen und Polster. gym80 nennt 18 Standard-Polsterfarben, Atlantis 12 Standardfarben und 44 weitere auf Anfrage. Bei Telju Fitness wählen Sie die Polsterfarbe frei und ohne Aufpreis.
+
+gym80 bringt Logos gestickt oder gelasert auf das Polster, Panatta als Stickerei. Telju Fitness stickt das Logo ins Leder, Atlantis nennt Logos auf dem Polster.
+
+Eine Polstergarantie von 1 Jahr nennen gym80 und Gymleco. Bei gym80 gilt das Jahr laut Garantiebestimmung für SYGNUM für die Verfärbung und den Schaumstoff der Polster.
+
+Reichen Standardfarben, führt Gymleco Polster in Schwarz, Rot oder Braun. Precor liefert Polster in Schwarz und nennt für weitere Polsterfarben eine längere Lieferzeit.
+
+<QuickPick rows={picks} caption="Schnell wählen: Studiotyp und passende Hersteller für Polster" />
+
+Lesen Sie die Tabelle von Ihrem Studiotyp aus. Ein Studio kann in mehrere Zeilen fallen, etwa wenn es eigene Farben und ein Logo will. Fragen Sie die Hersteller aus beiden Zeilen zuerst an.
+
+Telju Fitness betreibt diese Website und steht in drei der fünf Zeilen. In der Zeile zur Polstergarantie fehlt Telju Fitness, denn Telju Fitness nennt 6 Monate auf Polster.
+
+## Was Telju Fitness bei Polstern bietet
+
+Telju Fitness bezieht die Polster mit Leder, Farbe und Lederart wählen Sie frei. Dazu kommen Kontrastnähte und ein Logo, das Telju Fitness ins Leder stickt. Telju Fitness berechnet dafür keinen Aufpreis, schon ab einem Gerät.
+
+Die freien Wunschfarben gelten für die Serien SHOCK, Heavy Lifters und PEAK sowie für Racks. Wunschfarbe und Logo verlängern die Lieferzeit von im Schnitt 90 Arbeitstagen nicht. Nachbestellungen in denselben Polsterfarben garantiert Telju Fitness auch später.
+
+Für größere Projekte schickt Telju Fitness vorab Muster der Polster. Laut Erfahrungswert von Telju Fitness halten Leder und Nähte über 10 Jahre bei intensiver Nutzung im Studio.
+
+Auf Polster gibt Telju Fitness 6 Monate Garantie. Die Garantie deckt Teile, Anfahrt des Technikers und Arbeitszeit.
+
+Telju Fitness sitzt in Moerdijk in den Niederlanden und hat keinen Standort in Deutschland, Österreich oder der Schweiz. Die Angaben stammen von Telju Fitness, Stand 26.11.2026.
+
+<table className="pw">
+  <caption>Polster bei Telju Fitness, Stand 26.11.2026</caption>
+  <thead><tr><th scope="col">Merkmal</th><th scope="col">Angabe</th></tr></thead>
+  <tbody>{telju.map((t) => <tr key={t.part}><th scope="row">{t.part}</th><td>{t.value}</td></tr>)}</tbody>
+</table>
+
+### Leder und Lederart
+
+Telju Fitness bezieht die Polster mit Leder. Sie wählen Farbe und Lederart selbst. Legen Sie die Wahl neben Ihr Konzept und lassen Sie sich bei einem größeren Projekt ein Muster schicken.
+
+### Farben und Nähte
+
+Die Polsterfarbe wählen Sie frei, die Nähte setzt Telju Fitness auf Wunsch in einer Kontrastfarbe. Im Studio Pillars of Strength in Dordrecht stehen Geräte mit dunkelgrauem Rahmen, braunem Leder und weißen Nähten, ohne Aufpreis.
+
+<figure className="fig">
+  <img src="/img/kraftgeraete-braunes-leder-grauer-rahmen.webp" alt="Telju-Kraftgeräte mit braunem Leder und dunkelgrauem Rahmen in einem Fitnessstudio" width="1000" height="666" loading="lazy" decoding="async" />
+</figure>
+
+### Logo im Leder
+
+Telju Fitness stickt Ihr Logo ins Leder des Polsters. Am Rahmen ist das Logo als Prägung oder Lasergravur möglich. So tragen Sitz und Rahmen dieselbe Marke.
+
+### Kein Aufpreis, keine längere Lieferzeit
+
+Für die Individualisierung berechnet Telju Fitness nichts extra, auch bei einem einzelnen Gerät. Die Lieferzeit bleibt bei im Schnitt 90 Arbeitstagen ab Auftragsbestätigung. Rechnen Sie vom Eröffnungstag zurück, bevor Sie bestellen.
+
+### Polstergarantie
+
+Auf Polster gibt Telju Fitness 6 Monate, auf den Rahmen von Kraftgeräten 6 Jahre. Fällt ein Polster in dieser Zeit unter die Garantie, zahlen Sie weder Teil noch Anfahrt und Arbeitszeit.
+
+### Muster und Nachbestellung
+
+Bei größeren Projekten schickt Telju Fitness Muster der Polster vorab. Spätere Nachbestellungen in denselben Stahl- und Polsterfarben garantiert Telju Fitness. Das hilft, wenn Sie ein zweites Studio im selben Look eröffnen.
+
+### Haltbarkeit
+
+Telju Fitness nennt als Erfahrungswert über 10 Jahre Nutzung unter hoher Last im Studio. Im Schnitt frischen Betreiber die Polster nach 10 Jahren auf. Diese Zahl ist ein Erfahrungswert von Telju Fitness und keine Garantie. Wer hinter Telju Fitness steht, lesen Sie unter [Über uns](/ueber-uns).
+
+### Weniger geeignet, wenn
+
+- Sie eine Polstergarantie über 6 Monate erwarten. gym80 und Gymleco nennen je 1 Jahr.
+- Sie die Geräte in wenigen Wochen brauchen. Die Lieferzeit liegt im Schnitt bei 90 Arbeitstagen.
+- Sie einen Standort in Deutschland, Österreich oder der Schweiz erwarten. Telju Fitness sitzt in Moerdijk in den Niederlanden.
+
+## Polster und Bezüge der Hersteller im Einzelnen
+
+Von elf verglichenen Herstellern nennen acht konkrete Angaben zu Polstern: Telju Fitness, Atlantis, DHZ Fitness, gym80, Gymleco, Life Fitness, Panatta und Precor. Matrix, Prime Fitness und Technogym nennen keine Polsterfarben. Die Angaben stammen von den Herstellern, Stand 26.11.2026.
+
+Sechs Hersteller nennen eine Polstergarantie: gym80 und Gymleco je 1 Jahr, Telju Fitness und DHZ Fitness je 6 Monate. Atlantis gibt 180 Tage auf Polster, Life Fitness 3 Monate auf „Polster / Kosmetik“. Panatta und Precor nennen keine Garantie mit dem Begriff Polster.
+
+Beim Bezugsmaterial nennt nur Telju Fitness Leder. Life Fitness bietet eine Materialauswahl auf Anfrage über den Vertrieb, die übrigen Hersteller nennen kein Material. Atlantis fertigt die Polster selbst in Laval.
+
+DHZ Fitness nennt Polsterfarben je Serie, bei S FORCE zum Beispiel 5. Panatta nennt über 2.000 Farbkombinationen und optionale Sonder-Texturen.
+
+Matrix nennt fünf Rahmenfarben, aber keine Polsterfarben. Technogym bietet mit Technogym Atelier individuelle Geräteausführungen passend zur Markenidentität, ohne Polster einzeln zu beschreiben. Prime Fitness veröffentlicht keine Farboptionen für Geräte. Diese drei Hersteller haben deshalb keine eigene Karte.
+
+Auf jeder Karte steht unter „Weniger geeignet, wenn“, wo eine Angabe fehlt oder nur eingeschränkt gilt. Unter „Stark bei“ stehen nur Angaben, die der Hersteller selbst veröffentlicht.
+
+<div className="pcs">
+  {cards.map((c, i) => <PolsterCard key={c.slug} card={c} index={i} />)}
+</div>
+
+<figure className="fig">
+  <img src="/img/fitnessstudio-kabelzugtuerme-rote-polster.webp" alt="Fitnessstudio mit schwarzen Telju-Kabelzugtürmen und roten Polstern" width="1000" height="667" loading="lazy" decoding="async" />
+</figure>
+
+## Übersichtstabelle: Polsterfarben, Logo und Polstergarantie
+
+Die Polstergarantie der Hersteller reicht von 3 Monaten bei Life Fitness bis 1 Jahr bei gym80 und Gymleco. Atlantis nennt 180 Tage, Telju Fitness und DHZ Fitness geben je 6 Monate. Panatta und Precor geben keine Polstergarantie an.
+
+Bei den Polsterfarben nennt Panatta über 2.000 Farbkombinationen, gym80 18 Standardfarben und Atlantis 12 plus 44 auf Anfrage. Gymleco führt Schwarz, Rot oder Braun. Precor liefert Polster in Schwarz, weitere Polsterfarben kommen mit längerer Lieferzeit.
+
+Telju Fitness bietet Polsterfarbe und Logo ohne Aufpreis an. Zum Aufpreis für Polsterfarben machen die anderen Hersteller keine Angabe.
+
+Ein Logo auf dem Polster nennen Atlantis, gym80, Panatta und Telju Fitness, DHZ Fitness nennt Logo-Branding auf den Geräten. Der Wert „Nicht angegeben“ heißt, dass der Hersteller die Angabe nicht auf seiner Website nennt. Stand der Herstellerdaten ist der 26.11.2026.
+
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: graph(itemList) }} />
+
+<div className="pt">
+  <div className="pt__scroll" tabIndex={0} role="region" aria-label="Übersichtstabelle Polster, horizontal scrollbar">
+    <table className="pt__t">
+      <caption>Polster von acht Herstellern, Stand 26.11.2026</caption>
+      <thead>
+        <tr>
+          <th scope="col">Hersteller</th>
+          <th scope="col">Polsterfarben</th>
+          <th scope="col">Logo auf dem Polster</th>
+          <th scope="col">Bezugsmaterial</th>
+          <th scope="col">Polstergarantie</th>
+          <th scope="col">Aufpreis Polsterfarbe</th>
+          <th scope="col">Preis</th>
+        </tr>
+      </thead>
+      <tbody>
+        {cards.map((c) => (
+          <tr key={c.slug}>
+            <th scope="row"><a href={`#hersteller-${c.slug}`}>{text(makers.get(c.slug), "name")}</a></th>
+            <Cell slug={c.slug} field="customisation" v={c.farben} />
+            <Cell slug={c.slug} field="customisation" v={c.logo === "Nicht angegeben" ? "Nicht angegeben" : c.slug === "dhz-fitness" ? "Teilweise" : "Ja"} note={c.slug === "dhz-fitness" ? "1" : undefined} />
+            <Cell slug={c.slug} field="customisation" v={c.slug === "telju-fitness" ? "Leder" : c.slug === "life-fitness" ? "Auf Anfrage" : "Nicht angegeben"} />
+            <Cell slug={c.slug} field="frame_warranty" v={c.garantie} note={c.slug === "gym80" ? "2" : undefined} />
+            <Cell slug={c.slug} field="customisation" v={c.slug === "telju-fitness" ? "Nein" : "Nicht angegeben"} note={c.slug === "precor" ? "3" : undefined} />
+            <Cell slug={c.slug} field="price_publication" v="Auf Anfrage" note={c.slug === "telju-fitness" ? "4" : undefined} />
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <div className="pt__notes">
+    <p><sup>1</sup> DHZ Fitness nennt Logo-Branding auf den Geräten, ohne zu sagen, ob das Logo auf dem Polster sitzt.</p>
+    <p><sup>2</sup> Garantiebestimmung SYGNUM: 1 Jahr auf Polster-Verfärbung und auf Polster-Schaumstoff/-Dämmung, gültig für Lieferungen ab Juli 2021.</p>
+    <p><sup>3</sup> Precor nennt keinen Aufpreis, aber eine längere Lieferzeit für weitere Polsterfarben.</p>
+    <p><sup>4</sup> Telju Fitness nennt einen Einstiegspreis: Einzelgeräte ab 1.800 €, den genauen Preis im Angebot.</p>
+    <p>„Nicht angegeben“ heißt: Der Hersteller nennt den Wert nicht auf seiner Website. Die Quellen jedes Werts stehen in den Klammern und auf der Karte des Herstellers.</p>
+  </div>
+</div>
+
+Bei jedem Hersteller mit veröffentlichten Fristen ist die Polstergarantie kürzer als die Garantie auf den Rahmen. Planen Sie deshalb ein, dass Sie Polster während der Nutzung der Geräte selbst bezahlen.
+
+Fragen Sie bei jeder Garantie, ob sie nur das Teil oder auch Anfahrt und Arbeitszeit deckt. Lassen Sie sich die Fristen schriftlich ins Angebot schreiben.
+
+## Woran erkennen Sie gute Polster für Fitnessgeräte?
+
+Gute Polster für Fitnessgeräte erkennen Sie an den Antworten auf fünf Fragen an den Hersteller. Die Fragen betreffen Bezugsmaterial, Schaumstoff, Polstergarantie, Nachbestellung in gleicher Farbe und die Lieferzeit für Sonderfarben.
+
+In den Daten dieses Vergleichs nennt kein Hersteller Dichte oder Dicke des Schaumstoffs. Nur gym80 nennt den Schaumstoff in den Garantiebestimmungen, mit 1 Jahr für SYGNUM. Beim Bezug nennt nur Telju Fitness Leder als Material.
+
+Preise für Ersatzpolster nennt keiner der verglichenen Hersteller auf seiner Website. Fragen Sie deshalb im Angebotsgespräch danach. Lassen Sie sich vor dem Kauf ein Muster des Bezugs in Ihrer Farbe schicken. Die Herstellerangaben haben den Stand 26.11.2026.
+
+Beim [Schaumstoff](https://de.wikipedia.org/wiki/Schaumstoff) unter dem Bezug zählt, wie er nach Jahren unter Last zurückfedert. Setzen Sie sich bei einem Test auf Bank und Beinpresse und drücken Sie die Kanten der Polster. Vergleichen Sie dabei Geräte, die schon länger im Showroom stehen, mit neuen.
+
+<figure className="fig">
+  <img src="/img/hantelbaenke-kurzhantelablage-holzwand.webp" alt="Verstellbare Telju-Hantelbänke und Kurzhantelablage vor einer Holzwand" width="900" height="600" loading="lazy" decoding="async" />
+</figure>
+
+Prüfen Sie die Polster an Bänken, Beinpresse und Beinstrecker besonders genau. Fragen Sie, ob der Hersteller einzelne Polster tauscht oder nur ganze Baugruppen. Das bestimmt, was ein Ersatzpolster später kostet.
+
+Schwere Lasten drücken Sitz und Rückenlehne fester in den Schaumstoff. Planen Sie Polster und Gewichte deshalb zusammen. Welche Stapel die Hersteller anbieten, steht unter [Gewichtsstapel bei Kraftgeräten](/gewichtsstapel-vergleich). Auch an Ergometer und Rudergerät tragen Sitze Dauerlast, mehr dazu im [Vergleich der Profi-Cardiogeräte](/profi-cardiogeraete-vergleich).
+
+<figure className="fig">
+  <img src="/img/telju-beinstrecker-lehne-aufrecht.webp" alt="Telju-Beinstrecker mit aufrecht gestellter Rückenlehne" width="1000" height="667" loading="lazy" decoding="async" />
+</figure>
+
+### Fragen für jedes Angebotsgespräch
+
+Stellen Sie jedem Hersteller dieselben fünf Fragen und lassen Sie die Antworten ins Angebot schreiben.
+
+1. Aus welchem Material besteht der Bezug, und welche Arten stehen zur Wahl?
+2. Welcher Schaumstoff steckt unter dem Bezug, und welche Dichte hat er?
+3. Wie lange gilt die Polstergarantie, und deckt sie Teile, Anfahrt und Arbeitszeit?
+4. Liefern Sie später Ersatzpolster in derselben Farbe, und zu welchem Preis?
+5. Verlängern Sonderfarbe oder Logo die Lieferzeit, und kosten sie Aufpreis?
+
+<figure className="fig fig--narrow">
+  <img src="/img/telju-verstellbare-hantelbank.webp" alt="Verstellbare Telju-Hantelbank" width="700" height="466" loading="lazy" decoding="async" />
+</figure>
+
+## Häufige Fragen zu Polstern für Fitnessgeräte
+
+<div className="faq">
+  {faq.map((f) => (
+    <section key={f.q}>
+      <h3>{f.q}</h3>
+      {f.a.map((p) => <p key={p}>{p}</p>)}
+    </section>
+  ))}
+</div>
+
+<aside className="cta" aria-label="Angebot anfragen">
+  <p>Telju Fitness betreibt profi-fitnessgeräte.de und erstellt auf Anfrage ein Angebot mit Polstern in Ihren Farben. Telju Fitness antwortet innerhalb von 24 Stunden.</p>
+  <a className="cta__btn" href="/kontakt">Angebot anfragen</a>
+</aside>
+
+<p className="tm">Alle genannten Marken und Produktnamen gehören ihren jeweiligen Inhabern und dienen hier nur dem sachlichen Vergleich. Außer mit Telju Fitness steht profi-fitnessgeräte.de mit keinem der genannten Hersteller in Verbindung.</p>

@@ -1,0 +1,43 @@
+
+  DE  |  blog  |  2218 words, 188 sentences, 67 paragraphs
+  Wiener Sachtextformel: 7.8
+  sentences: mean 11.8, spread 4.5, longest 46
+
+  pass  reading level           Wiener Sachtextformel 7.8, cap 9, rewrite above 11
+  FAIL  sentence length         longest 46 words, cap 25, 1 over
+  pass  length variety          standard deviation 4.5, mean 11.8, longest 46
+  pass  no metronome            20 runs of three near-identical sentence lengths, budget 23
+  FAIL  banned fillers          1 hits
+  pass  banned words            0 hits
+  FAIL  banned phrases          3 hits
+  pass  banned structures       0 hits
+  pass  no em dash              0 em dashes, 0 en dashes
+  FAIL  no landing sentence     1 paragraphs end on 4 words or fewer
+  pass  fragment budget         3 fragments, budget 5
+  FAIL  no rule of three        24 three-item lists
+  pass  active voice            0 passive sentences, 0% of the text
+  pass  wh- openers             9 sentences open on a wh- word, 5%
+  note  nominalisation          2.2 per 100 words, cap 2.0
+  pass  noun stacks             0 runs of 3+ stacked nouns
+  note  formatting              1 curly quotes, 0 emoji or symbols
+  note  sentence case headings  3 of 15 headings use title case
+
+    line 103  filler: sehr
+    line 53   banned phrase: zusätzlich
+    line 75   banned phrase: außerdem
+    line 169  banned phrase: außerdem
+    landing sentence: April 2026.
+    long sentence (46 words): <Cell slug={r.slug} field="frame_warranty" v={r.rahmen} note={r.rnote} refs={r.rahmen !== 
+    rule of three: Beim Kauf von Profi-Fitnessgeräten achten Sie auf sechs Punkte: Rahmen und Verarbeitung, G
+    rule of three: Die Angaben gelten für den B2B-Kauf durch gewerbliche Studios in Deutschland, Österreich u
+    rule of three: Dieser Ratgeber richtet sich an Betreiber, die ein Studio neu bauen, erweitern oder modern
+    rule of three: Am Gerät sehen Sie sich Rahmen, Schweißnähte, Bewegung und Polster an, bei den Unterlagen 
+    rule of three: Zusammen sind das fünf Prüfschritte, vier am Gerät und einer bei den Unterlagen.
+    rule of three: Dafür brauchen Sie ein Gerät, das Sie anfassen und bewegen können.
+    rule of three: Wenn Sie das Gerät bewegen, sollte es gleichmäßig und ohne Spiel laufen.
+    rule of three: Matrix, Prime Fitness und Technogym veröffentlichen keine Rahmengarantie.
+    rule of three: Lebenslang, 25 Jahre und 10 Jahre beziehen sich jeweils auf den Rahmen und nicht auf Polst
+    rule of three: Ein Studio mit vielen erfahrenen Kraftsportlern braucht dagegen oft schwere Lasten an Bein
+
+  FAIL, 5 hard failures
+

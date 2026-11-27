@@ -1,0 +1,16 @@
+verify /telju-heavy-lifters-line  (26.11.2026)
+
+PASS  H1 keyword-first: "Telju Heavy Lifters Line: Kraftgeräte mit Steckgewichten bis 160 kg" (one H1)
+PASS  title 50 chars, description 151 chars
+PASS  internal links in body: 4 distinct (/profi-fitnessgeraete, /gewichtsstapel-vergleich, /telju-produktion-und-qualitaet, /ueber-uns) + /kontakt CTA; all 3 link-map links_out with exact anchors; 2 targets unpublished -> render as text until live
+PASS  related: telju-produktion-und-qualitaet, gewichtsstapel-vergleich (link-map order)
+PASS  outbound: 2 (de.wikipedia.org/wiki/Krafttraining, telju.de/kraftgerate/bodybuilding-gerate 200), new tab via SmartLink
+PASS  images: 4 for ~1.290 words (1 per ~320), manifest alt, width/height, loading=lazy
+PASS  schema rendered: BlogPosting, BreadcrumbList, FAQPage (5 Q/A)
+PASS  operator disclosure: byline row "Betrieben von Telju Fitness BeNeLux B.V., einem der verglichenen Hersteller." + body sentence in section 1 + CTA
+PASS  stack wording: "bis 160 kg"; 200 kg only as option on the horizontale Beinpresse; no "bis 200 kg" claim for the line
+PASS  no ISO 20957 / EN 957 / Klasse S; no prices per machine; no competitor named
+PASS  tables are JSX (no remark-gfm)
+PASS  word count (prose incl. FAQ): 1288 (write-right lint)
+PASS  similarity vs telju.de blog: site max 0.23 < 0.30
+PASS  npm run build (exit 0) and SHOW_DRAFTS=1 npm run build (exit 0)

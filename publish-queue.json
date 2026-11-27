@@ -1,0 +1,91 @@
+{
+  "$comment": "Publish queue for this site. startDate null means not scheduled. An entry is due on its date, or on startDate + offsetDays when date is null. status: queued | published | failed. Ask before changing the order.",
+  "site": "https://xn--profi-fitnessgerte-0tb.de",
+  "startDate": null,
+  "entries": [
+    {
+      "slug": "profi-cardiogeraete-vergleich",
+      "week": 1,
+      "offsetDays": 2,
+      "date": null,
+      "status": "queued"
+    },
+    {
+      "slug": "polster-und-bezuege-vergleich",
+      "week": 2,
+      "offsetDays": 7,
+      "date": null,
+      "status": "queued"
+    },
+    {
+      "slug": "wartung-fitnessgeraete-worauf-achten",
+      "week": 2,
+      "offsetDays": 10,
+      "date": null,
+      "status": "queued"
+    },
+    {
+      "slug": "profi-fitnessgeraete-kaufen-worauf-achten",
+      "week": 3,
+      "offsetDays": 15,
+      "date": null,
+      "status": "queued"
+    },
+    {
+      "slug": "telju-heavy-lifters-line",
+      "week": 3,
+      "offsetDays": 18,
+      "date": null,
+      "status": "queued"
+    },
+    {
+      "slug": "gewerbliche-vs-private-fitnessgeraete",
+      "week": 4,
+      "offsetDays": 23,
+      "date": null,
+      "status": "queued"
+    },
+    {
+      "slug": "haltbarkeit-fitnessgeraete",
+      "week": 5,
+      "offsetDays": 28,
+      "date": null,
+      "status": "queued"
+    },
+    {
+      "slug": "gewichtsstapel-vergleich",
+      "week": 5,
+      "offsetDays": 31,
+      "date": null,
+      "status": "queued"
+    },
+    {
+      "slug": "ce-und-iso-zertifikate-fitnessgeraete",
+      "week": 6,
+      "offsetDays": 36,
+      "date": null,
+      "status": "queued"
+    },
+    {
+      "slug": "rahmen-und-stahl-vergleich",
+      "week": 6,
+      "offsetDays": 39,
+      "date": null,
+      "status": "queued"
+    },
+    {
+      "slug": "bewegungsablauf-kraftgeraete-worauf-achten",
+      "week": 7,
+      "offsetDays": 44,
+      "date": null,
+      "status": "queued"
+    },
+    {
+      "slug": "telju-produktion-und-qualitaet",
+      "week": 8,
+      "offsetDays": 49,
+      "date": null,
+      "status": "queued"
+    }
+  ]
+}

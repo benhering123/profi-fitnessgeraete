@@ -1,0 +1,175 @@
+{
+  "language": "de",
+  "profile": "blog",
+  "words": 1273,
+  "sentences": 108,
+  "paragraphs": 43,
+  "checks": [
+    {
+      "check": "reading level",
+      "pass": true,
+      "detail": "Wiener Sachtextformel 7.5, cap 9, rewrite above 11",
+      "hard": true
+    },
+    {
+      "check": "sentence length",
+      "pass": true,
+      "detail": "longest 24 words, cap 25, 0 over",
+      "hard": true
+    },
+    {
+      "check": "length variety",
+      "pass": true,
+      "detail": "standard deviation 4.6, mean 11.8, longest 24",
+      "hard": false
+    },
+    {
+      "check": "no metronome",
+      "pass": true,
+      "detail": "9 runs of three near-identical sentence lengths, budget 13",
+      "hard": false
+    },
+    {
+      "check": "banned fillers",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "banned words",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "banned phrases",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "banned structures",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "no em dash",
+      "pass": true,
+      "detail": "0 em dashes, 0 en dashes",
+      "hard": true
+    },
+    {
+      "check": "no landing sentence",
+      "pass": true,
+      "detail": "0 paragraphs end on 4 words or fewer",
+      "hard": true
+    },
+    {
+      "check": "fragment budget",
+      "pass": true,
+      "detail": "1 fragments, budget 3",
+      "hard": true
+    },
+    {
+      "check": "no rule of three",
+      "pass": false,
+      "detail": "16 three-item lists",
+      "hard": true
+    },
+    {
+      "check": "active voice",
+      "pass": true,
+      "detail": "0 passive sentences, 0% of the text",
+      "hard": true
+    },
+    {
+      "check": "wh- openers",
+      "pass": true,
+      "detail": "1 sentences open on a wh- word, 1%",
+      "hard": true
+    },
+    {
+      "check": "nominalisation",
+      "pass": true,
+      "detail": "0.9 per 100 words, cap 2.0",
+      "hard": false
+    },
+    {
+      "check": "noun stacks",
+      "pass": true,
+      "detail": "0 runs of 3+ stacked nouns",
+      "hard": false
+    },
+    {
+      "check": "formatting",
+      "pass": true,
+      "detail": "0 curly quotes, 0 emoji or symbols",
+      "hard": false
+    },
+    {
+      "check": "sentence case headings",
+      "pass": false,
+      "detail": "4 of 12 headings use title case",
+      "hard": false
+    }
+  ],
+  "hits": {
+    "long_sentences": [],
+    "fillers": [],
+    "words": [],
+    "phrases": [],
+    "structures": [],
+    "landing_sentences": [],
+    "fragments": [
+      "Stock einer umgebauten Kirche."
+    ],
+    "rule_of_three": [
+      "Alle Angaben gelten für gewerbliche Fitnessstudios in Deutschland, Österreich und der Schw",
+      "Die Tabelle stellt SHOCK, Heavy Lifters Line und PEAK nebeneinander.",
+      "Jede SHOCK-Maschine gibt es auch als Heavy-Lifters-Version mit schwererem Stapel, bis 160 ",
+      "Die Angaben gelten für den B2B-Einkauf in Deutschland, Österreich und der Schweiz, Stand 2",
+      "Sie legen die Rahmenfarbe, die Lederfarbe, die Lederart und die Nahtfarbe fest.",
+      "Es bleibt bei 90 Arbeitstagen ab Auftrag für Produktion, Lieferung und Montage.",
+      "Produktion, Lieferung und Montage dauern 90 Arbeitstage ab Auftrag.",
+      "Die Garantie deckt Teile, Anfahrt und Arbeitszeit.",
+      "Für Gewichtsblöcke, Führungsstangen und Umlenkrollen gelten 2 Jahre, für bewegliche Teile,",
+      "In den Niederlanden, in Belgien und in den deutschen Grenzregionen zu den Niederlanden rep",
+      "Telju Fitness baut die Geräte in zwei Werken in Spanien, in Alcabón und Torrijos, und best",
+      "Produktion, Lieferung und Montage der Heavy Lifters Line dauern 90 Arbeitstage ab Auftrag.",
+      "Sie wählen aus 40 Farboptionen und legen Rahmenfarbe, Lederfarbe, Lederart und Nahtfarbe f",
+      "Ihr Logo kommt gestickt, lasergraviert oder als Prägung auf die Geräte.",
+      "Sie einen Anbieter mit Standort in Deutschland, Österreich oder der Schweiz suchen.",
+      "Produktion, Lieferung und Montage dauern 90 Arbeitstage ab Auftrag."
+    ],
+    "passive": [],
+    "wh_openers": [
+      "Wer hinter Telju Fitness steht, lesen Sie unter Über uns."
+    ],
+    "nominalisations": [
+      "ausstattung",
+      "bestellung",
+      "bonitätsprüfung",
+      "kraftübertragung",
+      "lieferung",
+      "prägung"
+    ],
+    "noun_stacks": [],
+    "title_case_headings": [
+      "Was ist die Telju Heavy Lifters Line?",
+      "Garantie, Lieferzeit und Service der Heavy Lifters Line",
+      "Häufige Fragen zur Telju Heavy Lifters Line",
+      "Ist die Heavy Lifters Line Plate Loaded?"
+    ]
+  },
+  "readability": {
+    "metric": "Wiener Sachtextformel",
+    "value": 7.5,
+    "direction": "lower"
+  },
+  "mean_sentence": 11.8,
+  "sd_sentence": 4.6,
+  "longest_sentence": 24,
+  "hard_failures": 1,
+  "pass": false
+}

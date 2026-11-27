@@ -1,0 +1,184 @@
+{
+  "language": "de",
+  "profile": "blog",
+  "words": 2085,
+  "sentences": 155,
+  "paragraphs": 65,
+  "checks": [
+    {
+      "check": "reading level",
+      "pass": true,
+      "detail": "Wiener Sachtextformel 7.4, cap 9, rewrite above 11",
+      "hard": true
+    },
+    {
+      "check": "sentence length",
+      "pass": true,
+      "detail": "longest 24 words, cap 25, 0 over",
+      "hard": true
+    },
+    {
+      "check": "length variety",
+      "pass": true,
+      "detail": "standard deviation 4.3, mean 13.5, longest 24",
+      "hard": false
+    },
+    {
+      "check": "no metronome",
+      "pass": true,
+      "detail": "11 runs of three near-identical sentence lengths, budget 19",
+      "hard": false
+    },
+    {
+      "check": "banned fillers",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "banned words",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "banned phrases",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "banned structures",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "no em dash",
+      "pass": true,
+      "detail": "0 em dashes, 0 en dashes",
+      "hard": true
+    },
+    {
+      "check": "no landing sentence",
+      "pass": true,
+      "detail": "0 paragraphs end on 4 words or fewer",
+      "hard": true
+    },
+    {
+      "check": "fragment budget",
+      "pass": true,
+      "detail": "0 fragments, budget 5",
+      "hard": true
+    },
+    {
+      "check": "no rule of three",
+      "pass": false,
+      "detail": "14 three-item lists",
+      "hard": true
+    },
+    {
+      "check": "active voice",
+      "pass": true,
+      "detail": "0 passive sentences, 0% of the text",
+      "hard": true
+    },
+    {
+      "check": "wh- openers",
+      "pass": true,
+      "detail": "9 sentences open on a wh- word, 6%",
+      "hard": true
+    },
+    {
+      "check": "nominalisation",
+      "pass": true,
+      "detail": "1.5 per 100 words, cap 2.0",
+      "hard": false
+    },
+    {
+      "check": "noun stacks",
+      "pass": true,
+      "detail": "0 runs of 3+ stacked nouns",
+      "hard": false
+    },
+    {
+      "check": "formatting",
+      "pass": true,
+      "detail": "0 curly quotes, 0 emoji or symbols",
+      "hard": false
+    },
+    {
+      "check": "sentence case headings",
+      "pass": false,
+      "detail": "2 of 16 headings use title case",
+      "hard": false
+    }
+  ],
+  "hits": {
+    "long_sentences": [],
+    "fillers": [],
+    "words": [],
+    "phrases": [],
+    "structures": [],
+    "landing_sentences": [],
+    "fragments": [],
+    "rule_of_three": [
+      "Die Norm DIN 31051 zählt die Wartung neben Inspektion, Instandsetzung und Verbesserung zu ",
+      "Alle Angaben gelten für gewerbliche Fitnessstudios in Deutschland, Österreich und der Schw",
+      "Ihr Personal schaut jeden Tag auf die Teile, die sich bewegen oder die Mitglieder berühren",
+      "Dazu zählen Steckstifte, Seile, Risse im Polster und lose Schrauben.",
+      "Bewegliche Teile, Griffe und Federn haben 1 Jahr Garantie, Gewichtsblöcke, Führungsstangen",
+      "Zu den beweglichen Teilen zählt Telju Fitness Gelenke, Buchsen, Schrauben und Lager.",
+      "Laufbandmotor und Mechanik haben 2 Jahre, Bildschirme und Elektronik 1 Jahr.",
+      "Matrix Fitness nennt für MATRIX SERVICE DIRECT ein Reaktionszeitfenster von 48 Stunden, mi",
+      "Precor, Technogym, Panatta, Matrix Fitness, DHZ Fitness und Life Fitness bieten Studios Wa",
+      "Eigene Techniker schickt Telju Fitness in die Niederlande, nach Belgien und in die deutsch",
+      "Telju Fitness hat keinen eigenen Standort in Deutschland, Österreich oder der Schweiz.",
+      "In Deutschland, Österreich und der Schweiz liefert Telju Fitness die Geräte ins Studio und",
+      "Wartung von Fitnessgeräten im Studio: Intervalle, Verschleißteile, Wartungsverträge der He",
+      "Klären Sie schriftlich, ob Ersatzteile und Anfahrt im Preis stecken."
+    ],
+    "passive": [],
+    "wh_openers": [
+      "Wer das Wartungspaket von Telju Fitness nutzt, trägt dort auch die ein",
+      "Was kostet die Wartung von Fitnessgeräten?",
+      "Wer darf Fitnessgeräte im Studio warten?",
+      "Was gehört in einen Wartungsvertrag für Fitnessgeräte?",
+      "Was tun, wenn ein Gerät im Studio ausfällt?",
+      "Welche Wartungsabstände nennt das Handbuch für jedes Gerät auf meiner ",
+      "Wer repariert in meiner Region, und wie heißt dieser Betrieb?",
+      "Wie schnell kommen Ersatzteile zu mir ins Studio?",
+      "Was kostet ein Wartungsvertrag für meine Geräteanzahl und meine Fläche"
+    ],
+    "nominalisations": [
+      "einweisung",
+      "garantieverlängerung",
+      "instandhaltung",
+      "instandsetzung",
+      "lieferung",
+      "nutzung",
+      "ordnung",
+      "planung",
+      "prüfung",
+      "rechtsberatung",
+      "verbesserung",
+      "versicherung",
+      "wartung"
+    ],
+    "noun_stacks": [],
+    "title_case_headings": [
+      "Wie regelt Telju Fitness Wartung und Service?",
+      "Was Telju Fitness bietet"
+    ]
+  },
+  "readability": {
+    "metric": "Wiener Sachtextformel",
+    "value": 7.4,
+    "direction": "lower"
+  },
+  "mean_sentence": 13.5,
+  "sd_sentence": 4.3,
+  "longest_sentence": 24,
+  "hard_failures": 1,
+  "pass": false
+}

@@ -1,0 +1,48 @@
+{
+  "page": "/telju-heavy-lifters-line",
+  "run": "2026-11-26",
+  "checks": ["self_contained", "answer_first", "word_budget", "entity_consistency", "type_match", "no_context_dependency", "attribution_ready"],
+  "scoring": "100 minus 12 per failed check, minus up to 8 for weak but passing items. Word budget is a ceiling; blocks under the floor pass (write-right forbids padding).",
+  "drafter": "write-right-drafter agent, profile blog, de",
+  "attempts": [
+    {
+      "attempt": 1,
+      "blocks": [
+        {"n": 1, "h2": "Was ist die Telju Heavy Lifters Line?", "type": "definitional (PSB)", "words": 71, "budget": "<=120",
+         "results": {"self_contained": "pass", "answer_first": "pass", "word_budget": "pass", "entity_consistency": "pass", "type_match": "pass", "no_context_dependency": "pass", "attribution_ready": "pass"},
+         "psb": {"keyword_in_sentence_1": "pass", "scope_and_jurisdiction_first_200_words": "pass (gewerbliche Fitnessstudios, B2B, DE/AT/CH, Stand 26.11.2026)", "no_meta_intro": "pass"},
+         "score": 94, "result": "PASS", "failures": []},
+        {"n": 2, "h2": "Wie schwer sind die Steckgewichte der Heavy Lifters Line?", "type": "factual", "words": 122, "budget": "120-150",
+         "results": {"self_contained": "pass", "answer_first": "pass", "word_budget": "pass", "entity_consistency": "pass", "type_match": "pass", "no_context_dependency": "pass", "attribution_ready": "pass"},
+         "score": 90, "result": "PASS", "failures": [], "notes": "HolyFit sentence moved to Layer 2 in the final page so block 2 stays on the stack question; wording kept."},
+        {"n": 3, "h2": "Was unterscheidet Heavy Lifters von SHOCK und PEAK?", "type": "comparison", "words": 127, "budget": "120-150",
+         "results": {"self_contained": "pass", "answer_first": "pass", "word_budget": "pass", "entity_consistency": "pass", "type_match": "pass", "no_context_dependency": "pass", "attribution_ready": "pass"},
+         "score": 92, "result": "PASS", "failures": []},
+        {"n": 4, "h2": "Für welche Fitnessstudios eignen sich die Heavy Lifters?", "type": "thesis_first", "words": 129, "budget": "120-150",
+         "results": {"self_contained": "pass", "answer_first": "pass", "word_budget": "pass", "entity_consistency": "pass", "type_match": "fail", "no_context_dependency": "pass", "attribution_ready": "fail"},
+         "score": 76, "result": "FAIL",
+         "failures": [
+           {"check": "type_match", "now": "thesis and evidence, then a service paragraph (Moerdijk, Grenzregion, Servicepartner)", "needs": "thesis, evidence, then scope of the thesis (who it is for and where the line stops)"},
+           {"check": "attribution_ready", "now": "a third of the block answers 'who repairs', which matches the section-6 query, not 'heavy lifters fitnessstudio'", "needs": "every sentence on studio fit; HolyFit repeat from block 2 removed"}
+         ]},
+        {"n": 5, "h2": "Welche Farben und Logos gibt es für die Heavy Lifters Line?", "type": "factual", "words": 93, "budget": "120-150",
+         "results": {"self_contained": "pass", "answer_first": "pass", "word_budget": "pass (ceiling; no more facts in F6/F7/F8/F17, not padded)", "entity_consistency": "pass", "type_match": "pass", "no_context_dependency": "pass", "attribution_ready": "pass"},
+         "score": 88, "result": "PASS", "failures": []},
+        {"n": 6, "h2": "Garantie, Lieferzeit und Service der Heavy Lifters Line", "type": "factual", "words": 127, "budget": "120-150",
+         "results": {"self_contained": "pass", "answer_first": "pass", "word_budget": "pass", "entity_consistency": "pass", "type_match": "pass", "no_context_dependency": "pass", "attribution_ready": "pass"},
+         "score": 90, "result": "PASS", "failures": []}
+      ]
+    },
+    {
+      "attempt": 2,
+      "blocks": [
+        {"n": 4, "h2": "Für welche Fitnessstudios eignen sich die Heavy Lifters?", "type": "thesis_first", "words": 118, "budget": "120-150",
+         "results": {"self_contained": "pass", "answer_first": "pass", "word_budget": "pass", "entity_consistency": "pass", "type_match": "pass", "no_context_dependency": "pass", "attribution_ready": "pass"},
+         "score": 88, "result": "PASS", "failures": [],
+         "change": "Service paragraph and HolyFit repeat removed; scope sentence added (B2B, DE/AT/CH, Stand 26.11.2026) and the 160-kg limit stated as the edge of the thesis."}
+      ]
+    }
+  ],
+  "escalations": [],
+  "summary": "6 blocks, 5 passed on attempt 1, block 4 passed on attempt 2. No block failed twice."
+}

@@ -1,0 +1,159 @@
+{
+  "language": "de",
+  "profile": "blog",
+  "words": 1288,
+  "sentences": 112,
+  "paragraphs": 43,
+  "checks": [
+    {
+      "check": "reading level",
+      "pass": true,
+      "detail": "Wiener Sachtextformel 7.0, cap 9, rewrite above 11",
+      "hard": true
+    },
+    {
+      "check": "sentence length",
+      "pass": true,
+      "detail": "longest 24 words, cap 25, 0 over",
+      "hard": true
+    },
+    {
+      "check": "length variety",
+      "pass": true,
+      "detail": "standard deviation 4.3, mean 11.5, longest 24",
+      "hard": false
+    },
+    {
+      "check": "no metronome",
+      "pass": true,
+      "detail": "14 runs of three near-identical sentence lengths, budget 14",
+      "hard": false
+    },
+    {
+      "check": "banned fillers",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "banned words",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "banned phrases",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "banned structures",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "no em dash",
+      "pass": true,
+      "detail": "0 em dashes, 0 en dashes",
+      "hard": true
+    },
+    {
+      "check": "no landing sentence",
+      "pass": true,
+      "detail": "0 paragraphs end on 4 words or fewer",
+      "hard": true
+    },
+    {
+      "check": "fragment budget",
+      "pass": true,
+      "detail": "1 fragments, budget 3",
+      "hard": true
+    },
+    {
+      "check": "no rule of three",
+      "pass": true,
+      "detail": "0 three-item lists",
+      "hard": true
+    },
+    {
+      "check": "active voice",
+      "pass": true,
+      "detail": "1 passive sentences, 1% of the text",
+      "hard": true
+    },
+    {
+      "check": "wh- openers",
+      "pass": true,
+      "detail": "1 sentences open on a wh- word, 1%",
+      "hard": true
+    },
+    {
+      "check": "nominalisation",
+      "pass": true,
+      "detail": "0.5 per 100 words, cap 2.0",
+      "hard": false
+    },
+    {
+      "check": "noun stacks",
+      "pass": true,
+      "detail": "0 runs of 3+ stacked nouns",
+      "hard": false
+    },
+    {
+      "check": "formatting",
+      "pass": true,
+      "detail": "0 curly quotes, 0 emoji or symbols",
+      "hard": false
+    },
+    {
+      "check": "sentence case headings",
+      "pass": false,
+      "detail": "4 of 12 headings use title case",
+      "hard": false
+    }
+  ],
+  "hits": {
+    "long_sentences": [],
+    "fillers": [],
+    "words": [],
+    "phrases": [],
+    "structures": [],
+    "landing_sentences": [],
+    "fragments": [
+      "Stock einer umgebauten Kirche."
+    ],
+    "rule_of_three": [],
+    "passive": [
+      "Ihr Logo wird gestickt, auf Wunsch auch lasergraviert oder geprägt."
+    ],
+    "wh_openers": [
+      "Wer hinter Telju Fitness steht, lesen Sie unter Über uns."
+    ],
+    "nominalisations": [
+      "ausstattung",
+      "bestellung",
+      "bonitätsprüfung",
+      "kraftübertragung",
+      "prägung"
+    ],
+    "noun_stacks": [],
+    "title_case_headings": [
+      "Was ist die Telju Heavy Lifters Line?",
+      "Garantie, Lieferzeit und Service der Heavy Lifters Line",
+      "Häufige Fragen zur Telju Heavy Lifters Line",
+      "Ist die Heavy Lifters Line Plate Loaded?"
+    ]
+  },
+  "readability": {
+    "metric": "Wiener Sachtextformel",
+    "value": 7.0,
+    "direction": "lower"
+  },
+  "mean_sentence": 11.5,
+  "sd_sentence": 4.3,
+  "longest_sentence": 24,
+  "hard_failures": 0,
+  "pass": true
+}

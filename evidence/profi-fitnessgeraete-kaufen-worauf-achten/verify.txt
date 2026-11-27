@@ -1,0 +1,18 @@
+verify: /profi-fitnessgeraete-kaufen-worauf-achten  (27.11.2026, SHOW_DRAFTS=1 dev render on :3587, then both builds)
+
+H1 keyword-first : PASS  "Profi-Fitnessgeräte kaufen: Worauf Sie vor der Bestellung achten sollten" (one H1)
+Title / meta     : PASS  53 chars / 151 chars, keyword first
+Robots (draft)   : noindex, nofollow (expected for draft preview)
+Headings         : 10 H2 (8 question H2 + FAQ H2 + related block), 5 H3 (FAQ), no skipped levels
+Internal links   : 7 in body (4 link-map anchors exact + Wartung im Studio + Über uns + /kontakt); unpublished targets render as text (gewerblich oder privat, Zertifikate prüfen, Haltbarkeit einschätzen)
+Related block    : wartung-fitnessgeraete-worauf-achten, haltbarkeit-fitnessgeraete, ce-und-iso-zertifikate-fitnessgeraete (link-map order)
+Outbound         : 2 Wikipedia (CE-Kennzeichnung, ISO 9001), new tab, noopener; 12 competitor source links rel="nofollow noopener"; telju.de followed
+Images           : 5 (holzpaneele-pflanzenwand, shock-functional-trainer, plate-loaded-schraegpresse, kabelzugstation-logowand, hack-squat), manifest alt, width/height, lazy
+Tables           : warranty + lead time table (11 makers, Refs, footnotes, "Nicht angegeben" defined); Telju warranty by part
+FAQ / schema     : 5 FAQ (FAQPage); JSON-LD types Answer, BlogPosting, BreadcrumbList, FAQPage, ListItem, Organization, Person, Question, WebPage, WebSite
+Word count       : 2247 (lint, prose only incl. FAQ)
+Lint             : 0 hard failures except rule of three (20 lists, mostly locked entity and maker lists, kept on purpose)
+Gate             : 8/8 Layer 1 blocks PASS on attempt 1
+AEO              : 57/100 (local, see aeo-audit.md)
+npm run build                 : PASS (post is draft, not in output)
+SHOW_DRAFTS=1 npm run build   : PASS (post generated)

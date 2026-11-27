@@ -1,0 +1,208 @@
+{
+  "language": "de",
+  "profile": "blog",
+  "words": 2247,
+  "sentences": 195,
+  "paragraphs": 68,
+  "checks": [
+    {
+      "check": "reading level",
+      "pass": true,
+      "detail": "Wiener Sachtextformel 7.8, cap 9, rewrite above 11",
+      "hard": true
+    },
+    {
+      "check": "sentence length",
+      "pass": true,
+      "detail": "longest 22 words, cap 25, 0 over",
+      "hard": true
+    },
+    {
+      "check": "length variety",
+      "pass": true,
+      "detail": "standard deviation 3.7, mean 11.5, longest 22",
+      "hard": false
+    },
+    {
+      "check": "no metronome",
+      "pass": true,
+      "detail": "22 runs of three near-identical sentence lengths, budget 24",
+      "hard": false
+    },
+    {
+      "check": "banned fillers",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "banned words",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "banned phrases",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "banned structures",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "no em dash",
+      "pass": true,
+      "detail": "0 em dashes, 0 en dashes",
+      "hard": true
+    },
+    {
+      "check": "no landing sentence",
+      "pass": true,
+      "detail": "0 paragraphs end on 4 words or fewer",
+      "hard": true
+    },
+    {
+      "check": "fragment budget",
+      "pass": true,
+      "detail": "2 fragments, budget 5",
+      "hard": true
+    },
+    {
+      "check": "no rule of three",
+      "pass": false,
+      "detail": "20 three-item lists",
+      "hard": true
+    },
+    {
+      "check": "active voice",
+      "pass": true,
+      "detail": "0 passive sentences, 0% of the text",
+      "hard": true
+    },
+    {
+      "check": "wh- openers",
+      "pass": true,
+      "detail": "9 sentences open on a wh- word, 5%",
+      "hard": true
+    },
+    {
+      "check": "nominalisation",
+      "pass": false,
+      "detail": "2.2 per 100 words, cap 2.0",
+      "hard": false
+    },
+    {
+      "check": "noun stacks",
+      "pass": true,
+      "detail": "0 runs of 3+ stacked nouns",
+      "hard": false
+    },
+    {
+      "check": "formatting",
+      "pass": false,
+      "detail": "1 curly quotes, 0 emoji or symbols",
+      "hard": false
+    },
+    {
+      "check": "sentence case headings",
+      "pass": false,
+      "detail": "3 of 15 headings use title case",
+      "hard": false
+    }
+  ],
+  "hits": {
+    "long_sentences": [],
+    "fillers": [],
+    "words": [],
+    "phrases": [],
+    "structures": [],
+    "landing_sentences": [],
+    "fragments": [
+      "gym80 veröffentlicht keine Lieferzeit.",
+      "<h3>{f.q}</h3>"
+    ],
+    "rule_of_three": [
+      "Beim Kauf von Profi-Fitnessgeräten achten Sie auf sechs Punkte: Rahmen und Verarbeitung, G",
+      "Die Angaben gelten für den B2B-Kauf durch gewerbliche Studios in Deutschland, Österreich u",
+      "Am Gerät sehen Sie sich Rahmen, Schweißnähte, Bewegung und Polster an, bei den Unterlagen ",
+      "Zusammen sind das fünf Prüfschritte, vier am Gerät und einer bei den Unterlagen.",
+      "Dafür brauchen Sie ein Gerät, das Sie anfassen und bewegen können.",
+      "Wenn Sie das Gerät bewegen, sollte es gleichmäßig und ohne Spiel laufen.",
+      "Matrix, Prime Fitness und Technogym veröffentlichen keine Rahmengarantie.",
+      "Telju Fitness rechnet darin Produktion, Lieferung und Montage ein.",
+      "Kein Hersteller veröffentlicht in Deutschland, Österreich und der Schweiz eine Preisliste ",
+      "Prüfen Sie, ob Lieferung, Montage, Garantie und Zahlungsplan in jedem Angebot gleich gereg",
+      "Das eine enthält Lieferung, Montage und Einweisung, das andere nur die Geräte ab Werk.",
+      "Telju Fitness bietet 40 RAL-Farben für den Rahmen, freie Polsterfarben und Logos ohne Aufp",
+      "Telju Fitness repariert in den Niederlanden, in Belgien und in den deutschen Grenzregionen",
+      "Telju Fitness hat keinen Standort in Deutschland, Österreich oder der Schweiz.",
+      "Vor der Bestellung fragen Sie den Hersteller nach Garantie, Zertifikaten, Gewichtssystem, ",
+      "Bevor Sie fragen, sollten Ihr Studiokonzept und die Liste der geplanten Geräte feststehen.",
+      "Am Gerät prüfen Sie Rahmen, Schweißnähte, einen gleichmäßigen Bewegungsablauf und die Pols",
+      "Testen Sie die Geräte mit Ihren Trainern und achten Sie auf Bewegungsablauf, Polster und L",
+      "Wie lange gilt die Garantie auf Rahmen, Polster, Seile und bewegliche Teile, und deckt sie",
+      "Wer repariert in meiner Region, wie schnell, und wo lagern die Ersatzteile?"
+    ],
+    "passive": [],
+    "wh_openers": [
+      "Welche Gerätegruppen ein Studio braucht, zeigt die Übersicht Profi-Fit",
+      "Welche Wartung Sie selbst übernehmen und welche ein Techniker, lesen S",
+      "Wer hinter Telju Fitness steht, lesen Sie unter Über uns.",
+      "Wie lange ein Gerät im Studio hält, hängt auch von Nutzung und Wartung",
+      "Wie lange gilt die Garantie auf Rahmen, Polster, Seile und bewegliche ",
+      "Welche Nachweise zur CE-Kennzeichnung und zu ISO 9001 können Sie vorle",
+      "Was genau enthält das Angebot, und wie lange bleibt es verbindlich?",
+      "Welche Anzahlung verlangen Sie, und bieten Sie Leasing für Unternehmen",
+      "Wer repariert in meiner Region, wie schnell, und wo lagern die Ersatzt"
+    ],
+    "nominalisations": [
+      "anzahlung",
+      "auftragsbestätigung",
+      "auslieferung",
+      "bestellung",
+      "bewegung",
+      "bewertung",
+      "bonitätsprüfung",
+      "einweisung",
+      "eröffnung",
+      "finanzierung",
+      "genehmigung",
+      "gültigkeit",
+      "haltbarkeit",
+      "kennzeichnung",
+      "kraftübertragung",
+      "lieferung",
+      "mietzahlung",
+      "nutzung",
+      "nutzungsänderung",
+      "planung",
+      "qualität",
+      "stabilität",
+      "steuerberatung",
+      "verarbeitung",
+      "verstellung",
+      "wartung",
+      "zahlung"
+    ],
+    "noun_stacks": [],
+    "title_case_headings": [
+      "Welche Garantie geben Hersteller auf Profi-Fitnessgeräte?",
+      "Steckgewicht oder Plate Loaded: Welche Geräte passen zu Ihrem Studio?",
+      "Häufige Fragen zum Kauf von Profi-Fitnessgeräten"
+    ]
+  },
+  "readability": {
+    "metric": "Wiener Sachtextformel",
+    "value": 7.8,
+    "direction": "lower"
+  },
+  "mean_sentence": 11.5,
+  "sd_sentence": 3.7,
+  "longest_sentence": 22,
+  "hard_failures": 1,
+  "pass": false
+}

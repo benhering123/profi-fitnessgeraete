@@ -1,0 +1,37 @@
+
+  DE  |  blog  |  2085 words, 155 sentences, 65 paragraphs
+  Wiener Sachtextformel: 7.4
+  sentences: mean 13.5, spread 4.3, longest 24
+
+  pass  reading level           Wiener Sachtextformel 7.4, cap 9, rewrite above 11
+  pass  sentence length         longest 24 words, cap 25, 0 over
+  pass  length variety          standard deviation 4.3, mean 13.5, longest 24
+  pass  no metronome            11 runs of three near-identical sentence lengths, budget 19
+  pass  banned fillers          0 hits
+  pass  banned words            0 hits
+  pass  banned phrases          0 hits
+  pass  banned structures       0 hits
+  pass  no em dash              0 em dashes, 0 en dashes
+  pass  no landing sentence     0 paragraphs end on 4 words or fewer
+  pass  fragment budget         0 fragments, budget 5
+  FAIL  no rule of three        14 three-item lists
+  pass  active voice            0 passive sentences, 0% of the text
+  pass  wh- openers             9 sentences open on a wh- word, 6%
+  pass  nominalisation          1.5 per 100 words, cap 2.0
+  pass  noun stacks             0 runs of 3+ stacked nouns
+  pass  formatting              0 curly quotes, 0 emoji or symbols
+  note  sentence case headings  2 of 16 headings use title case
+
+    rule of three: Die Norm DIN 31051 zählt die Wartung neben Inspektion, Instandsetzung und Verbesserung zu 
+    rule of three: Alle Angaben gelten für gewerbliche Fitnessstudios in Deutschland, Österreich und der Schw
+    rule of three: Ihr Personal schaut jeden Tag auf die Teile, die sich bewegen oder die Mitglieder berühren
+    rule of three: Dazu zählen Steckstifte, Seile, Risse im Polster und lose Schrauben.
+    rule of three: Bewegliche Teile, Griffe und Federn haben 1 Jahr Garantie, Gewichtsblöcke, Führungsstangen
+    rule of three: Zu den beweglichen Teilen zählt Telju Fitness Gelenke, Buchsen, Schrauben und Lager.
+    rule of three: Laufbandmotor und Mechanik haben 2 Jahre, Bildschirme und Elektronik 1 Jahr.
+    rule of three: Matrix Fitness nennt für MATRIX SERVICE DIRECT ein Reaktionszeitfenster von 48 Stunden, mi
+    rule of three: Precor, Technogym, Panatta, Matrix Fitness, DHZ Fitness und Life Fitness bieten Studios Wa
+    rule of three: Eigene Techniker schickt Telju Fitness in die Niederlande, nach Belgien und in die deutsch
+
+  FAIL, 1 hard failures
+

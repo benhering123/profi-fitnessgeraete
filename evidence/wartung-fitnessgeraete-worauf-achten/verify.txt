@@ -1,0 +1,20 @@
+verify: /wartung-fitnessgeraete-worauf-achten, SHOW_DRAFTS=1 production build, 26.11.2026
+H1: ['Wartung von Fitnessgeräten: Worauf Sie im Studio achten sollten'] | keyword-first: True
+  internal /profi-fitnessgeraete: 1 link, 0 unpublished-text
+  internal /profi-fitnessgeraete-kaufen-worauf-achten: 1 link, 0 unpublished-text
+  internal /haltbarkeit-fitnessgeraete: 0 link, 1 unpublished-text
+  internal /profi-cardiogeraete-vergleich: 1 link, 0 unpublished-text
+internal in-body total: 4
+outbound authoritative: 2 ['https://de.wikipedia.org/wiki/Instandhaltung', 'https://de.wikipedia.org/wiki/Verkehrssicherungspflicht']
+competitor source links: 9 all nofollow: True
+images: 6 all width/height/lazy/alt: True
+schema types: ['Answer', 'BlogPosting', 'BreadcrumbList', 'FAQPage', 'ListItem', 'Organization', 'Person', 'Question', 'WebPage', 'WebSite']
+FAQ questions in FAQPage: 5
+body words (rendered, incl. tables/FAQ): 2488
+H2 count: 9 | H3: 12
+forbidden terms: []
+prose words (lint, body + FAQ, without tables/captions): 2085
+gate: 8/8 Layer 1 blocks PASS on attempt 1 (gate-results.json)
+lint: lint-final.txt, 1 hard failure left after round 2 (rule of three: 14 lists, all factual enumerations, kept under Orwell's sixth rule); reading level Wiener Sachtextformel 7.4 (cap 9)
+builds: npm run build exit 0 (draft excluded); SHOW_DRAFTS=1 npm run build exit 0 (page prerendered)
+/haltbarkeit-fitnessgeraete is not written yet, so its anchor renders as plain text until that post is published (SmartLink design).

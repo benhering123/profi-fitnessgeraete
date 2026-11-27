@@ -1,0 +1,37 @@
+
+  DE  |  blog  |  2165 words, 198 sentences, 105 paragraphs
+  Wiener Sachtextformel: 8.2
+  sentences: mean 10.9, spread 4.0, longest 25
+
+  pass  reading level           Wiener Sachtextformel 8.2, cap 9, rewrite above 11
+  pass  sentence length         longest 25 words, cap 25, 0 over
+  pass  length variety          standard deviation 4.0, mean 10.9, longest 25
+  note  no metronome            26 runs of three near-identical sentence lengths, budget 24
+  pass  banned fillers          0 hits
+  pass  banned words            0 hits
+  pass  banned phrases          0 hits
+  pass  banned structures       0 hits
+  pass  no em dash              0 em dashes, 0 en dashes
+  pass  no landing sentence     0 paragraphs end on 4 words or fewer
+  pass  fragment budget         2 fragments, budget 5
+  FAIL  no rule of three        32 three-item lists
+  pass  active voice            0 passive sentences, 0% of the text
+  pass  wh- openers             9 sentences open on a wh- word, 5%
+  pass  nominalisation          0.8 per 100 words, cap 2.0
+  pass  noun stacks             0 runs of 3+ stacked nouns
+  note  formatting              5 curly quotes, 0 emoji or symbols
+  note  sentence case headings  1 of 16 headings use title case
+
+    rule of three: Polster von Fitnessgeräten bilden Sitz, Rückenlehne und Pads und bestehen aus Schaumstoff 
+    rule of three: Alle Herstellerdaten gelten für Deutschland, Österreich und die Schweiz, Stand 26.11.2026.
+    rule of three: Welche Polster zu einem Fitnessstudio passen, hängt davon ab, ob das Studio eigene Farben,
+    rule of three: gym80 nennt 18 Standard-Polsterfarben, Atlantis 12 Standardfarben und 44 weitere auf Anfra
+    rule of three: Reichen Standardfarben, führt Gymleco Polster in Schwarz, Rot oder Braun.
+    rule of three: Telju Fitness bezieht die Polster mit Leder, Farbe und Lederart wählen Sie frei.
+    rule of three: Die freien Wunschfarben gelten für die Serien SHOCK, Heavy Lifters und PEAK sowie für Rack
+    rule of three: Die Garantie deckt Teile, Anfahrt des Technikers und Arbeitszeit.
+    rule of three: Telju Fitness sitzt in Moerdijk in den Niederlanden und hat keinen Standort in Deutschland
+    rule of three: Im Studio Pillars of Strength in Dordrecht stehen Geräte mit dunkelgrauem Rahmen, braunem 
+
+  FAIL, 1 hard failures
+

@@ -1,0 +1,37 @@
+
+  DE  |  blog  |  2247 words, 195 sentences, 68 paragraphs
+  Wiener Sachtextformel: 7.8
+  sentences: mean 11.5, spread 3.7, longest 22
+
+  pass  reading level           Wiener Sachtextformel 7.8, cap 9, rewrite above 11
+  pass  sentence length         longest 22 words, cap 25, 0 over
+  pass  length variety          standard deviation 3.7, mean 11.5, longest 22
+  pass  no metronome            22 runs of three near-identical sentence lengths, budget 24
+  pass  banned fillers          0 hits
+  pass  banned words            0 hits
+  pass  banned phrases          0 hits
+  pass  banned structures       0 hits
+  pass  no em dash              0 em dashes, 0 en dashes
+  pass  no landing sentence     0 paragraphs end on 4 words or fewer
+  pass  fragment budget         2 fragments, budget 5
+  FAIL  no rule of three        20 three-item lists
+  pass  active voice            0 passive sentences, 0% of the text
+  pass  wh- openers             9 sentences open on a wh- word, 5%
+  note  nominalisation          2.2 per 100 words, cap 2.0
+  pass  noun stacks             0 runs of 3+ stacked nouns
+  note  formatting              1 curly quotes, 0 emoji or symbols
+  note  sentence case headings  3 of 15 headings use title case
+
+    rule of three: Beim Kauf von Profi-Fitnessgeräten achten Sie auf sechs Punkte: Rahmen und Verarbeitung, G
+    rule of three: Die Angaben gelten für den B2B-Kauf durch gewerbliche Studios in Deutschland, Österreich u
+    rule of three: Am Gerät sehen Sie sich Rahmen, Schweißnähte, Bewegung und Polster an, bei den Unterlagen 
+    rule of three: Zusammen sind das fünf Prüfschritte, vier am Gerät und einer bei den Unterlagen.
+    rule of three: Dafür brauchen Sie ein Gerät, das Sie anfassen und bewegen können.
+    rule of three: Wenn Sie das Gerät bewegen, sollte es gleichmäßig und ohne Spiel laufen.
+    rule of three: Matrix, Prime Fitness und Technogym veröffentlichen keine Rahmengarantie.
+    rule of three: Telju Fitness rechnet darin Produktion, Lieferung und Montage ein.
+    rule of three: Kein Hersteller veröffentlicht in Deutschland, Österreich und der Schweiz eine Preisliste 
+    rule of three: Prüfen Sie, ob Lieferung, Montage, Garantie und Zahlungsplan in jedem Angebot gleich gereg
+
+  FAIL, 1 hard failures
+

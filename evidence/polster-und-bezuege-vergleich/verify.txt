@@ -1,0 +1,10 @@
+verify: /polster-und-bezuege-vergleich (27.11.2026)
+
+H1 keyword-first : PASS  "Polster für Fitnessgeräte: Bezüge und Schaum im Vergleich" (one H1 in render)
+Internal links   : 5 in-body (/profi-fitnessgeraete, /gewerbliche-vs-private-fitnessgeraete, /gewichtsstapel-vergleich, /profi-cardiogeraete-vergleich, /ueber-uns) + CTA /kontakt; 3 link-map anchors exact. /gewerbliche-vs-private-fitnessgeraete and /gewichtsstapel-vergleich not built yet -> SmartLink renders text until live.
+Outbound         : 2 Wikipedia (Leder, Schaumstoff), new tab; all competitor source links rel="nofollow noopener" (checked in render)
+Images           : 6 (brustpresse-gruen-cognac-leder, kraftgeraete-braunes-leder-grauer-rahmen, fitnessstudio-kabelzugtuerme-rote-polster, hantelbaenke-kurzhantelablage-holzwand, telju-beinstrecker-lehne-aufrecht, telju-verstellbare-hantelbank); manifest alt, width/height, loading=lazy
+FAQ / schema     : 5 Q/A, FAQPage emitted; BlogPosting, BreadcrumbList, ItemList (8), Organization, Person, WebSite in render
+Word count       : 2165 prose words (lint), ~3550 words rendered incl. cards, tables, nav
+Lint             : Wiener Sachtextformel 8.2; only hard fail rule-of-three (32 factual enumerations, kept as in sibling post)
+Builds           : npm run build PASS; SHOW_DRAFTS=1 npm run build PASS (route /polster-und-bezuege-vergleich generated); npm run verify 7/7 PASS (drafts excluded by design)
