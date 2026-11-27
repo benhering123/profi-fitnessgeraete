@@ -1,13 +1,17 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { MetadataRoute } from "next";
+import { postIndex } from "@/lib/posts";
 import { SITE_URL } from "@/lib/schema";
 
-// Every static app route plus every content/pages/*.mdx slug. lastModified is the
-// MDX page's `modified` export when it has one, else the page file's mtime.
+// Every static app route, every content/pages/*.mdx slug and every published
+// content/posts/*.mdx slug. Drafts never appear, not even in a SHOW_DRAFTS=1
+// preview. lastModified is the MDX file's `modified` export when it has one,
+// else the file's mtime.
 
 const APP_DIR = path.join(process.cwd(), "app");
 const PAGES_DIR = path.join(process.cwd(), "content", "pages");
+const POSTS_DIR = path.join(process.cwd(), "content", "posts");
 
 function staticRoutes(dir = APP_DIR, prefix = ""): { route: string; file: string }[] {
   const out: { route: string; file: string }[] = [];
@@ -34,8 +38,14 @@ function mdxRoutes(): { route: string; file: string; modified?: string }[] {
     });
 }
 
+function postRoutes(): { route: string; file: string; modified?: string }[] {
+  return postIndex()
+    .filter((p) => !p.draft)
+    .map((p) => ({ route: `/${p.slug}`, file: path.join(POSTS_DIR, p.file), modified: p.modified }));
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [...staticRoutes(), ...mdxRoutes()].map((r) => {
+  return [...staticRoutes(), ...mdxRoutes(), ...postRoutes()].map((r) => {
     const mtime = fs.statSync(r.file).mtime;
     const declared = "modified" in r && r.modified ? new Date(`${r.modified}T12:00:00Z`) : null;
     return {

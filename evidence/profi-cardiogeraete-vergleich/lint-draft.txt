@@ -1,0 +1,39 @@
+
+  DE  |  blog  |  2367 words, 195 sentences, 62 paragraphs
+  Wiener Sachtextformel: 8.5
+  sentences: mean 12.1, spread 4.7, longest 28
+
+  pass  reading level           Wiener Sachtextformel 8.5, cap 9, rewrite above 11
+  FAIL  sentence length         longest 28 words, cap 25, 2 over
+  pass  length variety          standard deviation 4.7, mean 12.1, longest 28
+  pass  no metronome            21 runs of three near-identical sentence lengths, budget 24
+  pass  banned fillers          0 hits
+  pass  banned words            0 hits
+  pass  banned phrases          0 hits
+  pass  banned structures       0 hits
+  pass  no em dash              0 em dashes, 0 en dashes
+  pass  no landing sentence     0 paragraphs end on 4 words or fewer
+  pass  fragment budget         5 fragments, budget 5
+  FAIL  no rule of three        44 three-item lists
+  pass  active voice            0 passive sentences, 0% of the text
+  pass  wh- openers             10 sentences open on a wh- word, 5%
+  pass  nominalisation          1.0 per 100 words, cap 2.0
+  pass  noun stacks             0 runs of 3+ stacked nouns
+  note  formatting              3 curly quotes, 0 emoji or symbols
+  note  sentence case headings  3 of 21 headings use title case
+
+    long sentence (28 words): Einen Ansprechpartner in Deutschland haben DHZ Fitness mit dem Showroom Berlin, Life Fitne
+    long sentence (26 words): Panatta aus Italien führt die Cardio-Linien Rossopuro Touch, Rossopuro Led Plus, Fenix Tou
+    rule of three: Profi-Cardiogeräte sind Cardiogeräte, die Hersteller für gewerbliche Fitnessstudios bauen,
+    rule of three: Alle Herstellerdaten gelten für den Markt in Deutschland, Österreich und der Schweiz, Stan
+    rule of three: Für einen großen Cardiobereich mit vielen Gerätearten passen Life Fitness, Precor und Tech
+    rule of three: Telju Fitness gibt sie unbegrenzt auf die Struktur, Life Fitness und Precor nennen je 7 Ja
+    rule of three: Vernetzte Konsolen mit Engage 360, Community 360 und Asset Management führt Matrix.
+    rule of three: Bei einem Neubau übernimmt Telju Fitness Planung, Ausbau und Montage.
+    rule of three: Telju Fitness liefert Laufbänder, Ergometer, Crosstrainer, Rudergeräte und Treppensteiger 
+    rule of three: Für den Laufbandmotor und die Mechanik gelten 2 Jahre, für Bildschirme und Elektronik 1 Ja
+    rule of three: Die Garantie deckt Teile, Anfahrt des Technikers und Arbeitszeit.
+    rule of three: Von der Auftragsbestätigung bis zur Übergabe braucht Telju Fitness im Schnitt 90 Arbeitsta
+
+  FAIL, 2 hard failures
+

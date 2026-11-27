@@ -36,11 +36,11 @@ export function builtRoutes(root = ROOT) {
 }
 
 /**
- * Published posts: content/pages/*.mdx whose `meta` is not the money page type
- * ("WebPage") and carries a `published` date. Returns their URL paths.
+ * Published posts: content/posts/*.mdx whose `meta` is not marked `draft: true`.
+ * Returns their URL paths. Drafts are not built, so they are not checked.
  */
 export function publishedPosts(root = ROOT) {
-  const dir = path.join(root, "content", "pages");
+  const dir = path.join(root, "content", "posts");
   if (!fs.existsSync(dir)) return [];
   return fs
     .readdirSync(dir)
@@ -48,9 +48,8 @@ export function publishedPosts(root = ROOT) {
     .flatMap((f) => {
       const src = fs.readFileSync(path.join(dir, f), "utf8");
       const slug = /slug:\s*["']([^"']+)["']/.exec(src)?.[1];
-      const type = /type:\s*["']([^"']+)["']/.exec(src)?.[1] ?? "Article";
-      const published = /published:\s*["']\d{4}-\d{2}-\d{2}["']/.test(src);
-      return slug && type !== "WebPage" && published ? [`/${slug}`] : [];
+      const draft = /draft:\s*true\b/.test(src);
+      return slug && !draft ? [`/${slug}`] : [];
     });
 }
 
@@ -164,7 +163,9 @@ export async function crawl({ base, root = ROOT }) {
   }
   for (const p of builtRoutes(root)) {
     if (!pages.has(p)) failures.push(`orphan: ${p} was built but no link leads to it from /`);
-    if (!sitemapPaths.includes(p)) failures.push(`sitemap gap: built page ${p} is missing from sitemap.xml`);
+    // Drafts shown with SHOW_DRAFTS=1 carry robots noindex and stay out of the sitemap on purpose.
+    const noindex = /<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i.test(pages.get(p)?.html ?? "");
+    if (!noindex && !sitemapPaths.includes(p)) failures.push(`sitemap gap: built page ${p} is missing from sitemap.xml`);
   }
   for (const [p, pg] of pages) {
     if (pg.status === 200 && pg.depth > MAX_DEPTH) failures.push(`too deep: ${p} is ${pg.depth} clicks from /`);

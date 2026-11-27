@@ -1,0 +1,536 @@
+import { QuickPick } from "@/components/QuickPick";
+import { Refs, SourceList } from "@/components/MakerCard";
+import { fmtDate, getMakers, text } from "@/lib/makers";
+import { graph, SITE_URL } from "@/lib/schema";
+
+export const meta = {
+  slug: "profi-cardiogeraete-vergleich",
+  title: "Profi-Cardiogeräte im Vergleich: Laufband bis Ergometer",
+  headline: "Profi-Cardiogeräte im Vergleich: Laufband, Rudergerät, Crosstrainer und Ergometer",
+  description:
+    "Profi-Cardiogeräte fürs Studio: welche acht Hersteller Laufband, Rudergerät und Ergometer bauen und was sie zu Garantie und Service nennen.",
+  crumb: "Profi-Cardiogeräte im Vergleich",
+  published: "2026-11-26",
+  modified: "2026-11-26",
+  draft: true,
+  image: "/img/telju-laufband-touchscreen.webp",
+  keywords: ["Profi-Cardiogeräte", "Cardiogeräte Fitnessstudio", "Laufband Fitnessstudio", "Rudergerät Fitnessstudio", "Crosstrainer", "Ergometer"],
+  related: [
+    { slug: "polster-und-bezuege-vergleich", title: "Polster für Fitnessgeräte: Bezüge und Schaum im Vergleich" },
+    { slug: "gewerbliche-vs-private-fitnessgeraete", title: "Gewerbliche vs. private Fitnessgeräte: Die Unterschiede" },
+    { slug: "gewichtsstapel-vergleich", title: "Gewichtsstapel bei Kraftgeräten im Vergleich" },
+  ],
+};
+
+export const PAGE = "/profi-cardiogeraete-vergleich";
+
+export const makers = new Map(getMakers().map((m) => [m.slug, m]));
+
+export const picks = [
+  {
+    studio: "Großer Cardiobereich mit vielen Gerätearten",
+    need: "Breites eigenes Cardio-Programm",
+    field: "product_lines_cardio",
+    makers: [
+      { slug: "life-fitness", note: "Symbio, Integrity+, Atmos, Aspire" },
+      { slug: "precor", note: "Serien 500 bis 800, StairClimber, AMT" },
+      { slug: "technogym", note: "Artis, Excite+, Skill" },
+    ],
+  },
+  {
+    studio: "Studio, das Cardiogeräte lange nutzen will",
+    need: "Veröffentlichte Garantie auf Rahmen oder Struktur der Cardiogeräte",
+    field: "frame_warranty",
+    makers: [
+      { slug: "telju-fitness", note: "unbegrenzt auf die Struktur" },
+      { slug: "life-fitness", note: "7 Jahre: Integrity, Symbio, Arc Trainer" },
+      { slug: "precor", note: "7 Jahre: Serien 500 bis 800" },
+    ],
+  },
+  {
+    studio: "Studio mit vernetzten Konsolen",
+    need: "Konsolen mit Vernetzung und Geräteverwaltung",
+    field: "product_lines_cardio",
+    makers: [{ slug: "matrix-fitness", note: "Engage 360, Community 360, Asset Management" }],
+  },
+  {
+    studio: "Studio mit Wunsch nach Ansprechpartner in Deutschland",
+    need: "Gesellschaft oder Showroom in Deutschland",
+    field: "dach_office",
+    makers: [
+      { slug: "dhz-fitness", note: "Velten, Showroom Berlin" },
+      { slug: "life-fitness", note: "Unterschleißheim" },
+      { slug: "matrix-fitness", note: "Frechen" },
+      { slug: "precor", note: "Frankfurt am Main" },
+      { slug: "technogym", note: "Neu-Isenburg" },
+    ],
+  },
+  {
+    studio: "Neubau mit Cardio, Kraft und Ausbau",
+    need: "Planung bis Montage aus einer Hand",
+    field: "planning_turnkey",
+    makers: [
+      { slug: "telju-fitness", note: "Komplettausbau" },
+      { slug: "panatta", note: "Planung und Installation" },
+      { slug: "technogym", note: "Planung bis Inbetriebnahme" },
+    ],
+  },
+];
+
+export const warranty = [
+  { part: "Struktur", term: "unbegrenzt" },
+  { part: "Laufbandmotor", term: "2 Jahre" },
+  { part: "Mechanik", term: "2 Jahre" },
+  { part: "Bildschirme und Elektronik", term: "1 Jahr" },
+];
+
+export const cards = [
+  {
+    slug: "telju-fitness",
+    line: "Telju Fitness aus Spanien liefert Laufbänder, Ergometer, Crosstrainer, Rudergeräte und Treppensteiger an gewerbliche Studios.",
+    stark: ["Garantie auf die Struktur ohne zeitliche Grenze", "Planung und Komplettausbau mit Lieferung und Montage"],
+    weniger: [
+      "Sie einen Standort in Deutschland, Österreich oder der Schweiz brauchen: Telju Fitness hat dort keinen, außerhalb der Grenzregion zu den Niederlanden repariert ein Servicepartner.",
+      "Sie die Geräte in wenigen Wochen brauchen: Telju Fitness rechnet im Schnitt mit 90 Arbeitstagen bis zur Übergabe.",
+    ],
+  },
+  {
+    slug: "dhz-fitness",
+    line: "DHZ Fitness aus China baut die eigene Cardio-Linie USAEON und führt die Partnermarke Intenza, mit Laufbändern, Steppern, Ellipsentrainern und Fahrradergometern.",
+    stark: ["Showroom über 700 m² in Berlin, Sitz in Velten", "Eigenes Serviceteam und Ersatzteile im deutschen Zentrallager"],
+    weniger: [
+      "Sie eine eigene Cardio-Garantie sehen wollen: DHZ Fitness nennt 5 Jahre auf Rahmen und Schweißnähte, ohne Kraft und Cardio zu trennen.",
+      "Sie Preise vorab vergleichen wollen: DHZ Fitness nennt sie erst im Angebot.",
+    ],
+  },
+  {
+    slug: "gymleco",
+    line: "Gymleco aus Schweden baut Laufbänder wie den Gymleco Alpha Runner, dazu Crosstrainer, Ergometer, Airbike und Stepper, und führt Fremdmarken wie Concept2 RowErg und SkiErg.",
+    stark: ["Lebenslange Garantie auf Stahlrahmen und Schweißteile", "Kostenloses 3D-Layout für die Fläche"],
+    weniger: [
+      "Sie den Kundendienst direkt vom Hersteller wollen: In Deutschland regelt der Vertriebspartner Whatmachines GmbH Lieferung, Installation und Betreuung.",
+      "Sie wissen wollen, ob die Rahmengarantie für Cardio gilt: Gymleco trennt dabei nicht zwischen Kraft und Cardio.",
+    ],
+  },
+  {
+    slug: "life-fitness",
+    line: "Life Fitness aus den USA führt die Serien Symbio, Integrity+, Atmos und Aspire mit Laufbändern, Crosstrainern, Bikes, Arc Trainer, PowerMill Climber und Rudergeräten.",
+    stark: ["7 Jahre auf den Rahmen von Integrity- und Symbio-Cardiogeräten und Arc Trainern, gültig ab 1. April 2026", "Werkseitig zertifizierte Techniker, Sitz in Unterschleißheim"],
+    weniger: [
+      "Sie für jede Serie dieselbe Rahmengarantie erwarten: Die 7 Jahre gelten für Integrity, Symbio und Arc Trainer.",
+      "Sie vor dem ersten Gespräch Preise sehen wollen: Life Fitness erstellt Angebote über einen Vertriebsmitarbeiter.",
+    ],
+  },
+  {
+    slug: "matrix-fitness",
+    line: "Matrix aus Taiwan baut Cardiogeräte in der ONYX Collection, der Performance Serie und der Endurance-Serie, mit Konsolen von Basis bis WLAN-vernetzt.",
+    stark: ["Vernetzung und Geräteverwaltung mit Engage 360, Community 360 und Asset Management", "Reaktionszeitfenster von 48 Stunden über MATRIX SERVICE DIRECT"],
+    weniger: [
+      "Sie Rahmengarantien in Jahren vergleichen wollen: Matrix nennt auf der Website keine.",
+      "Sie eine Preisliste erwarten: Matrix zeigt auf der deutschen Website keine Preise für gewerbliche Geräte.",
+    ],
+  },
+  {
+    slug: "panatta",
+    line: "Panatta aus Italien führt die Cardio-Linien Rossopuro Touch, Rossopuro Led Plus, Fenix Touch, Fenix Led Plus und Ecoline. Laut Panatta entstehen sie in Italien.",
+    stark: ["Planung und Installation aus einer Hand", "Wartungsverträge mit deutscher Service-Adresse"],
+    weniger: [
+      "Sie eine Garantie ohne Zusatzvertrag wollen: Panatta nennt keine Standardgarantie und verlängert per Servicevertrag auf bis zu 5 Jahre.",
+      "Sie Techniker mit Sitz in Deutschland suchen: Der Kundendienst arbeitet aus Italien.",
+    ],
+  },
+  {
+    slug: "precor",
+    line: "Precor aus den USA, eine Geschäftseinheit von Peloton, baut Laufbänder der Serien 500 bis 800, ein Lamellenlaufband, Crosstrainer, StairClimber, AMT und Precor Bikes.",
+    stark: ["7 Jahre Garantie auf Cardio der Serien 500 bis 800", "Eigener Kundendienst in Deutschland, Gesellschaften in Frankfurt am Main, Wien und Lausanne"],
+    weniger: [
+      "Sie die 7 Jahre für jedes Gerät erwarten: Sie gelten für die Serien 500 bis 800.",
+      "Sie Preise vorab vergleichen wollen: Precor rechnet nach einer mit dem Kunden vereinbarten Preisliste ab.",
+    ],
+  },
+  {
+    slug: "technogym",
+    line: "Technogym aus Italien baut Cardiogeräte in den Linien Artis, Excite+ und Skill, darunter Artis Run, Skillrun, Skillrow, Artis Climb und Artis Bike.",
+    stark: ["Über 1.500 zertifizierte Servicetechniker und Support rund um die Uhr", "Planung bis Inbetriebnahme, dazu Finanzierung und Leasing für Unternehmen"],
+    weniger: [
+      "Sie Rahmengarantien in Jahren vergleichen wollen: Technogym nennt auf der Website keine.",
+      "Sie vor der Anfrage Preise kennen wollen: Technogym veröffentlicht keine Preise für gewerbliche Geräte.",
+    ],
+  },
+];
+
+export const rows = [
+  { slug: "telju-fitness", types: "Laufband, Ergometer, Crosstrainer, Rudergerät, Treppensteiger", rahmen: "Unbegrenzt (Struktur)", dach: "Nein", lead: "Ø 90 Arbeitstage" },
+  { slug: "dhz-fitness", types: "Laufband, Stepper, Ellipsentrainer, Fahrradergometer", rahmen: "5 Jahre", rnote: "1", dach: "Ja", lead: "Nicht angegeben" },
+  { slug: "gymleco", types: "Laufband, Crosstrainer, Ergometer, Airbike, Stepper", rahmen: "Lebenslang", rnote: "1", dach: "Nein", dnote: "3", lead: "Nicht angegeben" },
+  { slug: "life-fitness", types: "Laufband, Crosstrainer, Bike, Arc Trainer, Climber, Rudergerät", rahmen: "7 Jahre", rnote: "2", dach: "Ja", lead: "Nicht angegeben" },
+  { slug: "matrix-fitness", types: "ONYX, Performance, Endurance", rahmen: "Nicht angegeben", dach: "Ja", lead: "Nicht angegeben" },
+  { slug: "panatta", types: "Rossopuro, Fenix, Ecoline", rahmen: "Nicht angegeben", rnote: "4", dach: "Nein", lead: "Nicht angegeben" },
+  { slug: "precor", types: "Laufband, Crosstrainer, StairClimber, AMT, Bike", rahmen: "7 Jahre", rnote: "2", dach: "Ja", lead: "Nicht angegeben" },
+  { slug: "technogym", types: "Artis, Excite+, Skill", rahmen: "Nicht angegeben", dach: "Ja", lead: "Nicht angegeben" },
+];
+
+export const itemList = {
+  "@type": "ItemList",
+  name: "Hersteller von Profi-Cardiogeräten im Vergleich",
+  itemListOrder: "https://schema.org/ItemListUnordered",
+  numberOfItems: cards.length,
+  itemListElement: cards.map((c, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    url: `${SITE_URL}${PAGE}#hersteller-${c.slug}`,
+    item: { "@type": "Organization", name: text(makers.get(c.slug), "name"), url: new URL(makers.get(c.slug).fields.name.sources[0]).origin },
+  })),
+};
+
+export const faq = [
+  {
+    q: "Welche Cardiogeräte braucht ein Fitnessstudio?",
+    a: [
+      "Welche Cardiogeräte ein Fitnessstudio braucht, hängt von Fläche und Mitgliederzahl ab. Die üblichen Gerätearten sind Laufband, Rudergerät, Crosstrainer und Ergometer, dazu kommen Treppensteiger oder Airbike.",
+      "Zählen Sie, wie viele Mitglieder zur Spitzenzeit Cardio trainieren, und planen Sie danach die Zahl jeder Geräteart. Acht von elf verglichenen Herstellern bauen Cardiogeräte.",
+    ],
+  },
+  {
+    q: "Was kostet ein Laufband für das Fitnessstudio?",
+    a: [
+      "Den Preis für ein Laufband im Fitnessstudio erfahren Sie im Angebot, denn keiner der acht Hersteller veröffentlicht Cardio-Preise für Studios. Telju Fitness nennt Preise auf Anfrage, ein Angebot bleibt einen Monat verbindlich.",
+      "Fragen Sie mehrere Hersteller mit derselben Geräteliste an. Nur dann können Sie die Angebote vergleichen.",
+    ],
+  },
+  {
+    q: "Wie lange gilt die Garantie auf Profi-Cardiogeräte?",
+    a: [
+      "Die Garantie auf Cardiogeräte für Studios hängt vom Hersteller und vom Bauteil ab. Auf den Rahmen nennen Life Fitness und Precor je 7 Jahre für bestimmte Serien, Telju Fitness gibt eine unbegrenzte Garantie auf die Struktur.",
+      "Für Motor und Elektronik gelten eigene Fristen, bei Telju Fitness 2 Jahre auf den Laufbandmotor und 1 Jahr auf die Elektronik. Matrix und Technogym nennen auf ihren Websites keine Rahmengarantie.",
+    ],
+  },
+  {
+    q: "Wer repariert Cardiogeräte im Fitnessstudio?",
+    a: [
+      "Cardiogeräte im Fitnessstudio repariert der Kundendienst des Herstellers oder ein Servicepartner in Ihrer Region. Precor hat einen eigenen Kundendienst in Deutschland, Matrix nennt ein Reaktionszeitfenster von 48 Stunden.",
+      "Telju Fitness repariert in den deutschen Grenzregionen zu den Niederlanden selbst und arbeitet anderswo mit einem Servicepartner pro Region. Fragen Sie vor dem Kauf nach dem Namen des Partners für Ihren Ort.",
+    ],
+  },
+  {
+    q: "Wie lange dauert die Lieferung von Cardiogeräten?",
+    a: [
+      "Die meisten Hersteller nennen keine Lieferzeit für Cardiogeräte, Sie vereinbaren den Termin im Angebot. Telju Fitness nennt im Schnitt 90 Arbeitstage von der Auftragsbestätigung bis zur Übergabe, inklusive Individualisierung und Montage.",
+      "Rechnen Sie vom Eröffnungstag zurück. Lassen Sie den Termin verbindlich ins Angebot schreiben.",
+    ],
+  },
+];
+
+
+export const CardioCard = ({ card, index }) => {
+  const m = makers.get(card.slug);
+  if (!m) throw new Error(`cardio card: no data file for "${card.slug}"`);
+  return (
+    <article className={`pc${m.isOperator ? " pc--op" : ""}`} id={`hersteller-${m.slug}`}>
+      <header className="pc__head">
+        <span className="pc__no" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+        <h3 className="pc__name">{text(m, "name")}</h3>
+        {m.isOperator && <p className="pc__fit">Betreiber dieser Website</p>}
+      </header>
+      <p className="pc__sum">{card.line} <Refs maker={m} field={["country_of_origin", "product_lines_cardio"]} /></p>
+      <dl className="pc__spec">
+        <div><dt>Cardio-Programm</dt><dd><span className="v">{text(m, "product_lines_cardio").replace(/^Ja:\s*/, "").replace(/Stairmaster/g, "Treppensteiger")}</span> <Refs maker={m} field="product_lines_cardio" /></dd></div>
+        <div><dt>Garantie Rahmen / Struktur</dt><dd>{m.fields.frame_warranty.published ? <><span className="v">{text(m, "frame_warranty")}</span> <Refs maker={m} field="frame_warranty" /></> : <span className="v na">Nicht angegeben</span>}</dd></div>
+        <div><dt>Service in DACH</dt><dd><span className="v">{text(m, "dach_service")}</span> <Refs maker={m} field="dach_service" /></dd></div>
+      </dl>
+      <div className="pc__verdict">
+        <section>
+          <h4>Stark bei:</h4>
+          <ul>{card.stark.map((s) => <li key={s}>{s}</li>)}</ul>
+        </section>
+        <section>
+          <h4>Weniger geeignet, wenn:</h4>
+          <ul>{card.weniger.map((s) => <li key={s}>{s}</li>)}</ul>
+        </section>
+      </div>
+      <p className="pc__price">
+        <span className="pc__label">Preis:</span> <strong className="v">auf Anfrage</strong> <Refs maker={m} field="price_publication" />
+      </p>
+      <footer className="pc__foot">
+        <details className="pc__src">
+          <summary>Quellen <span className="v">({m.sources.length})</span>, Stand <time dateTime={m.checked}>{fmtDate(m.checked)}</time></summary>
+          <SourceList maker={m} />
+        </details>
+      </footer>
+    </article>
+  );
+};
+
+export const Cell = ({ slug, field, v, note }) => {
+  const m = makers.get(slug);
+  return (
+    <td data-state={v === "Nicht angegeben" ? "na" : v === "Auf Anfrage" ? "anfrage" : "value"}>
+      <span className="pt__v">{v}{note && <sup>{note}</sup>}</span> {v !== "Nicht angegeben" && <Refs maker={m} field={field} />}
+    </td>
+  );
+};
+
+export const CSS = `
+.pcs { margin: 16px 0 32px; border-top: 2px solid var(--rule); }
+.pc { padding: 20px 0 22px; border-bottom: 1px solid var(--rule); scroll-margin-top: 16px; }
+.pc__head { display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: 12px; align-items: baseline; }
+.pc__no { font-family: var(--mono); font-size: 0.8125rem; color: var(--violet); }
+.body .pc__name { margin: 0; font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); font-weight: 700; line-height: 1.15; }
+.body .pc__fit { grid-column: 2; margin: 8px 0 0; justify-self: start; padding: 3px 8px; border: 1.5px solid var(--violet);
+  font-family: var(--mono); font-size: 0.6875rem; color: var(--violet); }
+.pc--op .pc__fit { background: var(--violet); color: var(--on-ink); }
+.pc > :not(.pc__head) { margin-left: calc(3rem + 12px); }
+.body .pc__sum { margin-top: 12px; margin-bottom: 14px; max-width: var(--measure); }
+.pc__spec { margin: 0 0 16px; border-top: 1px solid var(--rule); max-width: 880px; }
+.pc__spec > div { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--hair); }
+.pc__spec dt { font-size: 0.75rem; font-weight: 500; color: var(--ink-2); padding-top: 0.2em; }
+.pc__spec dd { margin: 0; font-family: var(--mono); font-size: 0.8125rem; line-height: 1.5; overflow-wrap: anywhere; }
+.pc .na { color: var(--ink-2); }
+.pc__verdict { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; max-width: 880px; }
+.body .pc__verdict h4 { margin: 0 0 6px; font-size: 0.9375rem; font-weight: 700; }
+.pc__verdict ul { margin: 0 0 12px; padding-left: 1.1em; }
+.pc__verdict li { margin-bottom: 0.35em; font-size: 0.9375rem; line-height: 1.45; }
+.pc__verdict section:last-child li::marker { content: "– "; color: var(--ink-2); }
+.body .pc__price { margin-top: 4px; margin-bottom: 12px; font-size: 1rem; }
+.pc__label { font-weight: 700; }
+.pc__price .v { font-family: var(--mono); font-size: 0.9375rem; }
+.pc__foot { font-size: 0.8125rem; color: var(--ink-2); }
+.pc__src summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; gap: 4px; }
+.pc__src .v, .pc__src time { font-family: var(--mono); font-size: 0.75rem; }
+.ref { white-space: nowrap; font-family: var(--mono); font-size: 0.6875rem; font-weight: 400; vertical-align: 0.25em; }
+.ref a { color: var(--violet); text-decoration: none; padding: 0 1px; }
+.ref a:hover { text-decoration: underline; }
+.srcs { margin: 6px 0 4px; padding-left: 2.2em; font-family: var(--mono); font-size: 0.75rem; line-height: 1.5; }
+.srcs a { display: inline-block; padding: 4px 0; overflow-wrap: anywhere; }
+.pw { width: 100%; max-width: 520px; margin: 12px 0 24px; border-collapse: collapse; border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); font-size: 0.9375rem; }
+.pw caption { caption-side: top; text-align: left; padding: 0 0 8px; font-size: 0.8125rem; font-weight: 600; color: var(--violet); }
+.pw th, .pw td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--hair); }
+.pw td { font-family: var(--mono); font-size: 0.875rem; }
+.pt { margin: 16px 0 24px; }
+.pt__scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); background: var(--sheet); }
+.pt__t { border-collapse: separate; border-spacing: 0; min-width: 960px; width: 100%; font-size: 0.875rem; }
+.pt__t caption { caption-side: top; text-align: left; padding: 8px 0; font-size: 0.8125rem; font-weight: 600; color: var(--violet); }
+.pt__t th, .pt__t td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--hair); }
+.pt__t thead th { font-size: 0.75rem; font-weight: 600; background: var(--violet-tint); border-bottom: 1px solid var(--rule); }
+.pt__t tbody tr:last-child > * { border-bottom: 0; }
+.pt__t tbody th { font-weight: 700; min-width: 9rem; }
+.pt__t th:first-child { position: sticky; left: 0; z-index: 1; background: var(--sheet); border-right: 1px solid var(--rule); }
+.pt__t thead th:first-child { background: var(--violet-tint); z-index: 2; }
+.pt__t td { font-family: var(--mono); font-size: 0.8125rem; line-height: 1.45; }
+.pt__t td[data-state="na"] .pt__v { color: var(--ink-2); font-style: italic; }
+.pt__notes { margin-top: 12px; max-width: var(--measure); color: var(--ink-2); }
+.body .pt__notes p { margin: 0 0 0.5em; font-size: 0.875rem; }
+@media (max-width: 760px) {
+  .pc > :not(.pc__head) { margin-left: 0; }
+  .pc__spec > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .pc__verdict { grid-template-columns: minmax(0, 1fr); }
+}
+`;
+
+<style href="cardio-post" precedence="default">{CSS}</style>
+
+<p className="stand">Daten der Hersteller von deren Websites, Stand November 2026.</p>
+
+## Was sind Profi-Cardiogeräte?
+
+Profi-Cardiogeräte sind Cardiogeräte, die Hersteller für gewerbliche Fitnessstudios bauen, etwa Laufband, Rudergerät, Crosstrainer und Ergometer. Studiobetreiber kaufen sie im B2B-Einkauf. Alle Herstellerdaten gelten für den Markt in Deutschland, Österreich und der Schweiz, Stand 26.11.2026.
+
+Prüfen Sie beim Vergleich der Hersteller zuerst die Garantie auf Rahmen oder Struktur. Danach kommt die Garantie auf Motor und Elektronik. Beim Service in Ihrer Region klären Sie, wer ein defektes Gerät vor Ort repariert.
+
+Diese drei Punkte prüfen Sie bei jedem Hersteller:
+
+- Die Garantie auf Rahmen oder Struktur sagt Ihnen, wie lange der Hersteller für das Gestell haftet. Fragen Sie nach, wenn eine Frist nur für bestimmte Serien gilt.
+- Für Motor und Elektronik gelten eigene Fristen. Telju Fitness gibt etwa 2 Jahre auf den Laufbandmotor und 1 Jahr auf Bildschirme und Elektronik.
+- Beim Service in Ihrer Region zählt, wer zu Ihnen kommt und wie schnell. Legen Sie Ihre Öffnungszeiten daneben, denn ein defektes Laufband am Abend merken Ihre Mitglieder sofort.
+
+Der Vergleich gilt nur für den gewerblichen Einkauf. Was Studiogeräte von Geräten für zu Hause trennt, lesen Sie unter [Unterschied zu Heimgeräten](/gewerbliche-vs-private-fitnessgeraete). Alle Gerätegruppen von Kraft bis Cardio finden Sie unter [Profi-Fitnessgeräte im Überblick](/profi-fitnessgeraete). Wie ein [Ergometer](https://de.wikipedia.org/wiki/Ergometer) die Leistung misst, erklärt Wikipedia.
+
+<figure className="fig">
+  <img src="/img/telju-laufband-touchscreen.webp" alt="Telju-Laufband mit Touchscreen für das Fitnessstudio" width="700" height="467" loading="lazy" decoding="async" />
+</figure>
+
+## Schnell wählen: Welche Cardiogeräte passen zu welchem Fitnessstudio?
+
+Welche Cardiogeräte zu einem Fitnessstudio passen, hängt vom Studiotyp ab. Für einen großen Cardiobereich mit vielen Gerätearten passen Life Fitness, Precor und Technogym mit breiten eigenen Cardio-Programmen. Für eine lange Nutzung zählt die veröffentlichte Garantie auf Rahmen oder Struktur. Telju Fitness gibt sie unbegrenzt auf die Struktur, Life Fitness und Precor nennen je 7 Jahre für bestimmte Serien.
+
+Vernetzte Konsolen mit Engage 360, Community 360 und Asset Management führt Matrix. Einen Ansprechpartner in Deutschland haben DHZ Fitness mit dem Showroom Berlin und Life Fitness in Unterschleißheim. Matrix sitzt in Frechen, Precor in Frankfurt am Main und Technogym in Neu-Isenburg.
+
+Bei einem Neubau übernimmt Telju Fitness den Komplettausbau bis zur Montage. Panatta und Technogym begleiten ebenfalls von der Planung bis zur Installation.
+
+<QuickPick rows={picks} caption="Schnell wählen: Studiotyp und passende Hersteller von Cardiogeräten" />
+
+Lesen Sie die Tabelle von Ihrem Studiotyp aus. Suchen Sie die Zeile, die zu Ihrer Fläche und Ihrem Konzept passt, und fragen Sie die dort genannten Hersteller zuerst an. Ein Studio kann in mehrere Zeilen fallen.
+
+Telju Fitness betreibt diese Website und steht in zwei der fünf Zeilen. Zur Breite seiner Cardio-Serien und zu vernetzten Konsolen veröffentlicht Telju Fitness keine Angaben. Einen Standort in Deutschland hat Telju Fitness nicht.
+
+## Was Telju Fitness bei Cardiogeräten bietet
+
+Telju Fitness liefert Laufbänder, Ergometer, Crosstrainer, Rudergeräte und Treppensteiger an gewerbliche Studios. Auf die Struktur gibt Telju Fitness eine unbegrenzte Garantie. Für den Laufbandmotor und die Mechanik gelten 2 Jahre, für Bildschirme und Elektronik 1 Jahr. Die Garantie deckt Teile, Anfahrt des Technikers und Arbeitszeit.
+
+Von der Auftragsbestätigung bis zur Übergabe braucht Telju Fitness im Schnitt 90 Arbeitstage, inklusive Individualisierung und Montage. Preise für Cardiogeräte nennt Telju Fitness auf Anfrage, ein Angebot bleibt einen Monat verbindlich.
+
+Telju Fitness hat keinen Standort in Deutschland, Österreich oder der Schweiz. Der Sitz liegt in Moerdijk in den Niederlanden. In den Niederlanden, Belgien und den deutschen Grenzregionen zu den Niederlanden repariert Telju Fitness selbst. Anderswo arbeitet Telju Fitness mit einem Servicepartner pro Region. Für Ersatzteile nennt Telju Fitness keine feste Lieferzeit. Die Angaben stammen von Telju Fitness, Stand 26.11.2026.
+
+### Gerätearten
+
+Mit Laufband, Ergometer, Crosstrainer, Rudergerät und Treppensteiger stellen Sie einen Cardiobereich bei einem Hersteller zusammen. Für Lieferung und Service haben Sie dann einen Ansprechpartner. Zählen Sie vor der Anfrage, wie viele Mitglieder zur Spitzenzeit Cardio trainieren. Danach richten Sie die Zahl der Geräte jeder Art.
+
+<figure className="fig">
+  <img src="/img/telju-ski-ergometer.webp" alt="Telju-Ski-Ergometer mit Luftwiderstand" width="700" height="467" loading="lazy" decoding="async" />
+</figure>
+
+### Garantie im Detail
+
+Telju Fitness trennt die Garantie nach Bauteilen. Für die Struktur gilt sie unbegrenzt, für Laufbandmotor, Mechanik und Elektronik gelten feste Fristen. Jede Frist deckt Teile, die Anfahrt des Technikers und die Arbeitszeit.
+
+<table className="pw">
+  <caption>Garantie von Telju Fitness auf Cardiogeräte</caption>
+  <thead><tr><th scope="col">Bauteil</th><th scope="col">Frist</th></tr></thead>
+  <tbody>{warranty.map((w) => <tr key={w.part}><th scope="row">{w.part}</th><td>{w.term}</td></tr>)}</tbody>
+</table>
+
+### Service und Ersatzteile
+
+Liegt Ihr Studio außerhalb der Grenzregion zu den Niederlanden, fragen Sie nach dem Servicepartner für Ihre Region und lassen sich den Namen nennen. Für Ersatzteile nennt Telju Fitness keine feste Lieferzeit. Fragen Sie deshalb, welche Teile der Partner vorrätig hält.
+
+Das Wartungspaket umfasst eine Inspektion pro Jahr. Der Preis richtet sich nach Größe und Zahl der Geräte. Ein deutschsprachiges Team nimmt Anrufe von 08:00 bis 19:00 Uhr an, außer sonntags.
+
+### Lieferzeit und Ablauf
+
+Rechnen Sie vom Eröffnungstag zurück. Zwischen Auftragsbestätigung und Übergabe liegen im Schnitt 90 Arbeitstage. In dieser Zeit baut Telju Fitness Ihre Fläche aus. Bis zur Übergabe trägt Telju Fitness das Transportrisiko.
+
+Klären Sie Baugenehmigung und Nutzungsänderung, bevor Sie bestellen. Sonst stehen fertige Geräte vor einer Fläche, die Sie noch nicht nutzen dürfen.
+
+### Planung und Ausbau
+
+Den Gym-Konfigurator von Telju Fitness nutzen Sie kostenlos. Die 3D-Planung kostet 1.500 €. Bei einem Auftrag über 50.000 € rechnet Telju Fitness sie voll an, darunter mit 1.000 €.
+
+Beim Komplettausbau übernimmt Telju Fitness Fläche, Boden, Spiegel und Licht, dazu Lieferung und Montage. Prüfen Sie bei einem Neubau, ob Sie Ausbau und Geräte bei einem Anbieter bündeln wollen.
+
+### Leasing
+
+Telju Fitness least Geräte ab 10.000 € und nur an Unternehmen. Im 50/50-Modell entfällt die Bonitätsprüfung. Alternativ vermittelt Telju Fitness ein Finanzierungsleasing über einen Partner. Gründen Sie neu und haben noch keine Bilanz, fragen Sie zuerst nach dem 50/50-Modell.
+
+### Geräte ansehen
+
+Telju Fitness zeigt Cardiogeräte in Showrooms in Veenendaal und Dordrecht in den Niederlanden. Ist Ihnen die Fahrt zu weit, bringt Telju Fitness auf Wunsch Geräte zu Ihnen. Testen Sie Laufband und Rudergerät mit Ihren Trainern, bevor Sie bestellen. Wer hinter Telju Fitness steht, lesen Sie unter [Über uns](/ueber-uns).
+
+### Weniger geeignet, wenn
+
+- Sie einen Standort in Deutschland, Österreich oder der Schweiz erwarten. Telju Fitness sitzt in Moerdijk in den Niederlanden.
+- Sie Cardiogeräte in wenigen Wochen brauchen. Die Lieferzeit liegt im Schnitt bei 90 Arbeitstagen.
+- Sie vor der Anfrage eine Preisliste sehen wollen. Telju Fitness nennt Preise erst auf Anfrage.
+- Sie vernetzte Konsolen mit App-Plattform suchen. Telju Fitness veröffentlicht keine Angaben zu Konsolen.
+
+## Hersteller von Profi-Cardiogeräten im Einzelnen
+
+Von elf verglichenen Herstellern für gewerbliche Studios bauen acht Profi-Cardiogeräte: Telju Fitness, DHZ Fitness, Gymleco, Life Fitness, Matrix, Panatta, Precor und Technogym. Atlantis, gym80 und Prime Fitness führen keine Cardiogeräte. Life Fitness und Precor kommen aus den USA, Panatta und Technogym aus Italien. Matrix stammt aus Taiwan, DHZ Fitness aus China, Gymleco aus Schweden und Telju Fitness aus Spanien.
+
+Life Fitness führt die Serien Symbio, Integrity+, Atmos und Aspire. Bei Technogym heißen die Linien Artis, Excite+ und Skill. Precor ist eine Geschäftseinheit von Peloton und baut Laufbänder der Serien 500 bis 800. DHZ Fitness hat die eigene Cardio-Linie USAEON und die Partnermarke Intenza. Gymleco verkauft neben eigenen Laufbändern Fremdmarken wie Concept2 RowErg und SkiErg. Kein Hersteller veröffentlicht Cardio-Preise für Studios. Die Angaben stammen von den Websites der Hersteller, Stand 26.11.2026.
+
+„Weniger geeignet, wenn“ zeigt auf jeder Karte, wo eine Angabe fehlt oder nur eingeschränkt gilt. Legen Sie diese Punkte neben Ihre eigenen Zahlen, etwa Fläche, Mitgliederzahl, Öffnungszeiten und Region. Betrifft ein Punkt Ihr Studio nicht, können Sie ihn streichen. Unter „Stark bei“ stehen nur Angaben, die der Hersteller selbst veröffentlicht.
+
+<div className="pcs">
+  {cards.map((c, i) => <CardioCard key={c.slug} card={c} index={i} />)}
+</div>
+
+## Übersichtstabelle: Cardio-Angebot der Hersteller
+
+Fünf der acht Cardio-Hersteller veröffentlichen eine Garantie auf Rahmen oder Struktur. Telju Fitness gibt sie unbegrenzt auf die Struktur, Gymleco lebenslang auf Stahlrahmen und Schweißteile. Life Fitness nennt 7 Jahre auf den Rahmen von Integrity- und Symbio-Cardiogeräten und Arc Trainern, gültig ab 1. April 2026. Precor gibt 7 Jahre auf Cardio der Serien 500 bis 800, DHZ Fitness 5 Jahre auf Rahmen und Schweißnähte.
+
+Matrix und Technogym geben auf ihren Websites keine Rahmengarantie an. Matrix nennt eine Garantie mit Verschleißteilen, Ersatzteilen, Anfahrt und Arbeitszeit sowie ein Reaktionszeitfenster von 48 Stunden. Panatta nennt keine Standardgarantie und verlängert per Servicevertrag auf bis zu 5 Jahre.
+
+Telju Fitness nennt eine Lieferzeit von im Schnitt 90 Arbeitstagen ab Auftragsbestätigung. Der Wert „Nicht angegeben“ heißt, dass der Hersteller die Angabe nicht auf seiner Website nennt. Stand der Herstellerdaten ist der 26.11.2026.
+
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: graph(itemList) }} />
+
+<div className="pt">
+  <div className="pt__scroll" tabIndex={0} role="region" aria-label="Übersichtstabelle Cardio-Angebot, horizontal scrollbar">
+    <table className="pt__t">
+      <caption>Cardio-Angebot von acht Herstellern, Stand 26.11.2026</caption>
+      <thead>
+        <tr>
+          <th scope="col">Hersteller</th>
+          <th scope="col">Eigene Cardio-Linie</th>
+          <th scope="col">Gerätearten oder Serien</th>
+          <th scope="col">Rahmengarantie Cardio</th>
+          <th scope="col">Gesellschaft in DACH</th>
+          <th scope="col">Lieferzeit</th>
+          <th scope="col">Preis</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r.slug}>
+            <th scope="row"><a href={`#hersteller-${r.slug}`}>{text(makers.get(r.slug), "name")}</a></th>
+            <Cell slug={r.slug} field="product_lines_cardio" v="Ja" />
+            <Cell slug={r.slug} field="product_lines_cardio" v={r.types} />
+            <Cell slug={r.slug} field="frame_warranty" v={r.rahmen} note={r.rnote} />
+            <Cell slug={r.slug} field="dach_office" v={r.dach} note={r.dnote} />
+            <Cell slug={r.slug} field="lead_time" v={r.lead} />
+            <Cell slug={r.slug} field="price_publication" v="Auf Anfrage" />
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <div className="pt__notes">
+    <p><sup>1</sup> Der Hersteller nennt die Rahmengarantie für alle Geräte und trennt nicht zwischen Kraft und Cardio.</p>
+    <p><sup>2</sup> Gilt für bestimmte Serien: bei Life Fitness für Integrity, Symbio und Arc Trainer, bei Precor für die Serien 500 bis 800.</p>
+    <p><sup>3</sup> Vertrieb über Partner: Whatmachines GmbH in Deutschland, Bodyfit Handels KG in Österreich und der Schweiz.</p>
+    <p><sup>4</sup> Keine Standardgarantie, Verlängerung per Servicevertrag auf bis zu 5 Jahre.</p>
+    <p>„Nicht angegeben“ heißt: Der Hersteller nennt den Wert nicht auf seiner Website. Die Quellen jedes Werts stehen in den Klammern und auf der Karte des Herstellers.</p>
+  </div>
+</div>
+
+Bei DHZ Fitness und Gymleco zeigt die Tabelle die Rahmengarantie, die beide Hersteller allgemein angeben. Keiner der beiden trennt dabei Kraft- und Cardiogeräte. Fragen Sie nach, ob die 5 Jahre bei DHZ Fitness und die lebenslange Frist bei Gymleco auch für Laufband und Crosstrainer gelten.
+
+Panatta nennt keine Standardgarantie. Eine Frist bis 5 Jahre bekommen Sie bei Panatta nur über einen Servicevertrag. Lassen Sie sich bei allen Herstellern die Fristen schriftlich ins Angebot schreiben.
+
+## Woran erkennen Sie gute Cardiogeräte für das Fitnessstudio?
+
+Gute Cardiogeräte für das Fitnessstudio erkennen Sie an den Antworten auf fünf Fragen an den Hersteller. Die ersten beiden betreffen die Garantie auf Rahmen oder Struktur und die Garantie auf Motor und Elektronik. Danach fragen Sie nach dem Service in Ihrer Region, den Ersatzteilen und der Lieferzeit bis zur Übergabe.
+
+Die fünf Fragen gelten für Laufband, Rudergerät, Crosstrainer und Ergometer. Beim Laufband fragen Sie die Motorgarantie getrennt ab. Telju Fitness gibt zum Beispiel 2 Jahre auf den Laufbandmotor. Fragen Sie beim Service nach der Reaktionszeit, Matrix nennt hier ein Reaktionszeitfenster von 48 Stunden. Klären Sie bei jeder Garantie, ob sie Teile, Anfahrt und Arbeitszeit deckt.
+
+Für den Vergleich brauchen Sie von jedem Hersteller ein schriftliches Angebot. Prüfen Sie darin auch die CE-Kennzeichnung der Geräte.
+
+Fragen Sie beim Laufband nach der Frist für den Motor und nach dem Wartungsplan. Klären Sie, wer das Band prüft und wie oft ein Techniker kommt. Worauf Sie dabei achten, steht unter [Wartung von Laufbändern](/wartung-fitnessgeraete-worauf-achten).
+
+Rudergerät und Crosstrainer haben viele bewegliche Teile. Fragen Sie, wie lange die Garantie auf die Mechanik läuft. Telju Fitness nennt hier 2 Jahre. Testen Sie beide Geräte selbst und achten Sie darauf, ob etwas wackelt oder klappert.
+
+Am Ergometer sitzen Bildschirm und Elektronik direkt vor dem Mitglied. Fragen Sie nach der Frist dafür und ob ein Austausch Anfahrt und Arbeitszeit einschließt.
+
+Die Sitze von Ergometer und Rudergerät nutzen viele Mitglieder am Tag. Wie Bezüge diese Last aushalten, zeigt [Polster unter Dauerlast](/polster-und-bezuege-vergleich). Fragen Sie, ob der Hersteller Polster einzeln tauscht.
+
+### Fragen für jedes Angebotsgespräch
+
+Stellen Sie jedem Hersteller dieselben fünf Fragen und lassen Sie die Antworten ins Angebot schreiben.
+
+1. Wie lange gilt die Garantie auf Rahmen oder Struktur, und für welche Serien?
+2. Welche Fristen gelten für Motor und Elektronik, und deckt die Garantie Teile, Anfahrt und Arbeitszeit?
+3. Wer repariert in meiner Region, und wie schnell ist ein Techniker vor Ort?
+4. Wo lagern die Ersatzteile, und wie lange dauert ihre Lieferung?
+5. Welchen Liefertermin sagen Sie verbindlich zu, und wer trägt bis zur Übergabe das Transportrisiko?
+
+<figure className="fig fig--narrow">
+  <img src="/img/telju-laufband-seitenansicht.webp" alt="Telju-Laufband in der Seitenansicht" width="520" height="520" loading="lazy" decoding="async" />
+</figure>
+
+## Häufige Fragen zu Profi-Cardiogeräten
+
+<div className="faq">
+  {faq.map((f) => (
+    <section key={f.q}>
+      <h3>{f.q}</h3>
+      {f.a.map((p) => <p key={p}>{p}</p>)}
+    </section>
+  ))}
+</div>
+
+<aside className="cta" aria-label="Angebot anfragen">
+  <p>Telju Fitness betreibt profi-fitnessgeräte.de und erstellt auf Anfrage ein Angebot oder einen Plan für Ihren Cardiobereich. Telju Fitness antwortet innerhalb von 24 Stunden.</p>
+  <a className="cta__btn" href="/kontakt">Angebot anfragen</a>
+</aside>
+
+<p className="tm">Alle genannten Marken und Produktnamen gehören ihren jeweiligen Inhabern und dienen hier nur dem sachlichen Vergleich. Außer mit Telju Fitness steht profi-fitnessgeräte.de mit keinem der genannten Hersteller in Verbindung.</p>

@@ -3,11 +3,14 @@ import path from "node:path";
 import type { Metadata } from "next";
 import type { ComponentType } from "react";
 import { notFound } from "next/navigation";
+import { PostLayout } from "@/components/PostLayout";
+import { loadPosts, showDrafts } from "@/lib/posts";
 import { breadcrumbs, graph, JAY_WHEY, pageDoc } from "@/lib/schema";
 
-// Flat routes (/<slug>) served from content/pages/*.mdx. Each file exports
-// `meta` with its URL slug, so the file name and the URL may differ
-// (content/pages/money.mdx serves /profi-fitnessgeraete).
+// Flat routes (/<slug>) served from content/pages/*.mdx and content/posts/*.mdx.
+// Each file exports `meta` with its URL slug, so the file name and the URL may
+// differ (content/pages/money.mdx serves /profi-fitnessgeraete). Draft posts are
+// only routed when SHOW_DRAFTS=1; otherwise they are not built and answer 404.
 
 type PageMeta = {
   slug: string;
@@ -40,11 +43,37 @@ async function loadPages(): Promise<Map<string, PageModule>> {
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return [...(await loadPages()).keys()].map((slug) => ({ slug }));
+  const pages = [...(await loadPages()).keys()];
+  const posts = [...(await loadPosts()).keys()];
+  const clash = posts.find((slug) => pages.includes(slug));
+  if (clash) throw new Error(`slug "${clash}" is used by a page and a post`);
+  return [...pages, ...posts].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const page = (await loadPages()).get((await params).slug);
+  const slug = (await params).slug;
+  const post = (await loadPosts()).get(slug);
+  if (post) {
+    const { meta } = post;
+    return {
+      title: meta.title,
+      description: meta.description,
+      alternates: { canonical: `/${meta.slug}` },
+      openGraph: {
+        type: "article",
+        title: meta.title,
+        description: meta.description,
+        url: `/${meta.slug}`,
+        publishedTime: meta.published,
+        modifiedTime: meta.modified ?? meta.published,
+        authors: [JAY_WHEY.name],
+        ...(meta.image ? { images: [meta.image] } : {}),
+      },
+      // A draft is only reachable in a SHOW_DRAFTS=1 preview; keep it out of every index.
+      ...(meta.draft ? { robots: { index: false, follow: false } } : {}),
+    };
+  }
+  const page = (await loadPages()).get(slug);
   if (!page) return {};
   return {
     title: page.meta.title,
@@ -54,7 +83,21 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function FlatPage({ params }: { params: Promise<{ slug: string }> }) {
-  const page = (await loadPages()).get((await params).slug);
+  const slug = (await params).slug;
+  const post = (await loadPosts()).get(slug);
+  if (post) {
+    if (post.meta.draft && !showDrafts()) notFound();
+    const { default: Content, meta, faq } = post;
+    return (
+      <>
+        <style href="flat-page" precedence="default">{CSS}</style>
+        <PostLayout meta={meta} faq={faq}>
+          <Content />
+        </PostLayout>
+      </>
+    );
+  }
+  const page = (await loadPages()).get(slug);
   if (!page) notFound();
   const { default: Content, meta } = page;
   const nodes = [

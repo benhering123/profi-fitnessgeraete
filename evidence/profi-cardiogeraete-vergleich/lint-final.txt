@@ -1,0 +1,37 @@
+
+  DE  |  blog  |  2383 words, 197 sentences, 62 paragraphs
+  Wiener Sachtextformel: 8.5
+  sentences: mean 12.1, spread 4.5, longest 24
+
+  pass  reading level           Wiener Sachtextformel 8.5, cap 9, rewrite above 11
+  pass  sentence length         longest 24 words, cap 25, 0 over
+  pass  length variety          standard deviation 4.5, mean 12.1, longest 24
+  pass  no metronome            18 runs of three near-identical sentence lengths, budget 24
+  pass  banned fillers          0 hits
+  pass  banned words            0 hits
+  pass  banned phrases          0 hits
+  pass  banned structures       0 hits
+  pass  no em dash              0 em dashes, 0 en dashes
+  pass  no landing sentence     0 paragraphs end on 4 words or fewer
+  pass  fragment budget         5 fragments, budget 5
+  FAIL  no rule of three        43 three-item lists
+  pass  active voice            0 passive sentences, 0% of the text
+  pass  wh- openers             10 sentences open on a wh- word, 5%
+  pass  nominalisation          1.0 per 100 words, cap 2.0
+  pass  noun stacks             0 runs of 3+ stacked nouns
+  note  formatting              3 curly quotes, 0 emoji or symbols
+  note  sentence case headings  3 of 21 headings use title case
+
+    rule of three: Profi-Cardiogeräte sind Cardiogeräte, die Hersteller für gewerbliche Fitnessstudios bauen,
+    rule of three: Alle Herstellerdaten gelten für den Markt in Deutschland, Österreich und der Schweiz, Stan
+    rule of three: Für einen großen Cardiobereich mit vielen Gerätearten passen Life Fitness, Precor und Tech
+    rule of three: Telju Fitness gibt sie unbegrenzt auf die Struktur, Life Fitness und Precor nennen je 7 Ja
+    rule of three: Vernetzte Konsolen mit Engage 360, Community 360 und Asset Management führt Matrix.
+    rule of three: Telju Fitness liefert Laufbänder, Ergometer, Crosstrainer, Rudergeräte und Treppensteiger 
+    rule of three: Für den Laufbandmotor und die Mechanik gelten 2 Jahre, für Bildschirme und Elektronik 1 Ja
+    rule of three: Die Garantie deckt Teile, Anfahrt des Technikers und Arbeitszeit.
+    rule of three: Von der Auftragsbestätigung bis zur Übergabe braucht Telju Fitness im Schnitt 90 Arbeitsta
+    rule of three: Telju Fitness hat keinen Standort in Deutschland, Österreich oder der Schweiz.
+
+  FAIL, 1 hard failures
+

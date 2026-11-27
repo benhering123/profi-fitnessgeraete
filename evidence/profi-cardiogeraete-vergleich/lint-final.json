@@ -1,0 +1,222 @@
+{
+  "language": "de",
+  "profile": "blog",
+  "words": 2383,
+  "sentences": 197,
+  "paragraphs": 62,
+  "checks": [
+    {
+      "check": "reading level",
+      "pass": true,
+      "detail": "Wiener Sachtextformel 8.5, cap 9, rewrite above 11",
+      "hard": true
+    },
+    {
+      "check": "sentence length",
+      "pass": true,
+      "detail": "longest 24 words, cap 25, 0 over",
+      "hard": true
+    },
+    {
+      "check": "length variety",
+      "pass": true,
+      "detail": "standard deviation 4.5, mean 12.1, longest 24",
+      "hard": false
+    },
+    {
+      "check": "no metronome",
+      "pass": true,
+      "detail": "18 runs of three near-identical sentence lengths, budget 24",
+      "hard": false
+    },
+    {
+      "check": "banned fillers",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "banned words",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "banned phrases",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "banned structures",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "no em dash",
+      "pass": true,
+      "detail": "0 em dashes, 0 en dashes",
+      "hard": true
+    },
+    {
+      "check": "no landing sentence",
+      "pass": true,
+      "detail": "0 paragraphs end on 4 words or fewer",
+      "hard": true
+    },
+    {
+      "check": "fragment budget",
+      "pass": true,
+      "detail": "5 fragments, budget 5",
+      "hard": true
+    },
+    {
+      "check": "no rule of three",
+      "pass": false,
+      "detail": "43 three-item lists",
+      "hard": true
+    },
+    {
+      "check": "active voice",
+      "pass": true,
+      "detail": "0 passive sentences, 0% of the text",
+      "hard": true
+    },
+    {
+      "check": "wh- openers",
+      "pass": true,
+      "detail": "10 sentences open on a wh- word, 5%",
+      "hard": true
+    },
+    {
+      "check": "nominalisation",
+      "pass": true,
+      "detail": "1.0 per 100 words, cap 2.0",
+      "hard": false
+    },
+    {
+      "check": "noun stacks",
+      "pass": true,
+      "detail": "0 runs of 3+ stacked nouns",
+      "hard": false
+    },
+    {
+      "check": "formatting",
+      "pass": false,
+      "detail": "3 curly quotes, 0 emoji or symbols",
+      "hard": false
+    },
+    {
+      "check": "sentence case headings",
+      "pass": false,
+      "detail": "3 of 21 headings use title case",
+      "hard": false
+    }
+  ],
+  "hits": {
+    "long_sentences": [],
+    "fillers": [],
+    "words": [],
+    "phrases": [],
+    "structures": [],
+    "landing_sentences": [],
+    "fragments": [
+      "precedence=\"default\">{CSS}",
+      "Die 3D-Planung kostet 1.500 €.",
+      "April 2026.",
+      "Panatta nennt keine Standardgarantie.",
+      "Angebot anfragen"
+    ],
+    "rule_of_three": [
+      "Profi-Cardiogeräte sind Cardiogeräte, die Hersteller für gewerbliche Fitnessstudios bauen,",
+      "Alle Herstellerdaten gelten für den Markt in Deutschland, Österreich und der Schweiz, Stan",
+      "Für einen großen Cardiobereich mit vielen Gerätearten passen Life Fitness, Precor und Tech",
+      "Telju Fitness gibt sie unbegrenzt auf die Struktur, Life Fitness und Precor nennen je 7 Ja",
+      "Vernetzte Konsolen mit Engage 360, Community 360 und Asset Management führt Matrix.",
+      "Telju Fitness liefert Laufbänder, Ergometer, Crosstrainer, Rudergeräte und Treppensteiger ",
+      "Für den Laufbandmotor und die Mechanik gelten 2 Jahre, für Bildschirme und Elektronik 1 Ja",
+      "Die Garantie deckt Teile, Anfahrt des Technikers und Arbeitszeit.",
+      "Von der Auftragsbestätigung bis zur Übergabe braucht Telju Fitness im Schnitt 90 Arbeitsta",
+      "Telju Fitness hat keinen Standort in Deutschland, Österreich oder der Schweiz.",
+      "In den Niederlanden, Belgien und den deutschen Grenzregionen zu den Niederlanden repariert",
+      "Mit Laufband, Ergometer, Crosstrainer, Rudergerät und Treppensteiger stellen Sie einen Car",
+      "Für die Struktur gilt sie unbegrenzt, für Laufbandmotor, Mechanik und Elektronik gelten fe",
+      "Beim Komplettausbau übernimmt Telju Fitness Fläche, Boden, Spiegel und Licht, dazu Lieferu",
+      "Prüfen Sie bei einem Neubau, ob Sie Ausbau und Geräte bei einem Anbieter bündeln wollen.",
+      "Von elf verglichenen Herstellern für gewerbliche Studios bauen acht Profi-Cardiogeräte: Te",
+      "Atlantis, gym80 und Prime Fitness führen keine Cardiogeräte.",
+      "Life Fitness und Precor kommen aus den USA, Panatta und Technogym aus Italien.",
+      "Matrix stammt aus Taiwan, DHZ Fitness aus China, Gymleco aus Schweden und Telju Fitness au",
+      "Legen Sie diese Punkte neben Ihre eigenen Zahlen, etwa Fläche, Mitgliederzahl, Öffnungszei",
+      "Matrix nennt eine Garantie mit Verschleißteilen, Ersatzteilen, Anfahrt und Arbeitszeit sow",
+      "Danach fragen Sie nach dem Service in Ihrer Region, den Ersatzteilen und der Lieferzeit bi",
+      "Die fünf Fragen gelten für Laufband, Rudergerät, Crosstrainer und Ergometer.",
+      "Klären Sie bei jeder Garantie, ob sie Teile, Anfahrt und Arbeitszeit deckt.",
+      "Testen Sie beide Geräte selbst und achten Sie darauf, ob etwas wackelt oder klappert.",
+      "Welche Cardiogeräte ein Fitnessstudio braucht, hängt von Fläche und Mitgliederzahl ab.",
+      "Die üblichen Gerätearten sind Laufband, Rudergerät, Crosstrainer und Ergometer, dazu komme",
+      "Telju Fitness nennt im Schnitt 90 Arbeitstage von der Auftragsbestätigung bis zur Übergabe",
+      "Profi-Cardiogeräte im Vergleich: Laufband, Rudergerät, Crosstrainer und Ergometer",
+      "Telju Fitness aus Spanien liefert Laufbänder, Ergometer, Crosstrainer, Rudergeräte und Tre",
+      "DHZ Fitness aus China baut die eigene Cardio-Linie USAEON und führt die Partnermarke Inten",
+      "Gymleco aus Schweden baut Laufbänder wie den Gymleco Alpha Runner, dazu Crosstrainer, Ergo",
+      "Life Fitness aus den USA führt die Serien Symbio, Integrity+, Atmos und Aspire mit Laufbän",
+      "Matrix aus Taiwan baut Cardiogeräte in der ONYX Collection, der Performance Serie und der ",
+      "Panatta aus Italien führt die Cardio-Linien Rossopuro Touch, Rossopuro Led Plus, Fenix Tou",
+      "Precor aus den USA, eine Geschäftseinheit von Peloton, baut Laufbänder der Serien 500 bis ",
+      "Technogym aus Italien baut Cardiogeräte in den Linien Artis, Excite+ und Skill, darunter A",
+      "Sie einen Standort in Deutschland, Österreich oder der Schweiz erwarten.",
+      "Welche Fristen gelten für Motor und Elektronik, und deckt die Garantie Teile, Anfahrt und ",
+      "Sie einen Standort in Deutschland, Österreich oder der Schweiz brauchen: Telju Fitness hat",
+      "Sie eine eigene Cardio-Garantie sehen wollen: DHZ Fitness nennt 5 Jahre auf Rahmen und Sch",
+      "Sie den Kundendienst direkt vom Hersteller wollen: In Deutschland regelt der Vertriebspart",
+      "Sie für jede Serie dieselbe Rahmengarantie erwarten: Die 7 Jahre gelten für Integrity, Sym"
+    ],
+    "passive": [],
+    "wh_openers": [
+      "Was Studiogeräte von Geräten für zu Hause trennt, lesen Sie unter Unte",
+      "Wie ein Ergometer die Leistung misst, erklärt Wikipedia.",
+      "Welche Cardiogeräte zu einem Fitnessstudio passen, hängt vom Studiotyp",
+      "Wer hinter Telju Fitness steht, lesen Sie unter Über uns.",
+      "Wie Bezüge diese Last aushalten, zeigt Polster unter Dauerlast.",
+      "Welche Cardiogeräte ein Fitnessstudio braucht, hängt von Fläche und Mi",
+      "Wie lange gilt die Garantie auf Rahmen oder Struktur, und für welche S",
+      "Welche Fristen gelten für Motor und Elektronik, und deckt die Garantie",
+      "Wer repariert in meiner Region, und wie schnell ist ein Techniker vor ",
+      "Wo lagern die Ersatzteile, und wie lange dauert ihre Lieferung?"
+    ],
+    "nominalisations": [
+      "auftragsbestätigung",
+      "baugenehmigung",
+      "betreuung",
+      "bonitätsprüfung",
+      "geschäftseinheit",
+      "individualisierung",
+      "kennzeichnung",
+      "leistung",
+      "lieferung",
+      "nutzung",
+      "nutzungsänderung",
+      "planung",
+      "verbindung",
+      "wartung"
+    ],
+    "noun_stacks": [],
+    "title_case_headings": [
+      "Was sind Profi-Cardiogeräte?",
+      "Übersichtstabelle: Cardio-Angebot der Hersteller",
+      "Häufige Fragen zu Profi-Cardiogeräten"
+    ]
+  },
+  "readability": {
+    "metric": "Wiener Sachtextformel",
+    "value": 8.5,
+    "direction": "lower"
+  },
+  "mean_sentence": 12.1,
+  "sd_sentence": 4.5,
+  "longest_sentence": 24,
+  "hard_failures": 1,
+  "pass": false
+}

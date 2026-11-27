@@ -1,0 +1,17 @@
+
+> profi-fitnessgeraete@0.1.0 verify
+> node scripts/verify.mjs
+
+PASS  build: next build finished
+PASS  server: next start answering on http://127.0.0.1:57709
+PASS  links: 7 pages reached, 0 broken, deepest 1 clicks, 7 sitemap URLs, 0 published posts checked for 3+ links in/out
+PASS  data: 11 maker files, 242 fields; 220 stated values all need source_url + checked, 22 "nicht angegeben" need checked
+PASS  schema: 9 JSON-LD blocks parsed; types seen: Answer, BreadcrumbList, ContactPoint, FAQPage, ItemList, ListItem, OpeningHoursSpecification, Organization, Person, Place, PostalAddress, QuantitativeValue, Question, WebPage
+PASS  similarity: 312 blocks vs 40 telju.de/blog posts (48032 shingles), 6-word shingle containment, threshold 0.30, highest 0.18 on /ueber-uns; self-test fired as expected
+      - sample from https://www.telju.de/blog/24-7-fitnessstudio-kosten: "Ein Fitnessstudio ohne Personal, auch personalloses Fitnessstudio genannt, braucht keine R..."
+      - ok  verbatim telju.de paragraph: 1.00 (flagged)
+      - ok  same paragraph, every 15th word replaced, case changed: 0.63 (flagged)
+      - ok  same words in shuffled order: 0.00 (not flagged)
+PASS  lighthouse: mobile /profi-fitnessgeraete, median of 3, min 90: performance 97 [97/95/98], accessibility 100 [100/100/100], seo 100 [100/100/100]
+
+All 7 checks passed.

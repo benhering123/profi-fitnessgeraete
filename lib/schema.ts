@@ -171,3 +171,36 @@ export function pageDoc(doc: PageDoc): Thing {
     publisher: { "@type": "Organization", "@id": ORG_ID, name: "Telju Fitness BeNeLux B.V." },
   };
 }
+
+export type PostDoc = {
+  path: string;
+  headline: string;
+  description: string;
+  datePublished: string; // ISO date
+  dateModified: string; // ISO date
+  author: Author;
+  /** Site-relative image path, e.g. /img/x.webp. */
+  image?: string;
+  keywords?: string[];
+};
+
+/** BlogPosting node for a post, with author, publisher, dates and the page it belongs to. */
+export function blogPosting(doc: PostDoc): Thing {
+  const url = `${SITE_URL}${doc.path}`;
+  return {
+    "@type": "BlogPosting",
+    "@id": `${url}#blogposting`,
+    url,
+    headline: doc.headline,
+    description: doc.description,
+    datePublished: doc.datePublished,
+    dateModified: doc.dateModified,
+    inLanguage: "de-DE",
+    ...(doc.image ? { image: `${SITE_URL}${doc.image}` } : {}),
+    ...(doc.keywords?.length ? { keywords: doc.keywords.join(", ") } : {}),
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    isPartOf: { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: "Profi-Fitnessgeräte", url: SITE_URL },
+    author: { "@type": "Person", "@id": `${authorUrl(doc.author)}#person`, name: doc.author.name, url: authorUrl(doc.author) },
+    publisher: { "@type": "Organization", "@id": ORG_ID, name: "Telju Fitness BeNeLux B.V." },
+  };
+}

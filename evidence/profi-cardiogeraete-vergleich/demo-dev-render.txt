@@ -1,0 +1,18 @@
+SHOW_DRAFTS=1 npx next dev -p 3471, GET /profi-cardiogeraete-vergleich -> 200 (26.11.2026)
+robots: ['<meta name="robots" content="noindex, nofollow"/>']
+breadcrumbs:  | | | | Startseite | | | | Profi-Fitnessgeräte | | | Profi-Cardiogeräte im Vergleich | | | 
+byline: Autor Jay Whey | Stand 26.11.2026 | Betreiber: Betrieben von Telju Fitness BeNeLux B.V., einem der verglichenen Hersteller.
+related:  Weiterlesen Polster für Fitnessgeräte: Bezüge und Schaum im Vergleich noch nicht veröffentlicht Gewerbliche vs. private Fitnessgeräte: Die Unterschiede noch nicht veröffentlicht Gewichtsstapel bei Kraftgeräten im Vergleich noch nicht veröffentlicht 
+unpublished links rendered as text:
+   ('/gewerbliche-vs-private-fitnessgeraete', 'Unterschied zu Heimgeräten')
+   ('/wartung-fitnessgeraete-worauf-achten', 'Wartung von Laufbändern')
+   ('/polster-und-bezuege-vergleich', 'Polster unter Dauerlast')
+   ('/polster-und-bezuege-vergleich', 'Polster für Fitnessgeräte: Bezüge und Schaum im Vergleich')
+   ('/gewerbliche-vs-private-fitnessgeraete', 'Gewerbliche vs. private Fitnessgeräte: Die Unterschiede')
+   ('/gewichtsstapel-vergleich', 'Gewichtsstapel bei Kraftgeräten im Vergleich')
+published internal link: /profi-fitnessgeraete 'Profi-Fitnessgeräte im Überblick' -> True
+JSON-LD types: ['Answer', 'BlogPosting', 'BreadcrumbList', 'FAQPage', 'ItemList', 'ListItem', 'Organization', 'Person', 'Question', 'WebPage', 'WebSite']
+--- production: npm run build, next start -p 57646
+GET /profi-cardiogeraete-vergleich -> 404
+GET /profi-fitnessgeraete -> 200
+sitemap.xml contains post: 0
