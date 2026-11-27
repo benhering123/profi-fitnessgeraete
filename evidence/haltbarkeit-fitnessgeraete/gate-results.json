@@ -1,0 +1,169 @@
+{
+ "page": "/haltbarkeit-fitnessgeraete",
+ "run": "2026-11-27",
+ "method": "Seven checks per Layer 1 block after Layer 1 and before Layer 2. Score: 100 minus 12 per failed check, minus up to 15 for weak but passing items. Drafter: write-right-drafter agent (profile blog, de). Word counts: whitespace tokens of the block body after gate edits.",
+ "attempts": 1,
+ "result": "PASS (8/8 on attempt 1, no recompose, no escalation)",
+ "sections": [
+  {
+   "n": 1,
+   "h2": "Wie lange halten Fitnessgeräte im Studio?",
+   "answer_type": "factual (PSB)",
+   "words": 96,
+   "budget": "<=120",
+   "self_contained": "pass",
+   "answer_first": "pass",
+   "word_budget": "pass",
+   "entity_consistency": "pass",
+   "type_match": "pass",
+   "no_context_dependency": "pass",
+   "attribution_ready": "pass",
+   "score": 92,
+   "result": "PASS",
+   "failures": [],
+   "notes": [
+    "recompose note: drafter sentence 1 said 'nennt keiner ... eine Zahl'; scoped to 'in seinen hier ausgewerteten Angaben' because the data files are the only evidence (no claim beyond them)",
+    "scope DACH/B2B and date within first 200 words: pass"
+   ]
+  },
+  {
+   "n": 2,
+   "h2": "Woran erkennen Sie die Haltbarkeit eines Fitnessgeräts?",
+   "answer_type": "procedural",
+   "words": 130,
+   "budget": "120-150",
+   "self_contained": "pass",
+   "answer_first": "pass",
+   "word_budget": "pass",
+   "entity_consistency": "pass",
+   "type_match": "pass",
+   "no_context_dependency": "pass",
+   "attribution_ready": "pass",
+   "score": 90,
+   "result": "PASS",
+   "failures": [],
+   "notes": [
+    "'ISO 9001-Zertifikat' respelled to 'Zertifikat nach ISO 9001' for entity lock"
+   ]
+  },
+  {
+   "n": 3,
+   "h2": "Was sagt die Garantie über die Lebensdauer aus?",
+   "answer_type": "factual",
+   "words": 127,
+   "budget": "120-150",
+   "self_contained": "pass",
+   "answer_first": "pass",
+   "word_budget": "pass",
+   "entity_consistency": "pass",
+   "type_match": "pass",
+   "no_context_dependency": "pass",
+   "attribution_ready": "pass",
+   "score": 90,
+   "result": "PASS",
+   "failures": [],
+   "notes": [
+    "duplicate date at block end removed"
+   ]
+  },
+  {
+   "n": 4,
+   "h2": "Welche Hersteller geben zehn Jahre oder mehr Garantie auf den Rahmen?",
+   "answer_type": "factual",
+   "words": 136,
+   "budget": "120-150",
+   "self_contained": "pass",
+   "answer_first": "pass",
+   "word_budget": "pass",
+   "entity_consistency": "pass",
+   "type_match": "pass",
+   "no_context_dependency": "pass",
+   "attribution_ready": "pass",
+   "score": 92,
+   "result": "PASS",
+   "failures": [],
+   "notes": [
+    "answers secondary GSC question without 'beste' or price-performance verdict; cardio terms moved to Layer 2"
+   ]
+  },
+  {
+   "n": 5,
+   "h2": "Welche Teile verschleißen an Fitnessgeräten zuerst?",
+   "answer_type": "factual",
+   "words": 135,
+   "budget": "120-150",
+   "self_contained": "pass",
+   "answer_first": "pass",
+   "word_budget": "pass",
+   "entity_consistency": "pass",
+   "type_match": "pass",
+   "no_context_dependency": "pass",
+   "attribution_ready": "pass",
+   "score": 86,
+   "result": "PASS",
+   "failures": [],
+   "notes": [
+    "weak: drafter flagged sentence 1 as inference; reframed as 'darauf deuten die Garantiefristen hin' so the claim rests on the sourced terms"
+   ]
+  },
+  {
+   "n": 6,
+   "h2": "Wie verlängern Sie die Lebensdauer von Fitnessgeräten?",
+   "answer_type": "procedural",
+   "words": 124,
+   "budget": "120-150",
+   "self_contained": "pass",
+   "answer_first": "pass",
+   "word_budget": "pass",
+   "entity_consistency": "pass",
+   "type_match": "pass",
+   "no_context_dependency": "pass",
+   "attribution_ready": "pass",
+   "score": 88,
+   "result": "PASS",
+   "failures": [],
+   "notes": [
+    "sentence 1 rebuilt to name the four steps (procedural pattern: summary, count, prerequisite)"
+   ]
+  },
+  {
+   "n": 7,
+   "h2": "Was verkürzt die Lebensdauer im Studioalltag?",
+   "answer_type": "factual",
+   "words": 123,
+   "budget": "120-150",
+   "self_contained": "pass",
+   "answer_first": "pass",
+   "word_budget": "pass",
+   "entity_consistency": "pass",
+   "type_match": "pass",
+   "no_context_dependency": "pass",
+   "attribution_ready": "pass",
+   "score": 85,
+   "result": "PASS",
+   "failures": [],
+   "notes": [
+    "weak: 24/7 sentence is reasoning, not a sourced figure; kept without numbers",
+    "floor lifespan labelled 'Erfahrungswert Telju Fitness' (TR-08)"
+   ]
+  },
+  {
+   "n": 8,
+   "h2": "Welche Fragen klären Sie vor dem Kauf zur Haltbarkeit?",
+   "answer_type": "procedural",
+   "words": 135,
+   "budget": "120-150",
+   "self_contained": "pass",
+   "answer_first": "pass",
+   "word_budget": "pass",
+   "entity_consistency": "pass",
+   "type_match": "pass",
+   "no_context_dependency": "pass",
+   "attribution_ready": "pass",
+   "score": 90,
+   "result": "PASS",
+   "failures": [],
+   "notes": []
+  }
+ ]
+}

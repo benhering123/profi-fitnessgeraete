@@ -1,0 +1,40 @@
+
+  DE  |  blog  |  2081 words, 157 sentences, 61 paragraphs
+  Wiener Sachtextformel: 6.0
+  sentences: mean 13.3, spread 3.9, longest 23
+
+  pass  reading level           Wiener Sachtextformel 6.0, cap 9, rewrite above 11
+  pass  sentence length         longest 23 words, cap 25, 0 over
+  pass  length variety          standard deviation 3.9, mean 13.3, longest 23
+  pass  no metronome            10 runs of three near-identical sentence lengths, budget 19
+  pass  banned fillers          0 hits
+  pass  banned words            0 hits
+  FAIL  banned phrases          2 hits
+  pass  banned structures       0 hits
+  pass  no em dash              0 em dashes, 0 en dashes
+  FAIL  no landing sentence     1 paragraphs end on 4 words or fewer
+  pass  fragment budget         1 fragments, budget 5
+  FAIL  no rule of three        17 three-item lists
+  pass  active voice            0 passive sentences, 0% of the text
+  pass  wh- openers             7 sentences open on a wh- word, 4%
+  note  nominalisation          2.0 per 100 words, cap 2.0
+  pass  noun stacks             0 runs of 3+ stacked nouns
+  pass  formatting              0 curly quotes, 0 emoji or symbols
+  pass  sentence case headings  0 of 14 headings use title case
+
+    line 108  banned phrase: zusätzlich
+    line 47   banned phrase: außerdem
+    landing sentence: Stand: 27.11.2026.
+    rule of three: Beim Bewegungsablauf von Kraftgeräten achten Sie auf Drehpunkt, Widerstandsverlauf, Überse
+    rule of three: Nehmen Sie zwei Testpersonen mit, eine kleine und eine große.
+    rule of three: Die Checkliste gilt für gewerbliche Studios in Deutschland, Österreich und der Schweiz, di
+    rule of three: Trainieren bei Ihnen viele Einsteiger, zählt vor allem, ob sich Sitz und Polster ohne Hilf
+    rule of three: Der Drehpunkt muss zur Gelenkachse passen, damit sich Gerät und Gelenk um dieselbe Achse d
+    rule of three: Stellen Sie die Rückenlehne so ein, dass Knie und Achse auf einer Linie stehen.
+    rule of three: Testen Sie zuerst die Geräte, auf denen Ihre Mitglieder am meisten trainieren werden, etwa
+    rule of three: Dafür brauchen Sie einen Termin im Showroom oder beim Hersteller vor Ort und zwei Testpers
+    rule of three: Er weiß, welche Körpergrößen und welches Niveau bei Ihnen trainieren.
+    rule of three: Lieferung, Montage und Einweisung in Deutschland, Österreich und der Schweiz übernimmt Tel
+
+  FAIL, 3 hard failures
+

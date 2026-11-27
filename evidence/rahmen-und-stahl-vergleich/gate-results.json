@@ -1,0 +1,23 @@
+{
+  "page": "/rahmen-und-stahl-vergleich",
+  "run": "2026-11-27",
+  "checks": ["self_contained","answer_first","word_budget","entity_consistency","type_match","no_context_dependency","attribution_ready"],
+  "drafter": "write-right-drafter agent (profile blog, de)",
+  "attempts": [
+    {"attempt": 1, "blocks": [
+      {"h2": "Was zählt beim Rahmen von Fitnessgeräten aus Stahl?", "type": "definitional", "words": 95, "budget": "<=120", "result": "pass", "score": 92, "failures": []},
+      {"h2": "Schnell wählen: Welcher Rahmen passt zu welchem Studio?", "type": "comparison", "words": 150, "budget": "120-150", "result": "fail", "score": 78, "failures": ["attribution_ready: 'Kraft und Cardio mit Rahmengarantie aus einer Hand liefern Telju Fitness, Life Fitness und Precor' implies the other cardio makers (DHZ Fitness, Gymleco, Matrix, Panatta, Technogym) do not; the data only shows that these three publish a cardio frame term", "answer_first: sentence 1 did not repeat the H2 noun phrase 'Welcher Rahmen'"]},
+      {"h2": "Was Telju Fitness bei Rahmen bietet", "type": "factual", "words": 126, "budget": "120-150", "result": "fail", "score": 84, "failures": ["entity_consistency: 'unbegrenzt auf Cardiogeräte' widens the term; data file says 'unbegrenzt auf Rahmen und Struktur (Cardiogeräte)'"]},
+      {"h2": "Rahmen der Hersteller im Einzelnen", "type": "factual", "words": 128, "budget": "120-150", "result": "pass", "score": 90, "failures": []},
+      {"h2": "Übersichtstabelle: Rahmengarantie, Schweißnähte und Rahmenfarben", "type": "factual", "words": 135, "budget": "120-150", "result": "pass", "score": 88, "failures": [], "edit": "'Die Angaben zum Stahl stehen ... von der Wandstärke bis zur Stahlsorte' -> 'Wandstärke, Profilmaß und Stahlsorte stehen ... auf Nicht angegeben' (entity lock with table header)"},
+      {"h2": "Woran erkennen Sie einen stabilen Rahmen aus Stahl?", "type": "procedural", "words": 130, "budget": "120-150", "result": "fail", "score": 80, "failures": ["attribution_ready: 'Keiner der elf Hersteller nennt eine Wandstärke oder ein Profilmaß' claims absence beyond what the data files checked"]}
+    ]},
+    {"attempt": 2, "note": "recompose of blocks 2, 3 and 6 only", "blocks": [
+      {"h2": "Schnell wählen: Welcher Rahmen passt zu welchem Studio?", "words": 138, "result": "pass", "score": 90, "change": "sentence 1 opens 'Welcher Rahmen zu Ihrem Studio passt'; cardio sentence now 'Eine Rahmengarantie für Kraft- und Cardiogeräte nennen Telju Fitness, Life Fitness und Precor'; two Werk sentences merged"},
+      {"h2": "Was Telju Fitness bei Rahmen bietet", "words": 122, "result": "pass", "score": 91, "change": "cardio clause set to 'bei Cardiogeräten gilt sie auf Rahmen und Struktur unbegrenzt'; colour-scope sentence moved to H3"},
+      {"h2": "Woran erkennen Sie einen stabilen Rahmen aus Stahl?", "words": 127, "result": "pass", "score": 89, "change": "'in den ausgewerteten Daten' added; 'bereits' dropped"}
+    ]}
+  ],
+  "page_level": {"X1_entity_lock": "pass: maker names as in data files, 'Rahmengarantie', 'Schweißnähte', 'Wandstärke, Profil, Stahlsorte' identical in cards, table, FAQ", "X2_arc": "pass: definition -> quick pick -> operator -> makers -> table -> how to check -> FAQ -> CTA"},
+  "final": "PASS (all six blocks), no block failed twice"
+}

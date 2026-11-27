@@ -1,0 +1,86 @@
+[
+  {
+    "h2": "Was unterscheidet gewerbliche Fitnessgeräte von privaten Geräten?",
+    "layer1_words": 81,
+    "cap": 120,
+    "checks": {
+      "self_contained": true,
+      "answer_first": true,
+      "word_budget": true,
+      "entity_consistency": true,
+      "type_match": true,
+      "no_context_dependency": true,
+      "attribution_ready": true
+    }
+  },
+  {
+    "h2": "Schnell wählen: Welche Hersteller passen zu welchem Studio?",
+    "layer1_words": 119,
+    "cap": 150,
+    "checks": {
+      "self_contained": true,
+      "answer_first": true,
+      "word_budget": true,
+      "entity_consistency": true,
+      "type_match": true,
+      "no_context_dependency": true,
+      "attribution_ready": true
+    }
+  },
+  {
+    "h2": "Was Telju Fitness für gewerbliche Studios bietet",
+    "layer1_words": 109,
+    "cap": 150,
+    "checks": {
+      "self_contained": true,
+      "answer_first": true,
+      "word_budget": true,
+      "entity_consistency": true,
+      "type_match": true,
+      "no_context_dependency": true,
+      "attribution_ready": true
+    }
+  },
+  {
+    "h2": "Hersteller gewerblicher Fitnessgeräte im Einzelnen",
+    "layer1_words": 112,
+    "cap": 150,
+    "checks": {
+      "self_contained": true,
+      "answer_first": true,
+      "word_budget": true,
+      "entity_consistency": true,
+      "type_match": true,
+      "no_context_dependency": true,
+      "attribution_ready": true
+    }
+  },
+  {
+    "h2": "Übersichtstabelle: Garantie, Steckgewicht und Service",
+    "layer1_words": 129,
+    "cap": 150,
+    "checks": {
+      "self_contained": true,
+      "answer_first": true,
+      "word_budget": true,
+      "entity_consistency": true,
+      "type_match": true,
+      "no_context_dependency": true,
+      "attribution_ready": true
+    }
+  },
+  {
+    "h2": "Woran erkennen Sie, ob ein Gerät für den Studiobetrieb gebaut ist?",
+    "layer1_words": 111,
+    "cap": 150,
+    "checks": {
+      "self_contained": true,
+      "answer_first": true,
+      "word_budget": true,
+      "entity_consistency": true,
+      "type_match": true,
+      "no_context_dependency": true,
+      "attribution_ready": true
+    }
+  }
+]

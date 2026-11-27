@@ -1,0 +1,196 @@
+{
+  "language": "de",
+  "profile": "blog",
+  "words": 1967,
+  "sentences": 143,
+  "paragraphs": 53,
+  "checks": [
+    {
+      "check": "reading level",
+      "pass": true,
+      "detail": "Wiener Sachtextformel 7.7, cap 9, rewrite above 11",
+      "hard": true
+    },
+    {
+      "check": "sentence length",
+      "pass": true,
+      "detail": "longest 24 words, cap 25, 0 over",
+      "hard": true
+    },
+    {
+      "check": "length variety",
+      "pass": true,
+      "detail": "standard deviation 4.7, mean 13.8, longest 24",
+      "hard": false
+    },
+    {
+      "check": "no metronome",
+      "pass": true,
+      "detail": "8 runs of three near-identical sentence lengths, budget 17",
+      "hard": false
+    },
+    {
+      "check": "banned fillers",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "banned words",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "banned phrases",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "banned structures",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "no em dash",
+      "pass": true,
+      "detail": "0 em dashes, 0 en dashes",
+      "hard": true
+    },
+    {
+      "check": "no landing sentence",
+      "pass": false,
+      "detail": "1 paragraphs end on 4 words or fewer",
+      "hard": true
+    },
+    {
+      "check": "fragment budget",
+      "pass": true,
+      "detail": "1 fragments, budget 4",
+      "hard": true
+    },
+    {
+      "check": "no rule of three",
+      "pass": false,
+      "detail": "22 three-item lists",
+      "hard": true
+    },
+    {
+      "check": "active voice",
+      "pass": true,
+      "detail": "0 passive sentences, 0% of the text",
+      "hard": true
+    },
+    {
+      "check": "wh- openers",
+      "pass": true,
+      "detail": "10 sentences open on a wh- word, 7%",
+      "hard": true
+    },
+    {
+      "check": "nominalisation",
+      "pass": true,
+      "detail": "1.9 per 100 words, cap 2.0",
+      "hard": false
+    },
+    {
+      "check": "noun stacks",
+      "pass": true,
+      "detail": "0 runs of 3+ stacked nouns",
+      "hard": false
+    },
+    {
+      "check": "formatting",
+      "pass": true,
+      "detail": "0 curly quotes, 0 emoji or symbols",
+      "hard": false
+    },
+    {
+      "check": "sentence case headings",
+      "pass": true,
+      "detail": "0 of 20 headings use title case",
+      "hard": false
+    }
+  ],
+  "hits": {
+    "long_sentences": [],
+    "fillers": [],
+    "words": [],
+    "phrases": [],
+    "structures": [],
+    "landing_sentences": [
+      "Angebot anfragen"
+    ],
+    "fragments": [
+      "Angebot anfragen"
+    ],
+    "rule_of_three": [
+      "Das gilt für Telju Fitness, Atlantis, DHZ Fitness, gym80, Gymleco, Life Fitness, Matrix Fi",
+      "Der Vergleich gilt für den B2B-Kauf durch gewerbliche Studios in Deutschland, Österreich u",
+      "Am Gerät sehen Sie sich Rahmen und Schweißnähte an, dazu die Beschichtung, Führungsstangen",
+      "In den Unterlagen suchen Sie die schriftliche Garantie für jedes Bauteil, die CE-Kennzeich",
+      "Achten Sie bei der Garantie auf die Frist je Bauteil, denn Polster und Seile haben bei meh",
+      "Manche Hersteller nennen nur den Rahmen, andere auch Schweißnähte, tragende bewegliche Tei",
+      "Fünf der elf verglichenen Hersteller geben zehn Jahre oder mehr Garantie auf den Rahmen ih",
+      "Atlantis gibt 10 Jahre auf Rahmen, tragende bewegliche Teile, Schweißnähte und die Gewicht",
+      "Precor gibt 10 Jahre auf den Rahmen der Kraftgeräte der Serien Resolute, Discovery, Vitali",
+      "DHZ Fitness gibt ebenfalls 6 Monate auf Polster, Atlantis 180 Tage und Gymleco 1 Jahr.",
+      "Telju Fitness gibt 1 Jahr auf Gelenke, Buchsen, Schrauben, Lager, Griffe und Federn und 2 ",
+      "Atlantis gibt 5 Jahre auf Rollen, Lager, Bronzebuchsen und Führungsstangen, Gymleco 10 Jah",
+      "Halten Sie für die Geräte, die Ihre Mitglieder am meisten nutzen, Seile und Polster vorrät",
+      "Es sucht nach ausgefransten Seilen, Rissen im Polster und losen Schrauben.",
+      "In einem Studio mit 24/7-Betrieb laufen mehr Stunden pro Gerät, also erreichen Polster und",
+      "Fehlende Wartung, Montage durch Dritte, Umbauten und Missbrauch schließt Telju Fitness von",
+      "Zwei weitere klären, welche Wartung und Montage die Garantie voraussetzt und ob sie im 24/",
+      "Mit der fünften Frage fordern Sie die Nachweise des Herstellers an, also CE-Kennzeichnung ",
+      "Telju Fitness baut seit 1985 Fitnessgeräte und fertigt in zwei Werken in Spanien, in Alcab",
+      "Die Garantie deckt Teile, Anfahrt und Arbeitszeit des Technikers und beginnt mit der Überg",
+      "Welche Garantie gilt auf Rahmen, Schweißnähte und Gewichtsstapel, und ab wann läuft sie?",
+      "Welche Fristen gelten für Polster, Seile und bewegliche Teile?"
+    ],
+    "passive": [],
+    "wh_openers": [
+      "Wie lang sie ausfällt, hängt von der Bauweise des Geräts und von seine",
+      "Wie ein sauberer Bewegungsablauf den Verschleiß senkt, erklärt der Bei",
+      "Was die Nachweise bedeuten, lesen Sie unter CE und ISO 9001.",
+      "Wie Sie Wartung und Protokoll im Alltag organisieren, steht im Beitrag",
+      "Was beim Kauf sonst zählt, fasst der Kaufratgeber für Profi-Fitnessger",
+      "Wie lange ein Gerät im Studio hält, hängt auch von Nutzung und Wartung",
+      "Welche Garantie gilt auf Rahmen, Schweißnähte und Gewichtsstapel, und ",
+      "Welche Fristen gelten für Polster, Seile und bewegliche Teile?",
+      "Welche Wartung und welche Montage setzt die Garantie voraus?",
+      "Welche Nachweise zu CE-Kennzeichnung und ISO 9001 legen Sie vor?"
+    ],
+    "nominalisations": [
+      "beschichtung",
+      "betriebswirtschaft",
+      "einschränkung",
+      "haltbarkeit",
+      "kennzeichnung",
+      "materialermüdung",
+      "nutzung",
+      "planung",
+      "stabilität",
+      "verarbeitung",
+      "verbindung",
+      "voraussetzung",
+      "wartung",
+      "wertung",
+      "wiederholung"
+    ],
+    "noun_stacks": [],
+    "title_case_headings": []
+  },
+  "readability": {
+    "metric": "Wiener Sachtextformel",
+    "value": 7.7,
+    "direction": "lower"
+  },
+  "mean_sentence": 13.8,
+  "sd_sentence": 4.7,
+  "longest_sentence": 24,
+  "hard_failures": 2,
+  "pass": false
+}

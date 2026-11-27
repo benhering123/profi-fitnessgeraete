@@ -1,0 +1,48 @@
+
+  DE  |  blog  |  2286 words, 170 sentences, 41 paragraphs
+  Wiener Sachtextformel: 7.3
+  sentences: mean 13.4, spread 6.5, longest 43
+
+  pass  reading level           Wiener Sachtextformel 7.3, cap 9, rewrite above 11
+  FAIL  sentence length         longest 43 words, cap 25, 8 over
+  pass  length variety          standard deviation 6.5, mean 13.4, longest 43
+  pass  no metronome            13 runs of three near-identical sentence lengths, budget 21
+  pass  banned fillers          0 hits
+  pass  banned words            0 hits
+  FAIL  banned phrases          1 hits
+  pass  banned structures       0 hits
+  pass  no em dash              0 em dashes, 0 en dashes
+  FAIL  no landing sentence     2 paragraphs end on 4 words or fewer
+  pass  fragment budget         5 fragments, budget 5
+  FAIL  no rule of three        21 three-item lists
+  pass  active voice            0 passive sentences, 0% of the text
+  pass  wh- openers             5 sentences open on a wh- word, 3%
+  pass  nominalisation          0.7 per 100 words, cap 2.0
+  pass  noun stacks             0 runs of 3+ stacked nouns
+  note  formatting              2 curly quotes, 0 emoji or symbols
+  note  sentence case headings  2 of 21 headings use title case
+
+    line 65   banned phrase: außerdem
+    landing sentence: Trainingsgewicht von 186,8 kg.
+    landing sentence: Angebot anfragen
+    long sentence (30 words): Gewichtsstapel bei Kraftgeräten: Stapelgewichte der Hersteller im Vergleich Telju Fitness 
+    long sentence (43 words): Jedes SHOCK-Gerät auch als Heavy-Lifters-Version mit Stapel bis 160 kg Schritte von 5 kg (
+    long sentence (35 words): Laut DHZ Fitness meist zwei Optionen für den Gewichtsturm Showroom in Berlin und Ersatztei
+    long sentence (32 words): 195 kg an der Hammer Strength Select Seated Leg Press Steckgewichtsgeräte in vier Serien, 
+    long sentence (32 words): 200 kg Standard an der Monolith Horizontal Leg Press 300 kg optional am selben Gerät Sie e
+    long sentence (27 words): 182 kg an der Resolute Beinpresse RSL0602 Patentiertes Zusatzgewicht an der Beinpresse, pe
+    long sentence (29 words): 229 kg Standardstapel an der Evolution Leg Press Listenpreise in US-Dollar im Onlineshop S
+    long sentence (30 words): 190 kg Standard an der Selection 900 Leg Press 250 kg mit Plus-Gewichtsblock am selben Ger
+    rule of three: Der Vergleich richtet sich an Betreiber gewerblicher Fitnessstudios im B2B-Einkauf in Deut
+    rule of three: Der Stapel ist ein Merkmal unter mehreren, Rahmen und Polster zählen genauso.
+    rule of three: Für ein gemischtes Publikum nennen Telju Fitness, Life Fitness, Matrix, Atlantis und Preco
+    rule of three: Zwei Stapelstufen am selben Gerät oder in derselben Serie bieten Telju Fitness, Technogym,
+    rule of three: Auf Gewichtsblöcke, Führungsstangen und Umlenkrollen gibt Telju Fitness je 2 Jahre Garanti
+    rule of three: Auf Gewichtsblöcke, Führungsstangen und Umlenkrollen gibt Telju Fitness je 2 Jahre Garanti
+    rule of three: Die Garantie deckt Teile, Anfahrt und Arbeitszeit.
+    rule of three: Eine größere Option nennen außerdem DHZ Fitness, Gymleco, Panatta, Precor und Technogym.
+    rule of three: 195 kg an der Hammer Strength Select Seated Leg Press Steckgewichtsgeräte in vier Serien, 
+    rule of three: 200 kg Standard an der Monolith Horizontal Leg Press 300 kg optional am selben Gerät Sie e
+
+  FAIL, 4 hard failures
+

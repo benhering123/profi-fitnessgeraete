@@ -1,0 +1,593 @@
+import { QuickPick } from "@/components/QuickPick";
+import { Refs, SourceList } from "@/components/MakerCard";
+import { fmtDate, getMakers, text } from "@/lib/makers";
+import { graph, SITE_URL } from "@/lib/schema";
+
+export const meta = {
+  slug: "rahmen-und-stahl-vergleich",
+  title: "Rahmen von Fitnessgeräten: Stahl und Verarbeitung",
+  headline: "Rahmen von Fitnessgeräten: Stahl, Profile und Verarbeitung im Vergleich",
+  description:
+    "Rahmen von Fitnessgeräten aus Stahl: Rahmengarantie, Schweißnähte, Farben und Fertigung von elf Herstellern im Vergleich, dazu fünf Fragen fürs Angebot.",
+  crumb: "Rahmen und Stahl im Vergleich",
+  published: "2026-11-26",
+  modified: "2026-11-26",
+  draft: true,
+  image: "/img/brustpresse-armeegruen-schwarz.webp",
+  keywords: ["Rahmen Fitnessgeräte Stahl", "Rahmengarantie", "Schweißnaht", "Rahmenfarbe", "Hohlprofil", "Wandstärke"],
+  related: [
+    { slug: "profi-cardiogeraete-vergleich", title: "Profi-Cardiogeräte im Vergleich: Laufband bis Ergometer" },
+    { slug: "polster-und-bezuege-vergleich", title: "Polster für Fitnessgeräte: Bezüge und Schaum im Vergleich" },
+    { slug: "gewerbliche-vs-private-fitnessgeraete", title: "Gewerbliche vs. private Fitnessgeräte: Die Unterschiede" },
+  ],
+};
+
+export const PAGE = "/rahmen-und-stahl-vergleich";
+
+export const picks = [
+  {
+    studio: "Studio, das mit langer Nutzung plant",
+    need: "Rahmengarantie über 10 Jahre",
+    field: "frame_warranty",
+    makers: [
+      { slug: "gym80", note: "25 Jahre, SYGNUM und PURE KRAFT" },
+      { slug: "gymleco", note: "lebenslang auf Stahlrahmen und Schweißteile" },
+    ],
+  },
+  {
+    studio: "Studio, dem 10 Jahre reichen",
+    need: "10 Jahre auf den Rahmen der Kraftgeräte",
+    field: "frame_warranty",
+    makers: [
+      { slug: "atlantis", note: "10 Jahre, Schweißnähte eingeschlossen" },
+      { slug: "life-fitness", note: "10 Jahre, auch Hammer Strength" },
+      { slug: "precor", note: "10 Jahre, Kraftgeräteserien" },
+    ],
+  },
+  {
+    studio: "Studio mit eigener Markenfarbe",
+    need: "Rahmenfarbe frei wählbar",
+    field: "customisation",
+    makers: [
+      { slug: "telju-fitness", note: "40 RAL-Farben, ohne Aufpreis" },
+      { slug: "atlantis", note: "13 Rahmenfarben plus Sonderfarben" },
+      { slug: "panatta", note: "über 2.000 Farbkombinationen" },
+      { slug: "gym80", note: "5 Standardfarben, Sonderlackierung auf Anfrage" },
+    ],
+  },
+  {
+    studio: "Studio, das wissen will, wo der Rahmen entsteht",
+    need: "Eigenes Werk mit genanntem Ort",
+    field: "production_locations",
+    makers: [
+      { slug: "atlantis", note: "Laval, Québec" },
+      { slug: "gym80", note: "Gelsenkirchen" },
+      { slug: "gymleco", note: "Eskilstuna" },
+      { slug: "panatta", note: "Apiro" },
+      { slug: "telju-fitness", note: "Alcabón und Torrijos" },
+    ],
+  },
+  {
+    studio: "Studio, das Kraft und Cardio aus einer Hand will",
+    need: "Rahmengarantie für Kraft- und Cardiogeräte",
+    field: "frame_warranty",
+    makers: [
+      { slug: "telju-fitness", note: "6 Jahre Kraft, unbegrenzt Cardio" },
+      { slug: "life-fitness", note: "10 Jahre Kraft, 7 Jahre Cardio" },
+      { slug: "precor", note: "10 Jahre Kraft, 7 Jahre Cardio" },
+    ],
+  },
+];
+
+export const telju = [
+  { part: "Rahmengarantie Kraftgeräte", value: "6 Jahre auf Rahmen und tragende Metallstruktur" },
+  { part: "Rahmengarantie Cardiogeräte", value: "unbegrenzt auf Rahmen und Struktur" },
+  { part: "Rahmenfarben", value: "40 RAL-Farben, ohne Aufpreis, ab einem Gerät" },
+  { part: "Logo am Rahmen", value: "Prägung oder Lasergravur" },
+  { part: "Werke", value: "Alcabón und Torrijos (Spanien)" },
+  { part: "Wandstärke, Profil, Stahlsorte", value: "nicht veröffentlicht" },
+];
+
+export const cards = [
+  {
+    slug: "telju-fitness",
+    line: "Telju Fitness aus Spanien nennt 6 Jahre Garantie auf den Rahmen seiner Kraftgeräte und 40 RAL-Farben für den Rahmen.",
+    garantie: "6 Jahre (Cardio: unbegrenzt)",
+    naht: "Nicht angegeben",
+    farben: "40 RAL-Farben, ohne Aufpreis",
+    werk: "Alcabón und Torrijos (Spanien)",
+    stark: ["40 RAL-Farben für den Rahmen ohne Aufpreis, ab einem Gerät", "Unbegrenzte Garantie auf Rahmen und Struktur der Cardiogeräte, mit Teilen, Anfahrt und Arbeitszeit"],
+    weniger: [
+      "Sie mehr als 6 Jahre Rahmengarantie auf Kraftgeräte wollen: Telju Fitness nennt 6 Jahre.",
+      "Sie die Geräte in wenigen Wochen brauchen: Telju Fitness rechnet im Schnitt mit 90 Arbeitstagen ab Auftragsbestätigung.",
+    ],
+    preis: "Einzelgeräte ab 1.800 €, genauer Preis im Angebot",
+    tabPreis: "ab 1.800 €",
+  },
+  {
+    slug: "atlantis",
+    line: "Atlantis Strength aus Kanada gibt 10 Jahre Garantie auf Rahmen und Schweißnähte und fertigt in Laval, Québec.",
+    garantie: "10 Jahre",
+    naht: "Ja",
+    farben: "13 Rahmenfarben plus Sonderfarben",
+    werk: "Laval, Québec (Kanada)",
+    stark: ["Design, Schweißen, Oberflächen und Polsterei unter einem Dach in Laval", "13 Rahmenfarben, davon 6 Standard und 7 Premium, plus Sonderfarben"],
+    weniger: [
+      "Sie Kraft- und Cardiogeräte vom selben Hersteller wollen: Atlantis führt kein Cardio.",
+      "Sie den Preis einer Sonderfarbe vorab kennen wollen: Atlantis veröffentlicht dazu keine Angabe.",
+    ],
+  },
+  {
+    slug: "dhz-fitness",
+    line: "DHZ Fitness aus China gibt 5 Jahre Garantie auf Rahmen und Schweißnähte und fertigt in einer eigenen Fabrik in China.",
+    garantie: "5 Jahre",
+    naht: "Ja",
+    farben: "je Serie, z. B. S FORCE: 5 Rahmenfarben",
+    werk: "eigene Fabrik in China, Ort nicht genannt",
+    stark: ["Laut DHZ Fitness über 95 % der Komponenten selbst gefertigt", "Rahmenfarben je Serie, bei S FORCE 5 Rahmenfarben und 7 Applikationsfarben"],
+    weniger: [
+      "Sie mehr als 5 Jahre Rahmengarantie wollen: DHZ Fitness nennt 5 Jahre.",
+      "Sie den Ort der Fertigung kennen wollen: dhz-fitness.de nennt ihn nicht.",
+    ],
+  },
+  {
+    slug: "gym80",
+    line: "gym80 aus Deutschland gibt 25 Jahre Garantie auf Stabilität und Schweißnaht der Rahmen von SYGNUM und PURE KRAFT und fertigt in Gelsenkirchen.",
+    garantie: "25 Jahre (SYGNUM, PURE KRAFT)",
+    naht: "Ja",
+    farben: "5 Standardfarben, Sonderlackierung auf Anfrage",
+    werk: "Gelsenkirchen (Deutschland)",
+    stark: ["Garantie deckt verbogene Rahmen und Materialermüdung, für Lieferungen ab Juli 2021", "5 Standardfarben für Rahmen und Verkleidung, Sonderlackierungen auf Anfrage"],
+    weniger: [
+      "Sie Kraft- und Cardiogeräte vom selben Hersteller wollen: gym80 führt keine Cardiogeräte.",
+      "Sie den Preis einer Sonderlackierung vorab kennen wollen: gym80 veröffentlicht dazu keine Angabe.",
+    ],
+  },
+  {
+    slug: "gymleco",
+    line: "Gymleco aus Schweden gibt lebenslang Garantie auf Stahlrahmen und Schweißteile und baut alle Produkte in Eskilstuna.",
+    garantie: "Lebenslang",
+    naht: "Ja",
+    farben: "Schwarz oder Weiß; Sonderfarben gegen 10 % Aufpreis",
+    werk: "Eskilstuna (Schweden)",
+    stark: ["Lebenslange Garantie auf Stahlrahmen und Schweißteile, 10 Jahre auf mechanische Teile", "Rahmen in Schwarz oder Weiß, Sonderfarben gegen 10 % Aufpreis"],
+    weniger: [
+      "Sie Gerätepreise vorab vergleichen wollen: Gymleco nennt Preise nur auf Anfrage.",
+    ],
+  },
+  {
+    slug: "life-fitness",
+    line: "Life Fitness aus den USA gibt 10 Jahre Garantie auf die Rahmen aller Kraftgeräte von Life Fitness und Hammer Strength.",
+    garantie: "10 Jahre (Cardio: 7 Jahre)",
+    naht: "Nicht angegeben",
+    farben: "Auf Anfrage",
+    werk: "Nicht angegeben",
+    stark: ["10 Jahre auf die Rahmen aller Kraftgeräte, auch von Hammer Strength", "7 Jahre auf die Rahmen von Integrity- und Symbio-Cardio und Arc Trainer, gültig ab 1. April 2026"],
+    weniger: [
+      "Sie wissen wollen, wo die Rahmen entstehen: Life Fitness nennt keine Produktionsorte.",
+      "Sie Rahmenfarben vorab vergleichen wollen: Life Fitness nennt Farben auf Anfrage über den Vertrieb.",
+    ],
+  },
+  {
+    slug: "matrix-fitness",
+    line: "Matrix gehört zu Johnson Health Tech aus Taiwan und nennt fünf Rahmenfarben und eine Fabrik in Taichung.",
+    garantie: "Nicht angegeben",
+    naht: "Nicht angegeben",
+    farben: "5 Rahmenfarben, je nach Markt",
+    werk: "Taichung (Taiwan) und weitere Werke",
+    stark: ["Rahmenfarben Iced Silver, Matte Black, Gloss Black, Lace White und Polarized Titanium, je nach Markt", "Fabrik in Taichung, Produktionsnetzwerk von 2,5 Mio. m² in vier Ländern"],
+    weniger: [
+      "Sie die Dauer der Rahmengarantie vorab schriftlich brauchen: Matrix beschreibt auf der Support-Seite eine volle Garantie ohne Dauer.",
+      "Sie Gerätepreise vorab vergleichen wollen: Matrix nennt auf der deutschen Website keine.",
+    ],
+  },
+  {
+    slug: "panatta",
+    line: "Panatta aus Italien baut alle Maschinen in Italien und nennt über 2.000 Farbkombinationen für Rahmen und Polster.",
+    garantie: "Nur per Servicevertrag, bis 5 Jahre",
+    naht: "Nicht angegeben",
+    farben: "über 2.000 Kombinationen für Rahmen und Polster",
+    werk: "Apiro (Italien)",
+    stark: ["Über 2.000 Farbkombinationen für Rahmen und Polster", "Werk in Apiro mit 20.000 m² überdachter Fläche"],
+    weniger: [
+      "Sie eine Rahmengarantie ohne Zusatzvertrag wollen: Panatta veröffentlicht keine Standardgarantie auf den Rahmen und verlängert per Servicevertrag auf bis zu 5 Jahre.",
+    ],
+  },
+  {
+    slug: "precor",
+    line: "Precor aus den USA gehört zu Peloton und gibt 10 Jahre Garantie auf die Rahmen seiner Kraftgeräte.",
+    garantie: "10 Jahre (Cardio: 7 Jahre)",
+    naht: "Nicht angegeben",
+    farben: "Black Pearl, Gloss Metallic Silver; eigene Farben mit längerer Vorlaufzeit",
+    werk: "Nicht angegeben",
+    stark: ["10 Jahre auf die Rahmen von Resolute, Discovery, Vitality, Glutebuilder und Icarian", "Kundenindividuelle Rahmenfarben neben Black Pearl und Gloss Metallic Silver"],
+    weniger: [
+      "Sie eine eigene Rahmenfarbe schnell brauchen: Precor nennt für individuelle Farben eine längere Vorlaufzeit.",
+      "Sie wissen wollen, wo die Rahmen entstehen: Precor nennt keine Produktionsorte.",
+    ],
+  },
+  {
+    slug: "prime-fitness",
+    line: "PRIME Fitness aus den USA nennt als Herkunft „Hand-crafted in Northwestern Pennsylvania“ und veröffentlicht keine Rahmengarantie.",
+    garantie: "Nicht angegeben",
+    naht: "Nicht angegeben",
+    farben: "Nicht angegeben",
+    werk: "Nordwest-Pennsylvania (USA)",
+    stark: ["Fertigung laut PRIME Fitness von Hand in Nordwest-Pennsylvania", "Listenpreise in US-Dollar im Onlineshop"],
+    weniger: [
+      "Sie die Dauer der Rahmengarantie vorab kennen wollen: PRIME Fitness nennt sie nicht.",
+      "Sie Rahmenfarben oder Preise für Europa brauchen: PRIME Fitness nennt beides nicht.",
+    ],
+    preis: "Listenpreise in US-Dollar, für Europa nicht angegeben",
+    tabPreis: "US-Dollar",
+  },
+  {
+    slug: "technogym",
+    line: "Technogym aus Italien montiert in Cesena und Malý Krtíš und bietet über Technogym Atelier individuelle Ausführungen.",
+    garantie: "Nicht angegeben",
+    naht: "Nicht angegeben",
+    farben: "Atelier; Artis in 3 Farbausführungen",
+    werk: "Cesena (Italien), Malý Krtíš (Slowakei)",
+    stark: ["Montage im Technogym Village in Cesena und in Malý Krtíš (Slowakei)", "Artis in Diamond Black, Carbon Grey und Sand Stone, dazu individuelle Ausführungen über Technogym Atelier"],
+    weniger: [
+      "Sie die Rahmengarantie vorab schriftlich brauchen: Technogym veröffentlicht keine gewerbliche Rahmengarantie.",
+    ],
+  },
+];
+
+export const faq = [
+  {
+    q: "Aus welchem Material bestehen Rahmen von Fitnessgeräten?",
+    a: [
+      "Das Material der Rahmen von Fitnessgeräten nennen in den ausgewerteten Daten nur zwei der elf Hersteller ausdrücklich. Gymleco spricht von Stahlrahmen, Telju Fitness von der Stahlfarbe des Rahmens.",
+      "Wandstärke, Profilmaß oder Stahlsorte nennt keiner der elf Hersteller in diesen Daten, Stand 26.11.2026. Fragen Sie diese Werte schriftlich an, bevor Sie Angebote vergleichen.",
+    ],
+  },
+  {
+    q: "Wie lange gilt die Garantie auf den Rahmen?",
+    a: [
+      "Die Garantie auf den Rahmen gilt zwischen 5 Jahren und lebenslang, sofern der Hersteller eine Dauer nennt. DHZ Fitness nennt 5 Jahre, Telju Fitness 6, Atlantis, Life Fitness und Precor 10, gym80 25 für SYGNUM und PURE KRAFT, Gymleco lebenslang.",
+      "Panatta verlängert per Servicevertrag auf bis zu 5 Jahre. Matrix, PRIME Fitness und Technogym nennen keine Dauer. Stand der Herstellerdaten ist der 26.11.2026.",
+    ],
+  },
+  {
+    q: "Sind Schweißnähte in der Rahmengarantie enthalten?",
+    a: [
+      "Schweißnähte sind bei Atlantis, DHZ Fitness, gym80 und Gymleco ausdrücklich in der Rahmengarantie enthalten. Gymleco nennt dazu die Schweißteile, gym80 die Rahmen-Schweißnaht.",
+      "Die übrigen sieben Hersteller nennen die Schweißnähte nicht eigens. Telju Fitness spricht von Rahmen und tragender Metallstruktur. Lassen Sie sich bei diesen Herstellern schriftlich bestätigen, ob die Nähte mitgedeckt sind.",
+    ],
+  },
+  {
+    q: "Kann ich die Rahmenfarbe selbst wählen?",
+    a: [
+      "Die Rahmenfarbe wählen Sie bei Telju Fitness selbst aus 40 RAL-Farben, ohne Aufpreis und ab einem Gerät. Atlantis nennt 13 Rahmenfarben plus Sonderfarben, Panatta über 2.000 Farbkombinationen für Rahmen und Polster.",
+      "Gymleco liefert Schwarz oder Weiß und Sonderfarben gegen 10 % Aufpreis, Precor eigene Farben mit längerer Vorlaufzeit. gym80 nennt 5 Standardfarben und Sonderlackierungen auf Anfrage.",
+    ],
+  },
+  {
+    q: "Muss ein Kraftgerät am Boden verankert werden?",
+    a: [
+      "Ein Kraftgerät von Telju Fitness muss nicht am Boden verankert werden, das gilt laut Telju Fitness für jedes Gerät. Racks lassen sich verschrauben oder frei aufstellen.",
+      "Die übrigen zehn Hersteller machen dazu in den ausgewerteten Daten keine Angabe. Fragen Sie im Angebotsgespräch, ob Sie ein Gerät verankern müssen und wer das übernimmt.",
+    ],
+  },
+];
+
+export const RahmenCard = ({ card, index }) => {
+  const m = getMakers().find((x) => x.slug === card.slug);
+  if (!m) throw new Error(`rahmen card: no data file for "${card.slug}"`);
+  const Val = ({ v, field }) =>
+    v === "Nicht angegeben" ? <span className="v na">Nicht angegeben</span> : <><span className="v">{v}</span> <Refs maker={m} field={field} /></>;
+  return (
+    <article className={`pc${m.isOperator ? " pc--op" : ""}`} id={`hersteller-${m.slug}`}>
+      <header className="pc__head">
+        <span className="pc__no" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+        <h3 className="pc__name">{text(m, "name")}</h3>
+        {m.isOperator && <p className="pc__fit">Betreiber dieser Website</p>}
+      </header>
+      <p className="pc__sum">{card.line} <Refs maker={m} field={["country_of_origin", "frame_warranty"]} /></p>
+      <dl className="pc__spec">
+        <div><dt>Rahmengarantie</dt><dd><Val v={card.garantie} field="frame_warranty" /></dd></div>
+        <div><dt>Schweißnähte in der Garantie</dt><dd><Val v={card.naht} field="frame_warranty" /></dd></div>
+        <div><dt>Rahmenfarben</dt><dd><Val v={card.farben} field="customisation" /></dd></div>
+        <div><dt>Fertigung</dt><dd><Val v={card.werk} field="production_locations" /></dd></div>
+        <div><dt>Wandstärke, Profil, Stahlsorte</dt><dd><span className="v na">Nicht angegeben</span></dd></div>
+      </dl>
+      <div className="pc__verdict">
+        <section>
+          <h4>Stark bei:</h4>
+          <ul>{card.stark.map((s) => <li key={s}>{s}</li>)}</ul>
+        </section>
+        <section>
+          <h4>Weniger geeignet, wenn:</h4>
+          <ul>{card.weniger.map((s) => <li key={s}>{s}</li>)}</ul>
+        </section>
+      </div>
+      <p className="pc__price">
+        <span className="pc__label">Preis:</span> <strong className="v">{card.preis ?? "auf Anfrage"}</strong> <Refs maker={m} field="price_publication" />
+      </p>
+      <footer className="pc__foot">
+        <details className="pc__src">
+          <summary>Quellen <span className="v">({m.sources.length})</span>, Stand <time dateTime={m.checked}>{fmtDate(m.checked)}</time></summary>
+          <SourceList maker={m} />
+        </details>
+      </footer>
+    </article>
+  );
+};
+
+export const Cell = ({ slug, field, v, note }) => {
+  const m = getMakers().find((x) => x.slug === slug);
+  return (
+    <td data-state={v === "Nicht angegeben" ? "na" : v === "Auf Anfrage" ? "anfrage" : "value"}>
+      <span className="pt__v">{v}{note && <sup>{note}</sup>}</span> {v !== "Nicht angegeben" && field && <Refs maker={m} field={field} />}
+    </td>
+  );
+};
+
+export const RahmenList = ({ items, page, siteUrl }) => {
+  const ms = getMakers();
+  const name = (slug) => text(ms.find((x) => x.slug === slug), "name");
+  const origin = (slug) => new URL(ms.find((x) => x.slug === slug).fields.name.sources[0]).origin;
+  const list = {
+    "@type": "ItemList",
+    name: "Hersteller von Kraftgeräten: Rahmen und Rahmengarantie im Vergleich",
+    itemListOrder: "https://schema.org/ItemListUnordered",
+    numberOfItems: items.length,
+    itemListElement: items.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: `${siteUrl}${page}#hersteller-${c.slug}`,
+      item: { "@type": "Organization", name: name(c.slug), url: origin(c.slug) },
+    })),
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: graph(list) }} />;
+};
+
+export const CSS = `
+.pcs { margin: 16px 0 32px; border-top: 2px solid var(--rule); }
+.pc { padding: 20px 0 22px; border-bottom: 1px solid var(--rule); scroll-margin-top: 16px; }
+.pc__head { display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: 12px; align-items: baseline; }
+.pc__no { font-family: var(--mono); font-size: 0.8125rem; color: var(--violet); }
+.body .pc__name { margin: 0; font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); font-weight: 700; line-height: 1.15; }
+.body .pc__fit { grid-column: 2; margin: 8px 0 0; justify-self: start; padding: 3px 8px; border: 1.5px solid var(--violet);
+  font-family: var(--mono); font-size: 0.6875rem; color: var(--violet); }
+.pc--op .pc__fit { background: var(--violet); color: var(--on-ink); }
+.pc > :not(.pc__head) { margin-left: calc(3rem + 12px); }
+.body .pc__sum { margin-top: 12px; margin-bottom: 14px; max-width: var(--measure); }
+.pc__spec { margin: 0 0 16px; border-top: 1px solid var(--rule); max-width: 880px; }
+.pc__spec > div { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--hair); }
+.pc__spec dt { font-size: 0.75rem; font-weight: 500; color: var(--ink-2); padding-top: 0.2em; }
+.pc__spec dd { margin: 0; font-family: var(--mono); font-size: 0.8125rem; line-height: 1.5; overflow-wrap: anywhere; }
+.pc .na { color: var(--ink-2); }
+.pc__verdict { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; max-width: 880px; }
+.body .pc__verdict h4 { margin: 0 0 6px; font-size: 0.9375rem; font-weight: 700; }
+.pc__verdict ul { margin: 0 0 12px; padding-left: 1.1em; }
+.pc__verdict li { margin-bottom: 0.35em; font-size: 0.9375rem; line-height: 1.45; }
+.pc__verdict section:last-child li::marker { content: "– "; color: var(--ink-2); }
+.body .pc__price { margin-top: 4px; margin-bottom: 12px; font-size: 1rem; }
+.pc__label { font-weight: 700; }
+.pc__price .v { font-family: var(--mono); font-size: 0.9375rem; }
+.pc__foot { font-size: 0.8125rem; color: var(--ink-2); }
+.pc__src summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; gap: 4px; }
+.pc__src .v, .pc__src time { font-family: var(--mono); font-size: 0.75rem; }
+.ref { white-space: nowrap; font-family: var(--mono); font-size: 0.6875rem; font-weight: 400; vertical-align: 0.25em; }
+.ref a { color: var(--violet); text-decoration: none; padding: 0 1px; }
+.ref a:hover { text-decoration: underline; }
+.srcs { margin: 6px 0 4px; padding-left: 2.2em; font-family: var(--mono); font-size: 0.75rem; line-height: 1.5; }
+.srcs a { display: inline-block; padding: 4px 0; overflow-wrap: anywhere; }
+.pw { width: 100%; max-width: 620px; margin: 12px 0 24px; border-collapse: collapse; border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); font-size: 0.9375rem; }
+.pw caption { caption-side: top; text-align: left; padding: 0 0 8px; font-size: 0.8125rem; font-weight: 600; color: var(--violet); }
+.pw th, .pw td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--hair); }
+.pw td { font-family: var(--mono); font-size: 0.875rem; }
+.pt { margin: 16px 0 24px; }
+.pt__scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); background: var(--sheet); }
+.pt__t { border-collapse: separate; border-spacing: 0; min-width: 1000px; width: 100%; font-size: 0.875rem; }
+.pt__t caption { caption-side: top; text-align: left; padding: 8px 0; font-size: 0.8125rem; font-weight: 600; color: var(--violet); }
+.pt__t th, .pt__t td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--hair); }
+.pt__t thead th { font-size: 0.75rem; font-weight: 600; background: var(--violet-tint); border-bottom: 1px solid var(--rule); }
+.pt__t tbody tr:last-child > * { border-bottom: 0; }
+.pt__t tbody th { font-weight: 700; min-width: 9rem; }
+.pt__t th:first-child { position: sticky; left: 0; z-index: 1; background: var(--sheet); border-right: 1px solid var(--rule); }
+.pt__t thead th:first-child { background: var(--violet-tint); z-index: 2; }
+.pt__t td { font-family: var(--mono); font-size: 0.8125rem; line-height: 1.45; }
+.pt__t td[data-state="na"] .pt__v { color: var(--ink-2); font-style: italic; }
+.pt__notes { margin-top: 12px; max-width: var(--measure); color: var(--ink-2); }
+.body .pt__notes p { margin: 0 0 0.5em; font-size: 0.875rem; }
+@media (max-width: 760px) {
+  .pc > :not(.pc__head) { margin-left: 0; }
+  .pc__spec > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .pc__verdict { grid-template-columns: minmax(0, 1fr); }
+}
+`;
+
+<style href="rahmen-post" precedence="default">{CSS}</style>
+
+<p className="stand">Daten der Hersteller von deren Websites, Stand November 2026.</p>
+
+## Was zählt beim Rahmen von Fitnessgeräten aus Stahl?
+
+Beim Rahmen von Fitnessgeräten aus Stahl zählt, was der Hersteller schriftlich zusagt, etwa wie lange die Rahmengarantie gilt und ob sie die Schweißnähte deckt. Der Rahmen ist die tragende Struktur eines Kraftgeräts. Er trägt Stapel und Polster und dazu die Last Ihrer Mitglieder. Gymleco spricht ausdrücklich von Stahlrahmen, Telju Fitness von der Stahlfarbe. Keiner der elf Hersteller nennt in den ausgewerteten Daten eine Wandstärke oder ein Profilmaß, und keiner nennt eine Stahlsorte. Der Vergleich richtet sich an Betreiber gewerblicher Studios im B2B-Einkauf in Deutschland, Österreich und der Schweiz. Stand der Herstellerdaten ist der 26.11.2026.
+
+Vor der Bestellung prüfen Sie drei Punkte:
+
+- Rahmengarantie: Wie viele Jahre gilt sie, und deckt sie auch die Schweißnähte?
+- Fertigung: Wo schweißt und lackiert der Hersteller seine Rahmen?
+- Oberfläche und Farbe: Welche Rahmenfarben gibt es, und wie lange gilt die Garantie auf den Lack?
+
+Was ein [Hohlprofil](https://de.wikipedia.org/wiki/Hohlprofil) ist, erklärt Wikipedia. Fragen Sie den Hersteller, welches Profil er für Ihre Geräte verwendet.
+
+Neben dem Rahmen vergleichen Sie auch Stapel und Polster. Die Übersicht [Profi-Fitnessgeräte für Studios](/profi-fitnessgeraete) zeigt alle Merkmale auf einer Seite.
+
+<figure className="fig">
+  <img src="/img/brustpresse-armeegruen-schwarz.webp" alt="Telju-Brustpresse mit armeegrünem Rahmen und schwarzem Polster" width="700" height="466" loading="lazy" decoding="async" />
+</figure>
+
+## Schnell wählen: Welcher Rahmen passt zu welchem Studio?
+
+Welcher Rahmen zu Ihrem Studio passt, hängt davon ab, was Ihr Studio zuerst festlegt. Für ein Studio, das lange plant, nennen gym80 und Gymleco über 10 Jahre Rahmengarantie. gym80 gibt 25 Jahre für SYGNUM und PURE KRAFT, Gymleco lebenslang auf Stahlrahmen und Schweißteile. 10 Jahre auf den Rahmen der Kraftgeräte geben Atlantis, mit Schweißnähten, sowie Life Fitness und Precor. Ihre Markenfarbe am Rahmen bieten Telju Fitness mit 40 RAL-Farben ohne Aufpreis und Atlantis mit 13 Rahmenfarben plus Sonderfarben. Panatta nennt über 2.000 Farbkombinationen für Rahmen und Polster, gym80 5 Standardfarben und Sonderlackierungen auf Anfrage. Ein eigenes Werk mit Ort nennen Atlantis in Laval, gym80 in Gelsenkirchen, Gymleco in Eskilstuna, Panatta in Apiro und Telju Fitness in Alcabón und Torrijos. Eine Rahmengarantie für Kraft- und Cardiogeräte nennen Telju Fitness, Life Fitness und Precor. Stand der Herstellerdaten ist der 26.11.2026.
+
+<QuickPick rows={picks} caption="Schnell wählen: Studiotyp und passende Hersteller für Rahmen" />
+
+Lesen Sie die Tabelle von dem Punkt aus, der Ihnen am wichtigsten ist. Passt Ihr Studio in zwei Zeilen, fragen Sie die Hersteller beider Zeilen an.
+
+Telju Fitness betreibt diese Website. In den ersten beiden Zeilen fehlt Telju Fitness, weil Telju Fitness auf die Rahmen seiner Kraftgeräte 6 Jahre Garantie gibt.
+
+## Was Telju Fitness bei Rahmen bietet
+
+Bei Rahmen bietet Telju Fitness 6 Jahre Garantie auf Rahmen und tragende Metallstruktur der Kraftgeräte, bei Cardiogeräten gilt sie auf Rahmen und Struktur unbegrenzt. Die Garantie deckt Teile, Anfahrt und Arbeitszeit. Für den Rahmen wählen Sie aus 40 RAL-Farben, ohne Aufpreis und ab einem Gerät. Bestellen Sie später nach, garantiert Telju Fitness dieselben Stahl- und Polsterfarben. Ihr Logo bringt Telju Fitness als Prägung oder Lasergravur auf den Rahmen. Telju Fitness fertigt in eigenen Werken in Alcabón und Torrijos in Spanien. Einzelgeräte kosten ab 1.800 €. Telju Fitness sitzt in Moerdijk in den Niederlanden und liefert und montiert in Deutschland, Österreich und der Schweiz. Zahlen zum Stahl, etwa Wandstärke oder Profilmaß, veröffentlicht Telju Fitness nicht. Die Angaben stammen von Telju Fitness, Stand 25.11.2026.
+
+<table className="pw">
+  <caption>Rahmen bei Telju Fitness, Stand 25.11.2026</caption>
+  <thead><tr><th scope="col">Merkmal</th><th scope="col">Angabe</th></tr></thead>
+  <tbody>{telju.map((t) => <tr key={t.part}><th scope="row">{t.part}</th><td>{t.value}</td></tr>)}</tbody>
+</table>
+
+### Rahmengarantie: 6 Jahre auf Kraftgeräte
+
+Auf Rahmen und tragende Metallstruktur der Kraftgeräte gilt die Garantie 6 Jahre. Im Garantiefall übernimmt Telju Fitness die Teile, die Anfahrt des Technikers und seine Arbeitszeit. Sie zahlen für einen gedeckten Schaden am Rahmen also weder Material noch Einsatz.
+
+### 40 RAL-Farben ohne Aufpreis
+
+Sie wählen die Rahmenfarbe schon ab dem ersten Gerät. Das gilt für die Serien SHOCK, Heavy Lifters Line und PEAK und für die Racks. Die Polsterfarbe wählen Sie frei, die Nähte auf Wunsch in einer Kontrastfarbe.
+
+<figure className="fig">
+  <img src="/img/kraftgeraete-braunes-leder-grauer-rahmen.webp" alt="Telju-Kraftgeräte mit braunem Leder und dunkelgrauem Rahmen in einem Fitnessstudio" width="1000" height="666" loading="lazy" decoding="async" />
+</figure>
+
+### Logo auf dem Rahmen
+
+Ihr Logo setzt Telju Fitness als Prägung oder Lasergravur direkt auf den Rahmen. Aufs Polster stickt Telju Fitness das Logo auf Wunsch. Wie sich die Bezüge der Hersteller unterscheiden, zeigt die Seite [Polster und Bezüge im Vergleich](/polster-und-bezuege-vergleich).
+
+### Nachbestellung in derselben Farbe
+
+Eröffnen Sie einen zweiten Standort oder erweitern Sie Ihre Fläche, liefert Telju Fitness die neuen Geräte in denselben Stahl- und Polsterfarben. So passen neue Geräte farblich zu denen, die schon stehen.
+
+### Eigene Werke in Spanien
+
+Telju Fitness entstand 1985 in Alcabón aus einem Metallbetrieb, der zuvor Gewichtsscheiben goss. Racks und Bänke baut Telju Fitness in den eigenen Werken in Alcabón und Torrijos, Cardiogeräte kauft das Unternehmen nach eigenen Designs zu. Details stehen unter [Fertigung bei Telju Fitness](/telju-produktion-und-qualitaet).
+
+<figure className="fig fig--narrow">
+  <img src="/img/telju-innovate-bauchmaschine-werkhalle.webp" alt="Telju-Kraftgerät der Innovate-Linie in einer Werkhalle, ein Mann testet die Bauchmaschine" width="671" height="1000" loading="lazy" decoding="async" />
+</figure>
+
+### Lieferung zerlegt, Montage durch Telju
+
+Telju Fitness liefert die Geräte meist zerlegt und baut sie in Ihrem Studio auf. Kein Gerät muss am Boden verankert werden, Racks lassen sich verschrauben oder frei aufstellen. Mehr über das Unternehmen lesen Sie unter [Über uns](/ueber-uns).
+
+### Weniger geeignet, wenn
+
+- Sie mehr als 6 Jahre Rahmengarantie auf Kraftgeräte wollen. gym80 nennt 25 Jahre für SYGNUM und PURE KRAFT, Gymleco lebenslang, Atlantis, Life Fitness und Precor 10 Jahre.
+- Sie die Geräte in wenigen Wochen brauchen. Die Lieferzeit liegt im Schnitt bei 90 Arbeitstagen ab Auftragsbestätigung, Farbe und Logo eingeschlossen.
+
+<figure className="fig">
+  <img src="/img/telju-power-rack-squat-rack.webp" alt="Telju-Power-Rack für Kniebeugen" width="700" height="467" loading="lazy" decoding="async" />
+</figure>
+
+## Rahmen der Hersteller im Einzelnen
+
+Im Einzelnen nennen sieben der elf Hersteller eine feste Garantiedauer für die Rahmen ihrer Kraftgeräte. Gymleco gibt lebenslang Garantie, gym80 25 Jahre und Atlantis, Life Fitness und Precor je 10 Jahre. Telju Fitness nennt 6 Jahre, DHZ Fitness 5 Jahre. Panatta veröffentlicht keine Standardgarantie auf den Rahmen und verlängert nur per Servicevertrag auf bis zu 5 Jahre. Matrix, PRIME Fitness und Technogym nennen keine Dauer. Matrix beschreibt auf seiner Support-Seite eine volle Garantie mit Verschleißteilen, Anfahrt und Arbeitszeit, ohne Dauer. Die Schweißnähte nennen Atlantis, DHZ Fitness, gym80 und Gymleco ausdrücklich in ihrer Rahmengarantie. Bei gym80 deckt die Garantie auch verbogene Rahmen und Materialermüdung, für Lieferungen ab Juli 2021. Für Cardio nennen Telju Fitness unbegrenzt, Life Fitness und Precor 7 Jahre auf den Rahmen. Stand der Herstellerdaten ist der 26.11.2026.
+
+Jede Karte beginnt mit einem Satz dazu, was der Hersteller über seine Rahmen veröffentlicht. Unter „Stark bei“ stehen nur Angaben, die der Hersteller selbst veröffentlicht. Der Punkt „Weniger geeignet, wenn“ zeigt, wo eine Angabe fehlt oder nur eingeschränkt gilt.
+
+<div className="pcs">
+  {cards.map((c, i) => <RahmenCard key={c.slug} card={c} index={i} />)}
+</div>
+
+<figure className="fig">
+  <img src="/img/telju-plate-loaded-schraegpresse.webp" alt="Telju-Schrägbankpresse mit Scheibenbeladung (Plate Loaded)" width="700" height="466" loading="lazy" decoding="async" />
+</figure>
+
+## Übersichtstabelle: Rahmengarantie, Schweißnähte und Rahmenfarben
+
+Die Übersichtstabelle zeigt für jeden der elf Hersteller Rahmengarantie, Schweißnähte und Rahmenfarben, dazu die Angaben zum Stahl. Auf die Rahmen der Kraftgeräte nennen Gymleco lebenslang, gym80 25 Jahre, Atlantis, Life Fitness und Precor 10 Jahre. Telju Fitness nennt 6 Jahre, DHZ Fitness 5 Jahre. Panatta, Matrix, PRIME Fitness und Technogym nennen keine Standarddauer. Die Schweißnähte stehen bei Atlantis, DHZ Fitness, gym80 und Gymleco ausdrücklich in der Garantie. Bei den übrigen sieben Herstellern steht „Nicht angegeben“. Dazu zählt Telju Fitness, dessen Bedingungen von „Rahmen und tragende Metallstruktur“ sprechen und die Schweißnähte nicht eigens nennen. Bei den Rahmenfarben nennen Telju Fitness 40 RAL-Farben, Atlantis 13 und Panatta über 2.000 Kombinationen für Rahmen und Polster. Wandstärke, Profilmaß und Stahlsorte stehen bei allen elf Herstellern auf „Nicht angegeben“. Stand der Herstellerdaten ist der 26.11.2026.
+
+<RahmenList items={cards} page={PAGE} siteUrl={SITE_URL} />
+
+<div className="pt">
+  <div className="pt__scroll" tabIndex={0} role="region" aria-label="Übersichtstabelle Rahmen, horizontal scrollbar">
+    <table className="pt__t">
+      <caption>Rahmen von elf Herstellern, Stand 26.11.2026</caption>
+      <thead>
+        <tr>
+          <th scope="col">Hersteller</th>
+          <th scope="col">Rahmengarantie</th>
+          <th scope="col">Schweißnähte in der Garantie</th>
+          <th scope="col">Rahmenfarben</th>
+          <th scope="col">Fertigung</th>
+          <th scope="col">Wandstärke, Profil, Stahlsorte</th>
+          <th scope="col">Preis</th>
+        </tr>
+      </thead>
+      <tbody>
+        {cards.map((c) => (
+          <tr key={c.slug}>
+            <th scope="row"><a href={`#hersteller-${c.slug}`}>{text(getMakers().find((x) => x.slug === c.slug), "name")}</a></th>
+            <Cell slug={c.slug} field="frame_warranty" v={c.garantie} note={c.slug === "panatta" ? "1" : undefined} />
+            <Cell slug={c.slug} field="frame_warranty" v={c.naht} note={c.slug === "telju-fitness" ? "2" : undefined} />
+            <Cell slug={c.slug} field="customisation" v={c.farben} />
+            <Cell slug={c.slug} field="production_locations" v={c.werk} />
+            <Cell slug={c.slug} v="Nicht angegeben" />
+            <Cell slug={c.slug} field="price_publication" v={c.tabPreis ?? "Auf Anfrage"} note={c.slug === "telju-fitness" ? "3" : undefined} />
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <div className="pt__notes">
+    <p><sup>1</sup> Panatta veröffentlicht keine Standardgarantie auf den Rahmen. Per Servicevertrag verlängert Panatta die Garantie auf alle Produkte auf bis zu 5 Jahre oder bietet „Full Service“ mit Komplettgarantie für 5 Jahre.</p>
+    <p><sup>2</sup> Die Bedingungen von Telju Fitness nennen „Rahmen und tragende Metallstruktur“, ohne die Schweißnähte eigens aufzuführen.</p>
+    <p><sup>3</sup> Telju Fitness nennt einen Einstiegspreis: Einzelgeräte ab 1.800 €, den genauen Preis im Angebot.</p>
+    <p>„Nicht angegeben“ heißt: Der Hersteller nennt den Wert nicht auf seiner Website oder in den dort verlinkten Dokumenten. Rahmengarantie gilt für Kraftgeräte, Cardio steht in Klammern. Die Quellen jedes Werts stehen in den Klammern und auf der Karte des Herstellers.</p>
+  </div>
+</div>
+
+Lassen Sie sich von jedem Hersteller die Garantiebedingungen als Dokument geben, bevor Sie Angebote vergleichen. Dort steht, ob die Garantie Schweißnähte und Lack deckt.
+
+Ein Wert aus einer Serie gilt nicht immer für alle Serien. gym80 nennt die 25 Jahre für SYGNUM und PURE KRAFT, Precor die 10 Jahre für die genannten Kraftgeräteserien.
+
+## Woran erkennen Sie einen stabilen Rahmen aus Stahl?
+
+Einen stabilen Rahmen aus Stahl erkennen Sie an Profil, Wandstärke, Schweißnähten und Oberfläche, die Sie beim Hersteller schriftlich erfragen und im Showroom ansehen. Bei einem Hohlprofil bestimmen Querschnitt und Wandstärke, wie stark sich das Rohr unter Last biegt. Keiner der elf Hersteller nennt in den ausgewerteten Daten eine Wandstärke oder ein Profilmaß, also fragen Sie beides schriftlich an. Im Showroom sehen Sie sich die Schweißnähte an: Sie sollten gleichmäßig verlaufen und keine Risse zeigen. Den Lack prüfen Sie an den Kanten auf Abplatzer. gym80 zeigt, was eine Rahmengarantie abdecken kann: Die Garantie deckt dort verbogene Rahmen und Materialermüdung. Fragen Sie jeden Hersteller, ob seine Garantie diese Schäden und die Schweißnähte deckt. Atlantis, DHZ Fitness, gym80 und Gymleco nennen die Schweißnähte ausdrücklich. Stand der Herstellerdaten ist der 26.11.2026.
+
+Die Verfahren zum [Schweißen](https://de.wikipedia.org/wiki/Schwei%C3%9Fen) erklärt Wikipedia. Fragen Sie den Hersteller, welches Verfahren er für Ihre Rahmen nutzt.
+
+<figure className="fig">
+  <img src="/img/telju-hack-squat-maschine.webp" alt="Telju-Hack-Squat-Maschine mit Scheibenbeladung" width="520" height="347" loading="lazy" decoding="async" />
+</figure>
+
+Die Seite [Haltbarkeit von Rahmen](/haltbarkeit-fitnessgeraete) zeigt, wie lange Kraftgeräte im Studiobetrieb halten. Planen Sie damit, wann Sie welche Geräte ersetzen.
+
+Auch Cardiogeräte haben einen Rahmen mit eigener Garantie. Telju Fitness gibt darauf unbegrenzt Garantie, Life Fitness und Precor 7 Jahre. Die Hersteller vergleicht die Seite [Profi-Cardiogeräte](/profi-cardiogeraete-vergleich).
+
+### Fragen für jedes Angebotsgespräch
+
+Stellen Sie jedem Hersteller dieselben fünf Fragen zum Rahmen und lassen Sie die Antworten ins Angebot schreiben.
+
+1. Wie viele Jahre gilt die Rahmengarantie für genau die Serien, die Sie anbieten?
+2. Deckt die Garantie auch die Schweißnähte und Materialermüdung?
+3. Welche Wandstärke und welches Profilmaß hat der Rahmen, und aus welchem Stahl ist er?
+4. Wo schweißt und lackiert der Hersteller den Rahmen?
+5. Was kostet eine Sonderfarbe, und wie lange gilt die Garantie auf den Lack?
+
+<figure className="fig">
+  <img src="/img/telju-lkw-auslieferung-fitnessgeraete.webp" alt="Telju-Lkw für die Auslieferung von Fitnessgeräten" width="1000" height="614" loading="lazy" decoding="async" />
+</figure>
+
+## Häufige Fragen zu Rahmen von Fitnessgeräten
+
+<div className="faq">
+  {faq.map((f) => (
+    <section key={f.q}>
+      <h3>{f.q}</h3>
+      {f.a.map((p) => <p key={p}>{p}</p>)}
+    </section>
+  ))}
+</div>
+
+<aside className="cta" aria-label="Angebot anfragen">
+  <p>Telju Fitness betreibt profi-fitnessgeräte.de und erstellt auf Anfrage ein schriftliches Angebot mit Ihrer Rahmenfarbe und den Garantiebedingungen. Telju Fitness antwortet innerhalb von 24 Stunden.</p>
+  <a className="cta__btn" href="/kontakt">Angebot anfragen</a>
+</aside>
+
+<p className="tm">Alle genannten Marken und Produktnamen gehören ihren jeweiligen Inhabern und dienen hier nur dem sachlichen Vergleich. Außer mit Telju Fitness steht profi-fitnessgeräte.de mit keinem der genannten Hersteller in Verbindung.</p>

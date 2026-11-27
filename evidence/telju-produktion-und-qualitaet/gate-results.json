@@ -1,0 +1,46 @@
+{
+  "page": "/telju-produktion-und-qualitaet",
+  "run": "2026-11-27",
+  "checks": ["self_contained", "answer_first", "word_budget", "entity_consistency", "type_match", "no_context_dependency", "attribution_ready"],
+  "scoring": "100 minus 12 per failed check, minus up to 8 for weak but passing items. Word budget is a ceiling; blocks under the floor pass (write-right forbids padding).",
+  "drafter": "write-right-drafter agent, profile blog, de (Layer 1 only)",
+  "attempts": [
+    {
+      "attempt": 1,
+      "blocks": [
+        {"n": 1, "h2": "Wie gut ist die Qualität von Telju Fitness?", "type": "definitional (PSB)", "words": 88, "budget": "<=120",
+         "results": {"self_contained": "pass", "answer_first": "fail", "word_budget": "pass", "entity_consistency": "pass", "type_match": "fail", "no_context_dependency": "pass", "attribution_ready": "pass"},
+         "score": 76, "result": "FAIL",
+         "failures": ["answer_first: sentence 1 ('Die Qualität von Telju Fitness entsteht in zwei eigenen Werken') is vague; needs the concrete facts (1985, two plants, ISO 9001/14001 as Herstellerangabe, CE, 6 Jahre Rahmen) in sentence 1-2", "type_match: definitional pattern needs a clean definition sentence, not a metaphor of origin"]},
+        {"n": 2, "h2": "Wo produziert Telju Fitness seine Geräte?", "type": "factual", "words": 103, "budget": "120-150",
+         "results": {"self_contained": "pass", "answer_first": "pass", "word_budget": "pass", "entity_consistency": "pass", "type_match": "pass", "no_context_dependency": "pass", "attribution_ready": "pass"}, "score": 92, "result": "PASS", "failures": []},
+        {"n": 3, "h2": "Aus welchem Material sind Telju-Geräte gebaut?", "type": "factual", "words": 128, "budget": "120-150",
+         "results": {"self_contained": "pass", "answer_first": "pass", "word_budget": "pass", "entity_consistency": "pass", "type_match": "pass", "no_context_dependency": "pass", "attribution_ready": "pass"}, "score": 92, "result": "PASS", "failures": []},
+        {"n": 4, "h2": "Welche Zertifikate hat Telju Fitness?", "type": "factual", "words": 82, "budget": "120-150",
+         "results": {"self_contained": "pass", "answer_first": "fail", "word_budget": "pass", "entity_consistency": "pass", "type_match": "pass", "no_context_dependency": "pass", "attribution_ready": "pass"},
+         "score": 84, "result": "FAIL",
+         "failures": ["answer_first: sentence 1 opens with 'Als Herstellerangabe ... gelten zwei Zertifikate'; subject Telju Fitness and the certificate names must lead"]},
+        {"n": 5, "h2": "Welche Garantie gibt Telju Fitness?", "type": "factual", "words": 107, "budget": "120-150",
+         "results": {"self_contained": "pass", "answer_first": "pass", "word_budget": "pass", "entity_consistency": "pass", "type_match": "pass", "no_context_dependency": "pass", "attribution_ready": "pass"}, "score": 90, "result": "PASS", "failures": [], "notes": "source line changed from telju.de/agb to 'Herstellerangaben' because the per-part table comes from master file 0.6.8, not the AGB page"},
+        {"n": 6, "h2": "Wo liegen die Grenzen des Telju-Angebots?", "type": "thesis_first", "words": 115, "budget": "120-150",
+         "results": {"self_contained": "pass", "answer_first": "pass", "word_budget": "pass", "entity_consistency": "pass", "type_match": "pass", "no_context_dependency": "pass", "attribution_ready": "pass"}, "score": 90, "result": "PASS", "failures": []},
+        {"n": 7, "h2": "Wie prüfen Sie die Qualität vor dem Kauf?", "type": "procedural", "words": 121, "budget": "120-150",
+         "results": {"self_contained": "pass", "answer_first": "pass", "word_budget": "pass", "entity_consistency": "pass", "type_match": "pass", "no_context_dependency": "pass", "attribution_ready": "pass"}, "score": 88, "result": "PASS", "failures": [], "notes": "redundant 'beides Herstellerangaben' clause and contact hours moved to Layer 2"}
+      ]
+    },
+    {
+      "attempt": 2,
+      "blocks": [
+        {"n": 1, "h2": "Wie gut ist die Qualität von Telju Fitness?", "type": "definitional (PSB)", "words": 82, "budget": "<=120",
+         "results": {"self_contained": "pass", "answer_first": "pass", "word_budget": "pass", "entity_consistency": "pass", "type_match": "pass", "no_context_dependency": "pass", "attribution_ready": "pass"},
+         "psb": {"keyword_in_sentence_1": "pass (Telju Fitness; 'Qualität' in H1 and H2)", "scope_and_jurisdiction_first_200_words": "pass (gewerbliche Fitnessstudios, B2B, DACH-Region, Stand 27.11.2026)", "no_meta_intro": "pass", "operator_disclosure": "pass (Telju Fitness BeNeLux B.V. betreibt diese Website)"},
+         "score": 92, "result": "PASS", "failures": []},
+        {"n": 4, "h2": "Welche Zertifikate hat Telju Fitness?", "type": "factual", "words": 60, "budget": "120-150",
+         "results": {"self_contained": "pass", "answer_first": "pass", "word_budget": "pass", "entity_consistency": "pass", "type_match": "pass", "no_context_dependency": "pass", "attribution_ready": "pass"},
+         "score": 90, "result": "PASS", "failures": []}
+      ]
+    }
+  ],
+  "final": "PASS: all 7 Layer 1 blocks pass; blocks 1 and 4 recomposed once (attempt 2). No escalation.",
+  "post_lint_note": "Lint fixes (rule-of-three splits) touched sentences in L1 blocks 1, 2, 5 and 6 after the gate; re-checked by hand: answer-first, entities and self-containment unchanged."
+}

@@ -1,0 +1,19 @@
+verify: /bewegungsablauf-kraftgeraete-worauf-achten, SHOW_DRAFTS=1 production build, 27.11.2026
+H1: ['Bewegungsablauf bei Kraftgeräten: Worauf Sie beim Probetraining achten'] | keyword-first: True
+  internal /profi-fitnessgeraete: 1 link ['Profigeräte nach Qualitätsmerkmalen'], 0 unpublished-text []
+  internal /wartung-fitnessgeraete-worauf-achten: 1 link ['Wartung der Führungen'], 0 unpublished-text []
+  internal /profi-fitnessgeraete-kaufen-worauf-achten: 1 link ['Profigeräte vor dem Kauf testen'], 0 unpublished-text []
+  internal /haltbarkeit-fitnessgeraete: 1 link ['Haltbarkeit einschätzen'], 0 unpublished-text []
+internal in-body total (excl. /kontakt): 4
+outbound authoritative: 3 ['https://pubmed.ncbi.nlm.nih.gov/21474701/', 'https://en.wikipedia.org/wiki/Arthur_Jones_(inventor)', 'https://de.wikipedia.org/wiki/Flaschenzug']
+outbound target=_blank: True
+images: 5 all width/height/lazy/alt: True
+schema types: ['Answer', 'BlogPosting', 'BreadcrumbList', 'FAQPage', 'ListItem', 'Organization', 'Person', 'Question', 'WebPage', 'WebSite']
+FAQ questions in FAQPage: 5
+body words (rendered, incl. FAQ): 2264
+H2 count: 8 | H3: 5
+forbidden terms: []
+prose words (lint, body + FAQ, without captions/CTA markup): 2115
+gate: 7/7 Layer 1 blocks PASS on attempt 1 (gate-results.json)
+lint: lint-final.txt, 1 hard failure left after round 2 (rule of three: 18 flagged, factual enumerations or two-item phrases, kept under Orwell's sixth rule); Wiener Sachtextformel 6.1 (cap 9)
+builds: npm run build exit 0 (draft excluded); SHOW_DRAFTS=1 npm run build exit 0 (page prerendered)

@@ -1,0 +1,27 @@
+{
+  "page": "/gewichtsstapel-vergleich",
+  "run": "2026-11-27",
+  "checks": ["self_contained","answer_first","word_budget","entity_consistency","type_match","no_context_dependency","attribution_ready"],
+  "drafter": "write-right-drafter agent (profile blog, de)",
+  "attempts": [
+    {"attempt": 1, "blocks": [
+      {"h2": "Was ist ein Gewichtsstapel bei Kraftgeräten?", "type": "definitional", "words": 71, "budget": "<=120", "result": "fail", "score": 80, "failures": ["attribution_ready: 'Zehn der elf Hersteller nennen ihren Stapelwert an einer Beinpresse' in L2 is wrong; gym80 3030/3031 and Telju horizontale Beinpresse are leg presses too, so all eleven"], "note": "L1 itself passed; fix applied to the follow-on sentence"},
+      {"h2": "Schnell wählen: Welcher Gewichtsstapel passt zu welchem Studio?", "type": "comparison", "words": 107, "budget": "120-150", "result": "fail", "score": 72, "failures": ["word_budget: 107 < 120", "attribution_ready: 'braucht an der Beinpresse einen Stapel über 200 kg' (drafter) was a normative claim without source; rewritten as buyer search"]},
+      {"h2": "Was Telju Fitness bei Gewichtsstapeln bietet", "type": "factual", "words": 120, "budget": "120-150", "result": "pass", "score": 88, "failures": []},
+      {"h2": "Gewichtsstapel der Hersteller im Einzelnen", "type": "factual", "words": 106, "budget": "120-150", "result": "fail", "score": 70, "failures": ["word_budget: 106 < 120", "entity_consistency: drafter listed four makers with two stack levels; Gymleco (optional, no value) and Precor (Zusatzgewicht) were missing"]},
+      {"h2": "Übersichtstabelle: Stapelgewichte der Hersteller", "type": "factual", "words": 109, "budget": "120-150", "result": "fail", "score": 74, "failures": ["word_budget: 109 < 120", "attribution_ready: drafter claimed only Telju and Atlantis publish a stack warranty and that the others do not publish the weight steps; the data files do not record either field for the other makers, so both claims were removed (also keeps gym80 warranty out of any negative reading)"]},
+      {"h2": "Wie schwer ist das Gerät? Stapelgewicht und Last am Griff", "type": "procedural", "words": 106, "budget": "120-150", "result": "fail", "score": 76, "failures": ["word_budget: 106 < 120", "answer_first: first sentence defined Stapelgewicht instead of answering 'wie schwer ist das Gerät'"]}
+    ]},
+    {"attempt": 2, "blocks": [
+      {"h2": "Was ist ein Gewichtsstapel bei Kraftgeräten?", "type": "definitional", "words": 71, "budget": "<=120", "result": "pass", "score": 94, "failures": []},
+      {"h2": "Schnell wählen: Welcher Gewichtsstapel passt zu welchem Studio?", "type": "comparison", "words": 136, "budget": "120-150", "result": "pass", "score": 88, "failures": [], "edit": "added the sourced sentence on Telju's two rows; L2 Telju note shortened to avoid repetition"},
+      {"h2": "Was Telju Fitness bei Gewichtsstapeln bietet", "type": "factual", "words": 120, "budget": "120-150", "result": "pass", "score": 88, "failures": []},
+      {"h2": "Gewichtsstapel der Hersteller im Einzelnen", "type": "factual", "words": 123, "budget": "120-150", "result": "pass", "score": 90, "failures": [], "edit": "added which options carry no published value (DHZ, Gymleco, Precor)"},
+      {"h2": "Übersichtstabelle: Stapelgewichte der Hersteller", "type": "factual", "words": 131, "budget": "120-150", "result": "pass", "score": 90, "failures": [], "edit": "full list of standard and optional values, plus which makers publish a price"},
+      {"h2": "Wie schwer ist das Gerät? Stapelgewicht und Last am Griff", "type": "procedural", "words": 127, "budget": "120-150", "result": "pass", "score": 87, "failures": [], "edit": "answer-first sentence; added PEAK 1:1 without pulleys (§0.6 AEO 38)"}
+    ]}
+  ],
+  "result": "pass after one recompose; no block failed twice",
+  "x1_entity_lock": "pass: Telju Fitness, Heavy Lifters Line, SHOCK, PEAK, 1:1-Kraftübertragung, gym80, Matrix, maker names as in data files; 'bis 160 kg' for the line, 200 kg only 'optional an der horizontalen Beinpresse'",
+  "x2_arc": "pass: definition -> buyer table -> Telju -> makers -> overview -> explainer/questions -> FAQ -> CTA"
+}

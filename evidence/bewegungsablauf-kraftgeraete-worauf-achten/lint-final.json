@@ -1,0 +1,184 @@
+{
+  "language": "de",
+  "profile": "blog",
+  "words": 2115,
+  "sentences": 160,
+  "paragraphs": 62,
+  "checks": [
+    {
+      "check": "reading level",
+      "pass": true,
+      "detail": "Wiener Sachtextformel 6.1, cap 9, rewrite above 11",
+      "hard": true
+    },
+    {
+      "check": "sentence length",
+      "pass": true,
+      "detail": "longest 23 words, cap 25, 0 over",
+      "hard": true
+    },
+    {
+      "check": "length variety",
+      "pass": true,
+      "detail": "standard deviation 3.9, mean 13.2, longest 23",
+      "hard": false
+    },
+    {
+      "check": "no metronome",
+      "pass": true,
+      "detail": "7 runs of three near-identical sentence lengths, budget 20",
+      "hard": false
+    },
+    {
+      "check": "banned fillers",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "banned words",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "banned phrases",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "banned structures",
+      "pass": true,
+      "detail": "0 hits",
+      "hard": true
+    },
+    {
+      "check": "no em dash",
+      "pass": true,
+      "detail": "0 em dashes, 0 en dashes",
+      "hard": true
+    },
+    {
+      "check": "no landing sentence",
+      "pass": true,
+      "detail": "0 paragraphs end on 4 words or fewer",
+      "hard": true
+    },
+    {
+      "check": "fragment budget",
+      "pass": true,
+      "detail": "0 fragments, budget 5",
+      "hard": true
+    },
+    {
+      "check": "no rule of three",
+      "pass": false,
+      "detail": "18 three-item lists",
+      "hard": true
+    },
+    {
+      "check": "active voice",
+      "pass": true,
+      "detail": "0 passive sentences, 0% of the text",
+      "hard": true
+    },
+    {
+      "check": "wh- openers",
+      "pass": true,
+      "detail": "7 sentences open on a wh- word, 4%",
+      "hard": true
+    },
+    {
+      "check": "nominalisation",
+      "pass": false,
+      "detail": "2.0 per 100 words, cap 2.0",
+      "hard": false
+    },
+    {
+      "check": "noun stacks",
+      "pass": true,
+      "detail": "0 runs of 3+ stacked nouns",
+      "hard": false
+    },
+    {
+      "check": "formatting",
+      "pass": true,
+      "detail": "0 curly quotes, 0 emoji or symbols",
+      "hard": false
+    },
+    {
+      "check": "sentence case headings",
+      "pass": true,
+      "detail": "0 of 14 headings use title case",
+      "hard": false
+    }
+  ],
+  "hits": {
+    "long_sentences": [],
+    "fillers": [],
+    "words": [],
+    "phrases": [],
+    "structures": [],
+    "landing_sentences": [],
+    "fragments": [],
+    "rule_of_three": [
+      "Beim Bewegungsablauf von Kraftgeräten achten Sie auf Drehpunkt, Widerstandsverlauf, Überse",
+      "Nehmen Sie zwei Testpersonen mit, eine kleine und eine große.",
+      "Die Checkliste gilt für gewerbliche Studios in Deutschland, Österreich und der Schweiz, di",
+      "Trainieren bei Ihnen viele Einsteiger, zählt vor allem, ob sich Sitz und Polster ohne Hilf",
+      "Der Drehpunkt muss zur Gelenkachse passen, damit sich Gerät und Gelenk um dieselbe Achse d",
+      "Stellen Sie die Rückenlehne so ein, dass Knie und Achse auf einer Linie stehen.",
+      "Testen Sie zuerst die Geräte, auf denen Ihre Mitglieder am meisten trainieren werden, etwa",
+      "Dafür brauchen Sie einen Termin im Showroom oder beim Hersteller vor Ort und zwei Testpers",
+      "Lieferung, Montage und Einweisung in Deutschland, Österreich und der Schweiz übernimmt Tel",
+      "Spiel, Reibung und Verschleiß in der Führung erkennen Sie am Gerät, wenn Sie es langsam be",
+      "Notieren Sie für jedes Gerät, wo es ruckelt, wackelt oder klappert.",
+      "Die Garantie von Telju Fitness deckt Teile, Anfahrt des Technikers und Arbeitszeit.",
+      "Prüfen Sie bei jedem Angebot, ob Anfahrt und Arbeitszeit in der Garantie stehen.",
+      "Fragen Sie den Hersteller nach Übersetzung, Kurvenscheibe, Drehpunkt, Garantie der Führung",
+      "Telju Fitness betreibt profi-fitnessgeräte.de und baut die Kraftgeräte der Linien SHOCK, H",
+      "Ein guter Bewegungsablauf bei Kraftgeräten läuft über die ganze Strecke gleichmäßig, ohne ",
+      "Der Drehpunkt des Geräts liegt auf Höhe der Gelenkachse, bei kleinen und großen Personen.",
+      "Die Führung läuft ohne Spiel, Ruckeln oder Klappern."
+    ],
+    "passive": [],
+    "wh_openers": [
+      "Wie Arthur Jones) die Kurvenscheibe in Trainingsgeräte brachte, beschr",
+      "Wie sich Führungen nach einigen Jahren verhalten, sehen Sie dort nicht",
+      "Wie Sie die Haltbarkeit einschätzen, steht in einem eigenen Beitrag.",
+      "Wie oft Sie Führungen und Seile von Kraftgeräten prüfen lassen, steht ",
+      "Wie weit lassen sich Sitz und Polster verstellen, damit der Drehpunkt ",
+      "Wie lange gilt die Garantie auf Führungsstangen und Seile, und deckt s",
+      "Wo und wann kann ich das Gerät vor dem Kauf mit eigenen Testpersonen a"
+    ],
+    "nominalisations": [
+      "anspannung",
+      "bewegung",
+      "einweisung",
+      "führung",
+      "haltbarkeit",
+      "kraftübertragung",
+      "lieferung",
+      "meldung",
+      "messung",
+      "rechnung",
+      "reibung",
+      "wartung",
+      "wiederholung",
+      "übersetzung"
+    ],
+    "noun_stacks": [],
+    "title_case_headings": []
+  },
+  "readability": {
+    "metric": "Wiener Sachtextformel",
+    "value": 6.1,
+    "direction": "lower"
+  },
+  "mean_sentence": 13.2,
+  "sd_sentence": 3.9,
+  "longest_sentence": 23,
+  "hard_failures": 1,
+  "pass": false
+}

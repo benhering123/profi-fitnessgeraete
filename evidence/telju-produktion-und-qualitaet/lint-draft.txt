@@ -1,0 +1,39 @@
+
+  DE  |  blog  |  1548 words, 129 sentences, 50 paragraphs
+  Wiener Sachtextformel: 7.9
+  sentences: mean 12.0, spread 4.4, longest 24
+
+  pass  reading level           Wiener Sachtextformel 7.9, cap 9, rewrite above 11
+  pass  sentence length         longest 24 words, cap 25, 0 over
+  pass  length variety          standard deviation 4.4, mean 12.0, longest 24
+  pass  no metronome            13 runs of three near-identical sentence lengths, budget 16
+  pass  banned fillers          0 hits
+  pass  banned words            0 hits
+  pass  banned phrases          0 hits
+  pass  banned structures       0 hits
+  pass  no em dash              0 em dashes, 0 en dashes
+  FAIL  no landing sentence     2 paragraphs end on 4 words or fewer
+  FAIL  fragment budget         4 fragments, budget 3
+  FAIL  no rule of three        21 three-item lists
+  pass  active voice            0 passive sentences, 0% of the text
+  pass  wh- openers             3 sentences open on a wh- word, 2%
+  pass  nominalisation          1.6 per 100 words, cap 2.0
+  pass  noun stacks             0 runs of 3+ stacked nouns
+  pass  formatting              0 curly quotes, 0 emoji or symbols
+  note  sentence case headings  4 of 13 headings use title case
+
+    landing sentence: Stand der Angaben: 27.11.2026.
+    landing sentence: Stand der Angaben: 27.11.2026.
+    rule of three: Die Angaben gelten für gewerbliche Fitnessstudios im B2B-Geschäft in Deutschland, Österrei
+    rule of three: Die Abschnitte hier gehen Produktion, Material, Zertifikate, Garantie und die Grenzen des 
+    rule of three: Telju Fitness produziert seine Kraftgeräte in zwei eigenen Werken in Spanien, in Alcabón u
+    rule of three: Dort baut Telju Fitness auch Racks, Bänke, Ablagen und Sonder-Rigs, und die Gewichte und S
+    rule of three: Für den Rahmen wählen Sie aus 40 Farboptionen, beim Leder Farbe und Art, dazu die Nahtfarb
+    rule of three: Ihr Logo kommt gestickt, lasergraviert oder als Prägung auf das Gerät.
+    rule of three: Legen Sie die Kopien zu Ihren Unterlagen für Bank, Leasinggeber oder Versicherung.
+    rule of three: Eine ausführliche Erklärung, was CE und ISO bedeuten, finden Sie in einem eigenen Beitrag.
+    rule of three: Telju Fitness gibt auf Rahmen und Metallstruktur der Kraftgeräte 6 Jahre Garantie, auf Pol
+    rule of three: Gewichtsblöcke, Gewichte, Führungsstangen und Umlenkrollen haben 2 Jahre Garantie, bewegli
+
+  FAIL, 3 hard failures
+

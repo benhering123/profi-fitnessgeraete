@@ -1,0 +1,37 @@
+
+  DE  |  blog  |  2269 words, 186 sentences, 41 paragraphs
+  Wiener Sachtextformel: 7.2
+  sentences: mean 12.2, spread 4.5, longest 25
+
+  pass  reading level           Wiener Sachtextformel 7.2, cap 9, rewrite above 11
+  pass  sentence length         longest 25 words, cap 25, 0 over
+  pass  length variety          standard deviation 4.5, mean 12.2, longest 25
+  pass  no metronome            15 runs of three near-identical sentence lengths, budget 23
+  pass  banned fillers          0 hits
+  pass  banned words            0 hits
+  pass  banned phrases          0 hits
+  pass  banned structures       0 hits
+  pass  no em dash              0 em dashes, 0 en dashes
+  pass  no landing sentence     0 paragraphs end on 4 words or fewer
+  pass  fragment budget         2 fragments, budget 5
+  FAIL  no rule of three        20 three-item lists
+  pass  active voice            0 passive sentences, 0% of the text
+  pass  wh- openers             5 sentences open on a wh- word, 3%
+  pass  nominalisation          0.8 per 100 words, cap 2.0
+  pass  noun stacks             0 runs of 3+ stacked nouns
+  note  formatting              2 curly quotes, 0 emoji or symbols
+  note  sentence case headings  2 of 21 headings use title case
+
+    rule of three: Der Vergleich richtet sich an Betreiber gewerblicher Fitnessstudios im B2B-Einkauf in Deut
+    rule of three: Der Stapel ist ein Merkmal unter mehreren, Rahmen und Polster zählen genauso.
+    rule of three: Für ein gemischtes Publikum nennen Telju Fitness, Life Fitness, Matrix, Atlantis und Preco
+    rule of three: Zwei Stapelstufen am selben Gerät oder in derselben Serie bieten Telju Fitness, Technogym,
+    rule of three: Auf Gewichtsblöcke, Führungsstangen und Umlenkrollen gibt Telju Fitness je 2 Jahre Garanti
+    rule of three: Telju Fitness sitzt in Moerdijk in den Niederlanden und liefert und montiert in Deutschlan
+    rule of three: Auf Gewichtsblöcke, Führungsstangen und Umlenkrollen gibt Telju Fitness je 2 Jahre Garanti
+    rule of three: Die Garantie deckt Teile, Anfahrt und Arbeitszeit.
+    rule of three: Eine größere Option nennen auch DHZ Fitness, Gymleco, Panatta, Precor und Technogym.
+    rule of three: Steckgewichtsgeräte in vier Serien, darunter Insignia und Axiom.
+
+  FAIL, 1 hard failures
+

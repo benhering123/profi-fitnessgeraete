@@ -1,0 +1,301 @@
+import { Refs } from "@/components/MakerCard";
+import { getMakers } from "@/lib/makers";
+
+export const meta = {
+  slug: "haltbarkeit-fitnessgeraete",
+  title: "Lebensdauer von Fitnessgeräten: Haltbarkeit erkennen",
+  headline: "Lebensdauer von Fitnessgeräten: Woran Sie Haltbarkeit erkennen",
+  description:
+    "Lebensdauer von Fitnessgeräten im Studio: was Rahmengarantien von elf Herstellern aussagen, welche Teile zuerst verschleißen und wie Wartung hilft.",
+  crumb: "Lebensdauer von Fitnessgeräten",
+  published: "2026-11-26",
+  modified: "2026-11-26",
+  draft: true,
+  image: "/img/fitnessstudio-orange-plate-loaded-geraete.webp",
+  keywords: ["Lebensdauer Fitnessgeräte", "Haltbarkeit Fitnessgeräte", "Rahmengarantie", "Verschleißteile Fitnessgeräte", "Nutzungsdauer", "Materialermüdung"],
+  related: [
+    { slug: "wartung-fitnessgeraete-worauf-achten", title: "Wartung von Fitnessgeräten: worauf achten?" },
+    { slug: "profi-fitnessgeraete-kaufen-worauf-achten", title: "Profi-Fitnessgeräte kaufen: Worauf Sie achten sollten" },
+    { slug: "ce-und-iso-zertifikate-fitnessgeraete", title: "CE-Kennzeichnung und ISO bei Fitnessgeräten" },
+  ],
+};
+
+export const makers = new Map(getMakers().map((m) => [m.slug, m]));
+
+export const rows = [
+  { slug: "telju-fitness", name: "Telju Fitness", kraft: "6 Jahre", cardio: "Unbegrenzt" },
+  { slug: "atlantis", name: "Atlantis", kraft: "10 Jahre", cardio: "Nicht angegeben" },
+  { slug: "dhz-fitness", name: "DHZ Fitness", kraft: "5 Jahre", cardio: "5 Jahre", cnote: "1" },
+  { slug: "gym80", name: "gym80", kraft: "25 Jahre", knote: "2", cardio: "Nicht angegeben" },
+  { slug: "gymleco", name: "Gymleco", kraft: "Lebenslang", cardio: "Lebenslang", cnote: "1" },
+  { slug: "life-fitness", name: "Life Fitness", kraft: "10 Jahre", cardio: "7 Jahre", cnote: "3" },
+  { slug: "matrix-fitness", name: "Matrix Fitness", kraft: "Nicht angegeben", cardio: "Nicht angegeben" },
+  { slug: "panatta", name: "Panatta", kraft: "Bis 5 Jahre", knote: "4", cardio: "Bis 5 Jahre", cnote: "4" },
+  { slug: "precor", name: "Precor", kraft: "10 Jahre", knote: "5", cardio: "7 Jahre", cnote: "6" },
+  { slug: "prime-fitness", name: "Prime Fitness", kraft: "Nicht angegeben", cardio: "Nicht angegeben" },
+  { slug: "technogym", name: "Technogym", kraft: "Nicht angegeben", cardio: "Nicht angegeben" },
+];
+
+export const parts = [
+  { part: "Rahmen und tragende Metallstruktur", term: "6 Jahre" },
+  { part: "Gewichtsblöcke, Scheiben, Führungsstangen, Umlenkrollen", term: "2 Jahre" },
+  { part: "Gelenke, Buchsen, Schrauben, Lager, Griffe, Federn", term: "1 Jahr" },
+  { part: "Polster und Seile", term: "6 Monate" },
+];
+
+export const faq = [
+  {
+    q: "Wie lange halten Profi-Fitnessgeräte?",
+    a: [
+      "Eine Lebensdauer in Jahren nennt keiner der elf verglichenen Hersteller in den hier ausgewerteten Angaben, Stand 26.11.2026. Den nächsten Anhaltspunkt gibt die Garantie auf den Rahmen der Kraftgeräte, die bei sieben Herstellern von 5 Jahren bis lebenslang reicht. Wie lange ein Gerät im Studio hält, hängt auch von Nutzung und Wartung ab.",
+    ],
+  },
+  {
+    q: "Ist eine lange Garantie ein Zeichen für ein langlebiges Gerät?",
+    a: [
+      "Eine lange Garantie zeigt, wie lange ein Hersteller für den Rahmen einsteht. Eine Lebensdauer ist das nicht. Lesen Sie deshalb, welche Bauteile die Frist abdeckt und welche Bedingungen gelten, etwa eine Wartung pro Jahr. Für Polster und Seile gelten bei den meisten Herstellern nur Monate.",
+    ],
+  },
+  {
+    q: "Hält ein Laufband so lange wie ein Kraftgerät?",
+    a: [
+      "Bei Cardiogeräten gelten für Rahmen und Technik getrennte Fristen. Telju Fitness gibt unbegrenzt Garantie auf die Struktur, 2 Jahre auf den Laufbandmotor und 1 Jahr auf Bildschirme und Elektronik. Life Fitness und Precor geben 7 Jahre auf den Rahmen bestimmter Cardio-Serien. Motor und Elektronik planen Sie deshalb als eigene Kosten ein.",
+    ],
+  },
+  {
+    q: "Wie lange hält ein Boden im Fitnessstudio?",
+    a: [
+      "Telju Fitness nennt für Studioböden eine Lebensdauer von 10 bis 20 Jahren, als Erfahrungswert Telju Fitness. In Hyrox-Studios hält ein Boden nach dieser Angabe kürzer, ohne direktes Sonnenlicht länger. Eine Garantiefrist für Böden nennt dieser Beitrag nicht.",
+    ],
+  },
+  {
+    q: "Erlischt die Garantie, wenn das Studio Geräte selbst aufbaut?",
+    a: [
+      "Bei Telju Fitness ja: Die Montage durch Dritte ist von der Garantie ausgeschlossen, und Telju Fitness baut alle Geräte selbst auf. Auch fehlende Wartung und Umbauten am Gerät schließt Telju Fitness aus. Prüfen Sie bei jedem anderen Hersteller in den Garantiebedingungen, wer aufbauen darf.",
+    ],
+  },
+];
+
+export const CSS = `
+.ht { margin: 16px 0 24px; }
+.ht__scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); }
+.ht table { border-collapse: collapse; min-width: 520px; width: 100%; font-size: 0.875rem; }
+.ht caption { caption-side: top; text-align: left; padding: 8px 0; font-size: 0.8125rem; font-weight: 600; color: var(--violet); }
+.ht th, .ht td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--hair); }
+.ht thead th { font-size: 0.75rem; font-weight: 600; background: var(--violet-tint); }
+.ht tbody th { font-weight: 700; min-width: 8rem; }
+.ht td { font-family: var(--mono); font-size: 0.8125rem; line-height: 1.45; }
+.ht td[data-state="na"] { color: var(--ink-2); font-style: italic; }
+.ht__notes { margin-top: 10px; max-width: var(--measure); color: var(--ink-2); }
+.body .ht__notes p { margin: 0 0 0.5em; font-size: 0.875rem; }
+.hp { width: 100%; max-width: 600px; margin: 12px 0 24px; border-collapse: collapse; border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); font-size: 0.9375rem; }
+.hp caption { caption-side: top; text-align: left; padding: 0 0 8px; font-size: 0.8125rem; font-weight: 600; color: var(--violet); }
+.hp th, .hp td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--hair); }
+.hp th { font-weight: 500; }
+.hp td { font-family: var(--mono); font-size: 0.875rem; white-space: nowrap; }
+.ref { white-space: nowrap; font-family: var(--mono); font-size: 0.6875rem; font-weight: 400; vertical-align: 0.25em; }
+.ref a { color: var(--violet); text-decoration: none; padding: 0 1px; }
+`;
+
+<style href="haltbarkeit-post" precedence="default">{CSS}</style>
+
+<p className="stand">Daten der Hersteller von deren Websites, Stand November 2026.</p>
+
+## Wie lange halten Fitnessgeräte im Studio?
+
+Für die Lebensdauer von Fitnessgeräten nennt keiner der elf verglichenen Hersteller in seinen hier ausgewerteten Angaben eine Zahl in Jahren, Stand 26.11.2026. Das gilt für Telju Fitness, Atlantis, DHZ Fitness, gym80, Gymleco, Life Fitness, Matrix Fitness, Panatta, Precor, Prime Fitness und Technogym.
+
+Die nächste schriftliche Zahl ist die Garantie auf den Rahmen. Sieben der elf Hersteller nennen sie für Kraftgeräte, mit Fristen von 5 Jahren bis lebenslang. Eine Garantie regelt aber nur, wie lange der Hersteller für Schäden am Rahmen einsteht.
+
+Der Vergleich gilt für den B2B-Kauf durch gewerbliche Studios in Deutschland, Österreich und der Schweiz.
+
+Für Ihre Planung zählt die Zeit, in der ein Gerät im Studio sicher läuft und Ihre Mitglieder es gern nutzen. In der Betriebswirtschaft heißt das [Nutzungsdauer](https://de.wikipedia.org/wiki/Nutzungsdauer). Wie lang sie ausfällt, hängt von der Bauweise des Geräts und von seiner Pflege im Studio ab.
+
+Woran Sie Bauweise und Verarbeitung im Vergleich erkennen, zeigt die Übersicht über [langlebige Profigeräte](/profi-fitnessgeraete). Telju Fitness betreibt diese Website und ist einer der elf genannten Hersteller.
+
+<figure className="fig">
+  <img src="/img/fitnessstudio-orange-plate-loaded-geraete.webp" alt="Fitnessstudio mit einer Reihe orangefarbener Plate-Loaded-Geräte von Telju" width="1000" height="660" loading="lazy" decoding="async" />
+</figure>
+
+## Woran erkennen Sie die Haltbarkeit eines Fitnessgeräts?
+
+Die Haltbarkeit eines Fitnessgeräts erkennen Sie, wenn Sie zuerst das Gerät prüfen und danach die Unterlagen des Herstellers lesen. Es sind zwei Schritte, und Sie erledigen beide vor dem Kauf.
+
+Am Gerät sehen Sie sich Rahmen und Schweißnähte an, dazu die Beschichtung, Führungsstangen und Lager, Seile und Umlenkrollen sowie die Polster. In den Unterlagen suchen Sie die schriftliche Garantie für jedes Bauteil, die CE-Kennzeichnung und das Zertifikat des Herstellers nach ISO 9001. Die Wartungsintervalle stehen im Handbuch.
+
+Für den ersten Schritt brauchen Sie ein Gerät aus der Serie, die Sie kaufen wollen. Die Unterlagen fordern Sie beim Hersteller an und fragen schriftlich nach, wenn eine Angabe fehlt. Achten Sie bei der Garantie auf die Frist je Bauteil, denn Polster und Seile haben bei mehreren Herstellern kürzere Fristen als der Rahmen.
+
+### Was Sie am Gerät prüfen
+
+Schauen Sie, ob die Schweißnähte sauber und ohne Lücken laufen. Suchen Sie an Kanten und Bohrungen nach Stellen, an denen die Beschichtung fehlt, denn an solchen Stellen kann Stahl rosten.
+
+Bewegen Sie das Gerät mehrmals mit leichtem und mit schwerem Gewicht. Ein Kabelzug sollte ohne Ruckeln laufen, und der Gewichtsblock sollte ohne Schlag aufsetzen. Wie ein sauberer Bewegungsablauf den Verschleiß senkt, erklärt der Beitrag über [Bewegungsablauf und Verschleiß](/bewegungsablauf-kraftgeraete-worauf-achten).
+
+### Was Sie in den Unterlagen prüfen
+
+Die CE-Kennzeichnung betrifft das einzelne Gerät, ISO 9001 das Qualitätsmanagement des Herstellers. Telju Fitness nennt als Herstellerangabe die CE-Kennzeichnung sowie Zertifikate nach ISO 9001 und ISO 14001. Was die Nachweise bedeuten, lesen Sie unter [CE und ISO 9001](/ce-und-iso-zertifikate-fitnessgeraete).
+
+<figure className="fig fig--narrow">
+  <img src="/img/telju-t-bar-rudern.webp" alt="Telju-T-Bar-Rudergerät mit Plattform" width="700" height="466" loading="lazy" decoding="async" />
+</figure>
+
+## Was sagt die Garantie über die Lebensdauer aus?
+
+Die Garantie sagt, wie lange ein Hersteller für Schäden am Gerät einsteht, und gibt keine Lebensdauer an. Keiner der elf verglichenen Hersteller von Atlantis bis Telju Fitness nennt in seinen hier ausgewerteten Angaben eine Lebensdauer in Jahren, Stand 26.11.2026. Die Garantie auf den Rahmen bleibt deshalb die nächste schriftliche Zahl.
+
+Sieben der elf Hersteller veröffentlichen eine Frist auf den Rahmen ihrer Kraftgeräte, von 5 Jahren bis lebenslang. Auf Polster geben die Hersteller, die Verschleißteile einzeln nennen, kürzere Fristen. Telju Fitness gibt 6 Jahre auf Rahmen und tragende Metallstruktur und 6 Monate auf Polster und Seile.
+
+Eine Garantie kann an Bedingungen hängen. Bei Telju Fitness beginnt sie mit der Übergabe und setzt die Wartung einmal pro Jahr voraus, die der Hersteller vorschreibt. Quelle sind die Garantiebedingungen der Hersteller.
+
+Die Tabelle zeigt die Garantie auf den Rahmen, wie die Hersteller sie auf ihren Websites nennen. Die Reihenfolge ist alphabetisch nach Telju Fitness und keine Wertung.
+
+<div className="ht">
+  <div className="ht__scroll" role="region" aria-label="Tabelle Rahmengarantie der Hersteller" tabIndex={0}>
+    <table>
+      <caption>Garantie auf den Rahmen, Stand 26.11.2026</caption>
+      <thead><tr><th scope="col">Hersteller</th><th scope="col">Kraftgeräte</th><th scope="col">Cardiogeräte</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r.slug}>
+            <th scope="row">{r.name}</th>
+            <td data-state={r.kraft === "Nicht angegeben" ? "na" : "value"}>{r.kraft}{r.knote && <sup>{r.knote}</sup>} {r.kraft !== "Nicht angegeben" && <Refs maker={makers.get(r.slug)} field="frame_warranty" />}</td>
+            <td data-state={r.cardio === "Nicht angegeben" ? "na" : "value"}>{r.cardio}{r.cnote && <sup>{r.cnote}</sup>}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <div className="ht__notes">
+    <p><sup>1</sup> Der Hersteller nennt eine Frist auf den Rahmen und trennt dabei nicht zwischen Kraft- und Cardiogeräten.</p>
+    <p><sup>2</sup> Gilt für die Serien SYGNUM und PURE KRAFT, auf Rahmen-Stabilität (verbogen oder Materialermüdung) und Rahmen-Schweißnaht. Auf die Rahmenfarbe gibt gym80 3 Jahre.</p>
+    <p><sup>3</sup> Gilt für Integrity- und Symbio-Cardiogeräte und Arc Trainer, ab 1. April 2026.</p>
+    <p><sup>4</sup> Keine Standardgarantie veröffentlicht. Per Servicevertrag verlängert Panatta die Garantie auf alle Produkte auf bis zu 5 Jahre.</p>
+    <p><sup>5</sup> Gilt für die Kraftgeräte-Linien Resolute, Discovery, Vitality, Glutebuilder und Icarian.</p>
+    <p><sup>6</sup> Gilt für Cardiogeräte der Serien 500 bis 800.</p>
+    <p>„Nicht angegeben“ heißt: Der Hersteller nennt den Wert nicht auf seiner Website. Die Zahlen in eckigen Klammern führen zur Quelle beim Hersteller.</p>
+  </div>
+</div>
+
+Lesen Sie bei jeder Frist mit, welche Teile sie umfasst. Manche Hersteller nennen nur den Rahmen, andere auch Schweißnähte, tragende bewegliche Teile oder die Gewichtsscheiben des Stapels.
+
+## Welche Hersteller geben zehn Jahre oder mehr Garantie auf den Rahmen?
+
+Fünf der elf verglichenen Hersteller geben zehn Jahre oder mehr Garantie auf den Rahmen ihrer Kraftgeräte: Atlantis, Life Fitness, Precor, gym80 und Gymleco, Stand 26.11.2026. Atlantis gibt 10 Jahre auf Rahmen, tragende bewegliche Teile, Schweißnähte und die Gewichtsscheiben des Stapels. Life Fitness gibt 10 Jahre auf den Rahmen aller Kraftgeräte von Life Fitness und Hammer Strength.
+
+Precor gibt 10 Jahre auf den Rahmen der Kraftgeräte der Serien Resolute, Discovery, Vitality, Glutebuilder und Icarian. Für die Serien SYGNUM und PURE KRAFT gibt gym80 25 Jahre auf die Stabilität des Rahmens gegen Verbiegen und Materialermüdung sowie auf die Rahmen-Schweißnaht. Gymleco garantiert Stahlrahmen und Schweißteile lebenslang.
+
+Die Frist regelt, wie lange der Hersteller für den Rahmen einsteht, und ist keine Angabe zur Lebensdauer. Die meisten Hersteller veröffentlichen keine Preisliste, deshalb lässt sich die Frist nicht gegen den Preis rechnen.
+
+Bei Cardiogeräten sieht es anders aus. Telju Fitness gibt auf Rahmen und Struktur seiner Cardiogeräte eine Garantie ohne zeitliche Grenze. Life Fitness und Precor nennen 7 Jahre für bestimmte Cardio-Serien.
+
+[Materialermüdung](https://de.wikipedia.org/wiki/Materialerm%C3%BCdung) entsteht, wenn ein Bauteil immer wieder wechselnd belastet wird. Genau das passiert an einem Kraftgerät bei jeder Wiederholung. Eine Garantie, die Materialermüdung ausdrücklich nennt, sagt Ihnen also, welchen Schaden der Hersteller übernimmt.
+
+Fragen Sie bei jedem Angebot nach dem Preis für Ihre Geräteliste und legen Sie die Garantiefristen daneben. So vergleichen Sie Hersteller mit Zahlen, die für Ihr Studio gelten.
+
+<figure className="fig fig--narrow">
+  <img src="/img/telju-power-rack-squat-rack.webp" alt="Telju-Power-Rack für Kniebeugen" width="700" height="467" loading="lazy" decoding="async" />
+</figure>
+
+## Welche Teile verschleißen an Fitnessgeräten zuerst?
+
+An Fitnessgeräten verschleißen Polster und Seile zuerst, darauf deuten die Garantiefristen der Hersteller hin: Für diese Teile gelten die kürzesten Fristen. Telju Fitness gibt 6 Monate auf Polster und Seile. DHZ Fitness gibt ebenfalls 6 Monate auf Polster, Atlantis 180 Tage und Gymleco 1 Jahr.
+
+Für bewegliche Teile nennen die Hersteller längere Fristen, DHZ Fitness etwa 1 Jahr auf sonstige Komponenten. Telju Fitness gibt 1 Jahr auf Gelenke, Buchsen, Schrauben, Lager, Griffe und Federn und 2 Jahre auf Gewichtsblöcke, Scheiben, Führungsstangen und Umlenkrollen. Atlantis gibt 5 Jahre auf Rollen, Lager, Bronzebuchsen und Führungsstangen, Gymleco 10 Jahre auf mechanische Teile.
+
+Telju Fitness schließt normalen Verschleiß nach Ablauf der Frist von der Garantie aus, die Kosten tragen dann Sie. Planen Sie Polster und Seile deshalb als laufende Kosten ein. Quelle sind die Garantiebedingungen der Hersteller, Stand 26.11.2026.
+
+<table className="hp">
+  <caption>Garantie auf Kraftgeräte bei Telju Fitness nach Bauteil, Stand 26.11.2026</caption>
+  <thead><tr><th scope="col">Bauteil</th><th scope="col">Frist</th></tr></thead>
+  <tbody>{parts.map((p) => <tr key={p.part}><th scope="row">{p.part}</th><td>{p.term}</td></tr>)}</tbody>
+</table>
+
+Bei Telju Fitness deckt die Garantie die Teile, die Anfahrt des Technikers und seine Arbeitszeit. Fragen Sie jeden Hersteller, ob das bei ihm genauso gilt. Sonst zahlen Sie trotz Garantie die Anfahrt.
+
+Halten Sie für die Geräte, die Ihre Mitglieder am meisten nutzen, Seile und Polster vorrätig. Telju Fitness liefert Ersatzteile, wenn sie gebraucht werden, sagt aber keine feste Lieferzeit zu.
+
+<figure className="fig fig--narrow">
+  <img src="/img/kabelzug-hack-squat-hantelbank-fitnessstudio.webp" alt="Kabelzug, Hack Squat und Hantelbank von Telju in einem hellen Fitnessstudio" width="600" height="900" loading="lazy" decoding="async" />
+</figure>
+
+## Wie verlängern Sie die Lebensdauer von Fitnessgeräten?
+
+Die Lebensdauer von Fitnessgeräten verlängern Sie in vier Schritten. Der Hersteller baut auf und gibt die Wartung vor, Sie tauschen Verschleißteile rechtzeitig und bauen nichts am Gerät um. Die Schritte stimmen Sie vor der Übergabe mit dem Hersteller ab.
+
+Telju Fitness baut alle Geräte selbst auf und schließt die Montage durch Dritte von der Garantie aus. Der Hersteller schreibt eine Wartung pro Jahr vor. Fehlt sie oder baut jemand das Gerät um, greift die Garantie nicht mehr.
+
+Polster und Seile prüfen Sie bei jeder Inspektion, weil ihre Garantie bei Telju Fitness nach 6 Monaten endet. Voraussetzung für alle vier Schritte ist ein fester Wartungstermin pro Jahr. Das Wartungspaket von Telju Fitness umfasst eine Inspektion aller Geräte pro Jahr, der Preis hängt von Studiogröße und Gerätezahl ab.
+
+### Was Ihr Team zwischen den Terminen tut
+
+Zwischen zwei Inspektionen prüft Ihr Personal die Geräte auf Sicht. Es sucht nach ausgefransten Seilen, Rissen im Polster und losen Schrauben. Den Schweiß wischt es mit dem Reiniger ab, den das Handbuch nennt.
+
+Ein Riss im Polster wird größer, wenn das Gerät weiter läuft. Sperren Sie ein Gerät mit sichtbarem Schaden deshalb sofort und tragen Sie den Schaden mit Datum ein.
+
+Wie Sie Wartung und Protokoll im Alltag organisieren, steht im Beitrag zur [Wartung von Fitnessgeräten](/wartung-fitnessgeraete-worauf-achten).
+
+<figure className="fig fig--narrow">
+  <img src="/img/telju-kickback-gesaess-geraet.webp" alt="Telju-Kickback-Gerät für das Gesäßtraining" width="700" height="467" loading="lazy" decoding="async" />
+</figure>
+
+## Was verkürzt die Lebensdauer im Studioalltag?
+
+Im Studioalltag verkürzen vier Dinge die Lebensdauer: viele Nutzungsstunden im 24/7-Betrieb, fehlende Wartung, eine Montage durch Dritte und Umbauten am Gerät. In einem Studio mit 24/7-Betrieb laufen mehr Stunden pro Gerät, also erreichen Polster und Seile ihre Grenze in kürzerer Zeit. Telju Fitness lässt die Garantie im 24/7-Betrieb unverändert, außer bei Schäden durch Außenstehende (Herstellerangabe Telju Fitness, Stand 26.11.2026).
+
+Fehlende Wartung, Montage durch Dritte, Umbauten und Missbrauch schließt Telju Fitness von der Garantie aus. Der Hersteller schreibt eine Wartung pro Jahr vor. Lassen Sie die Wartung aus, tragen Sie Schäden am Gerät selbst, auch innerhalb der Frist.
+
+Für Studioböden nennt Telju Fitness eine Lebensdauer von 10 bis 20 Jahren (Erfahrungswert Telju Fitness). In Hyrox-Studios hält ein Boden kürzer, ohne Sonnenlicht hält er länger.
+
+### Was das für ein 24/7-Studio bedeutet
+
+In einem 24/7-Studio ist nachts oft niemand vom Team vor Ort. Hängen Sie gut sichtbar aus, wie Mitglieder einen Schaden melden, damit ein defektes Gerät nicht bis zum Morgen weiter genutzt wird.
+
+Planen Sie die tägliche Sichtkontrolle für eine ruhige Stunde. Fragen Sie den Hersteller vor dem Kauf, ob seine Garantie auch im 24/7-Betrieb ohne Einschränkung gilt.
+
+## Welche Fragen klären Sie vor dem Kauf zur Haltbarkeit?
+
+Vor dem Kauf klären Sie mit fünf Fragen, wofür der Hersteller wie lange einsteht und welche Pflichten Sie dafür übernehmen. Die Antworten lassen Sie sich schriftlich geben. Nach einer Lebensdauer in Jahren zu fragen bringt wenig, weil keiner der elf verglichenen Hersteller in seinen hier ausgewerteten Angaben eine nennt, Stand 26.11.2026.
+
+Zwei Fragen gelten den Fristen für den Rahmen und für Verschleißteile wie Polster und Seile. Zwei weitere klären, welche Wartung und Montage die Garantie voraussetzt und ob sie im 24/7-Betrieb unverändert gilt. Mit der fünften Frage fordern Sie die Nachweise des Herstellers an, also CE-Kennzeichnung und das Zertifikat nach ISO 9001.
+
+Halten Sie die Größe des Studios und die Zahl der geplanten Geräte bereit, weil Telju Fitness danach den Preis der Wartung berechnet. Die meisten Hersteller veröffentlichen keine Preisliste und nennen Preise auf Anfrage.
+
+### Fragen für jedes Angebotsgespräch
+
+1. Welche Garantie gilt auf Rahmen, Schweißnähte und Gewichtsstapel, und ab wann läuft sie?
+2. Welche Fristen gelten für Polster, Seile und bewegliche Teile?
+3. Welche Wartung und welche Montage setzt die Garantie voraus?
+4. Gilt die Garantie im 24/7-Betrieb ohne Einschränkung?
+5. Welche Nachweise zu CE-Kennzeichnung und ISO 9001 legen Sie vor?
+
+Tragen Sie die Antworten in eine Tabelle mit einer Spalte pro Hersteller ein. Eine leere Zelle zeigt Ihnen, wo Sie noch einmal nachfragen. Was beim Kauf sonst zählt, fasst der [Kaufratgeber für Profi-Fitnessgeräte](/profi-fitnessgeraete-kaufen-worauf-achten) zusammen.
+
+### Was Telju Fitness zur Haltbarkeit angibt
+
+Telju Fitness baut seit 1985 Fitnessgeräte und fertigt in zwei Werken in Spanien, in Alcabón und Torrijos. Auf Kraftgeräte gibt Telju Fitness 6 Jahre Garantie auf Rahmen und tragende Metallstruktur, auf die Struktur der Cardiogeräte eine Garantie ohne zeitliche Grenze.
+
+Die Garantie deckt Teile, Anfahrt und Arbeitszeit des Technikers und beginnt mit der Übergabe. Sie setzt die Wartung einmal pro Jahr voraus. Telju Fitness baut alle Geräte selbst auf.
+
+Weniger passend ist Telju Fitness, wenn für Sie die Garantiefrist auf den Rahmen von Kraftgeräten den Ausschlag gibt. Fünf der elf verglichenen Hersteller nennen dort 10 Jahre oder mehr.
+
+<figure className="fig">
+  <img src="/img/fitnessstudio-kabelzugtuerme-rote-polster.webp" alt="Fitnessstudio mit schwarzen Telju-Kabelzugtürmen und roten Polstern" width="1000" height="667" loading="lazy" decoding="async" />
+</figure>
+
+## Häufige Fragen zur Lebensdauer von Fitnessgeräten
+
+<div className="faq">
+  {faq.map((f) => (
+    <section key={f.q}>
+      <h3>{f.q}</h3>
+      {f.a.map((p) => <p key={p}>{p}</p>)}
+    </section>
+  ))}
+</div>
+
+<aside className="cta" aria-label="Angebot anfragen">
+  <p>Telju Fitness betreibt profi-fitnessgeräte.de und schickt Ihnen auf Anfrage die Garantiebedingungen und ein Angebot für die Geräte Ihres Studios. Telju Fitness antwortet innerhalb von 24 Stunden.</p>
+  <a className="cta__btn" href="/kontakt">Angebot anfragen</a>
+</aside>
+
+<p className="tm">Alle genannten Marken und Produktnamen gehören ihren jeweiligen Inhabern und dienen hier nur der sachlichen Information. Außer mit Telju Fitness steht profi-fitnessgeräte.de mit keinem der genannten Hersteller in Verbindung.</p>

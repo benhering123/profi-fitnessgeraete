@@ -1,0 +1,37 @@
+
+  DE  |  blog  |  1697 words, 137 sentences, 37 paragraphs
+  Wiener Sachtextformel: 8.0
+  sentences: mean 12.4, spread 4.5, longest 25
+
+  pass  reading level           Wiener Sachtextformel 8.0, cap 9, rewrite above 11
+  pass  sentence length         longest 25 words, cap 25, 0 over
+  pass  length variety          standard deviation 4.5, mean 12.4, longest 25
+  pass  no metronome            9 runs of three near-identical sentence lengths, budget 17
+  pass  banned fillers          0 hits
+  pass  banned words            0 hits
+  pass  banned phrases          0 hits
+  pass  banned structures       0 hits
+  pass  no em dash              0 em dashes, 0 en dashes
+  pass  no landing sentence     0 paragraphs end on 4 words or fewer
+  pass  fragment budget         1 fragments, budget 4
+  FAIL  no rule of three        33 three-item lists
+  pass  active voice            0 passive sentences, 0% of the text
+  pass  wh- openers             6 sentences open on a wh- word, 4%
+  pass  nominalisation          0.6 per 100 words, cap 2.0
+  pass  noun stacks             0 runs of 3+ stacked nouns
+  note  formatting              6 curly quotes, 0 emoji or symbols
+  note  sentence case headings  4 of 20 headings use title case
+
+    rule of three: Er trägt Stapel, Hebel und Polster und dazu die Last Ihrer Mitglieder.
+    rule of three: Der Vergleich richtet sich an Betreiber gewerblicher Studios im B2B-Einkauf in Deutschland
+    rule of three: Für ein Studio, das lange plant, nennen gym80 und Gymleco über 10 Jahre Rahmengarantie.
+    rule of three: 10 Jahre auf den Rahmen der Kraftgeräte geben Atlantis, mit Schweißnähten, sowie Life Fitn
+    rule of three: Panatta nennt über 2.000 Farbkombinationen für Rahmen und Polster, gym80 5 Standardfarben 
+    rule of three: Ein eigenes Werk mit Ort nennen Atlantis in Laval, gym80 in Gelsenkirchen, Gymleco in Eski
+    rule of three: Eine Rahmengarantie für Kraft- und Cardiogeräte nennen Telju Fitness, Life Fitness und Pre
+    rule of three: Die Garantie deckt Teile, Anfahrt und Arbeitszeit.
+    rule of three: Für den Rahmen wählen Sie aus 40 RAL-Farben, ohne Aufpreis und ab einem Gerät.
+    rule of three: Telju Fitness sitzt in Moerdijk in den Niederlanden und liefert und montiert in Deutschlan
+
+  FAIL, 1 hard failures
+

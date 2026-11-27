@@ -1,0 +1,11 @@
+verify: /rahmen-und-stahl-vergleich (27.11.2026)
+
+H1 keyword-first : PASS  "Rahmen von Fitnessgeräten: Stahl, Profile und Verarbeitung im Vergleich" (one H1 in render)
+Internal links   : 6 in-body markdown links (/profi-fitnessgeraete, /polster-und-bezuege-vergleich, /telju-produktion-und-qualitaet, /ueber-uns, /haltbarkeit-fitnessgeraete, /profi-cardiogeraete-vergleich) + CTA /kontakt; all 5 link-map anchors exact
+Outbound         : 2 Wikipedia (Hohlprofil, Schweißen), new tab; all competitor source links rel="nofollow noopener" (checked in render)
+Images           : 7 (brustpresse-armeegruen-schwarz, kraftgeraete-braunes-leder-grauer-rahmen, telju-innovate-bauchmaschine-werkhalle, telju-power-rack-squat-rack, telju-plate-loaded-schraegpresse, telju-hack-squat-maschine, telju-lkw-auslieferung-fitnessgeraete); manifest alt, width/height, loading=lazy. All profi pool images were already in use; least-used frame-relevant ones picked.
+FAQ / schema     : 5 Q/A, FAQPage emitted; BlogPosting, BreadcrumbList, ItemList (11), Organization, Person, WebSite in render
+Word count       : 1696 prose words (lint), plus 11 maker cards and overview table
+Lint             : Wiener Sachtextformel 8.0; only hard fail rule-of-three (32 factual enumerations, kept as in sibling posts)
+Steel specs      : Nicht angegeben for all 11 makers (no wall thickness, profile size or steel grade in any data file or the master file)
+Builds           : npm run build PASS; SHOW_DRAFTS=1 npm run build PASS (route /rahmen-und-stahl-vergleich generated)

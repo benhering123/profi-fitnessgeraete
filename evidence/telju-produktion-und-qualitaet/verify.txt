@@ -1,0 +1,18 @@
+verify /telju-produktion-und-qualitaet  (27.11.2026)
+
+PASS  H1 keyword-first: "Telju Fitness Qualität: Produktion, Material und Zertifikate" (one H1)
+PASS  title 50 chars, description 147 chars
+PASS  internal links in body: 4 distinct (/profi-fitnessgeraete, /telju-heavy-lifters-line, /ce-und-iso-zertifikate-fitnessgeraete, /ueber-uns) + /kontakt CTA; all 3 link-map links_out with exact anchors (all targets render as links under SHOW_DRAFTS=1; unpublished ones render as text in prod until live)
+PASS  related: telju-heavy-lifters-line, ce-und-iso-zertifikate-fitnessgeraete (link-map order)
+PASS  outbound: 3 authoritative (Wikipedia ISO 9001, ISO 14001, CE-Kennzeichnung) + 2 telju.de sources, all HTTP 200, new tab
+PASS  images: 4 for ~1.400 words of body prose (1 per ~350), manifest alt, width/height, loading=lazy
+PASS  schema rendered: BlogPosting, BreadcrumbList, FAQPage (5 Q/A)
+PASS  operator disclosure: byline row under H1 "Betrieben von Telju Fitness BeNeLux B.V. ..." + sentence in block 1 "Telju Fitness BeNeLux B.V. betreibt diese Website" + CTA
+PASS  certifications: only ISO 9001:2015, ISO 14001:2015, CE, each as Herstellerangabe; no other norm or class named
+PASS  plants: Alcabón and Torrijos; cardio stated as bought in, not built there
+PASS  stated limits: 90 Arbeitstage, no price list (ab 1.800 €), service regions (own repair NL/BE/German border regions, partner elsewhere), no fixed spare-part time, Polster/Seile 6 Monate, 6-year frame warranty with conditions and exclusions
+PASS  location positive: Sitz Moerdijk, Showrooms Dordrecht und Veenendaal, Lieferung und Montage in DE/AT/CH; no DACH-office sentence
+PASS  no competitor named, no superlatives, no interest rate, no Pillars/HolyFit (no disclosure trigger)
+PASS  tables are JSX (no remark-gfm)
+PASS  word count (prose incl. FAQ): 1619 (write-right lint), lint PASS 0 hard failures
+PASS  npm run build (exit 0) and SHOW_DRAFTS=1 npm run build (exit 0)

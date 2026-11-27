@@ -1,0 +1,38 @@
+
+  DE  |  blog  |  1967 words, 143 sentences, 53 paragraphs
+  Wiener Sachtextformel: 7.7
+  sentences: mean 13.8, spread 4.7, longest 24
+
+  pass  reading level           Wiener Sachtextformel 7.7, cap 9, rewrite above 11
+  pass  sentence length         longest 24 words, cap 25, 0 over
+  pass  length variety          standard deviation 4.7, mean 13.8, longest 24
+  pass  no metronome            8 runs of three near-identical sentence lengths, budget 17
+  pass  banned fillers          0 hits
+  pass  banned words            0 hits
+  pass  banned phrases          0 hits
+  pass  banned structures       0 hits
+  pass  no em dash              0 em dashes, 0 en dashes
+  FAIL  no landing sentence     1 paragraphs end on 4 words or fewer
+  pass  fragment budget         1 fragments, budget 4
+  FAIL  no rule of three        22 three-item lists
+  pass  active voice            0 passive sentences, 0% of the text
+  pass  wh- openers             10 sentences open on a wh- word, 7%
+  pass  nominalisation          1.9 per 100 words, cap 2.0
+  pass  noun stacks             0 runs of 3+ stacked nouns
+  pass  formatting              0 curly quotes, 0 emoji or symbols
+  pass  sentence case headings  0 of 20 headings use title case
+
+    landing sentence: Angebot anfragen
+    rule of three: Das gilt für Telju Fitness, Atlantis, DHZ Fitness, gym80, Gymleco, Life Fitness, Matrix Fi
+    rule of three: Der Vergleich gilt für den B2B-Kauf durch gewerbliche Studios in Deutschland, Österreich u
+    rule of three: Am Gerät sehen Sie sich Rahmen und Schweißnähte an, dazu die Beschichtung, Führungsstangen
+    rule of three: In den Unterlagen suchen Sie die schriftliche Garantie für jedes Bauteil, die CE-Kennzeich
+    rule of three: Achten Sie bei der Garantie auf die Frist je Bauteil, denn Polster und Seile haben bei meh
+    rule of three: Manche Hersteller nennen nur den Rahmen, andere auch Schweißnähte, tragende bewegliche Tei
+    rule of three: Fünf der elf verglichenen Hersteller geben zehn Jahre oder mehr Garantie auf den Rahmen ih
+    rule of three: Atlantis gibt 10 Jahre auf Rahmen, tragende bewegliche Teile, Schweißnähte und die Gewicht
+    rule of three: Precor gibt 10 Jahre auf den Rahmen der Kraftgeräte der Serien Resolute, Discovery, Vitali
+    rule of three: DHZ Fitness gibt ebenfalls 6 Monate auf Polster, Atlantis 180 Tage und Gymleco 1 Jahr.
+
+  FAIL, 2 hard failures
+

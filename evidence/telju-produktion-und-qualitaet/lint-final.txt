@@ -1,0 +1,27 @@
+
+  DE  |  blog  |  1619 words, 141 sentences, 51 paragraphs
+  Wiener Sachtextformel: 7.6
+  sentences: mean 11.5, spread 4.1, longest 24
+
+  pass  reading level           Wiener Sachtextformel 7.6, cap 9, rewrite above 11
+  pass  sentence length         longest 24 words, cap 25, 0 over
+  pass  length variety          standard deviation 4.1, mean 11.5, longest 24
+  pass  no metronome            15 runs of three near-identical sentence lengths, budget 17
+  pass  banned fillers          0 hits
+  pass  banned words            0 hits
+  pass  banned phrases          0 hits
+  pass  banned structures       0 hits
+  pass  no em dash              0 em dashes, 0 en dashes
+  pass  no landing sentence     0 paragraphs end on 4 words or fewer
+  pass  fragment budget         0 fragments, budget 4
+  pass  no rule of three        0 three-item lists
+  pass  active voice            1 passive sentences, 1% of the text
+  pass  wh- openers             3 sentences open on a wh- word, 2%
+  pass  nominalisation          1.5 per 100 words, cap 2.0
+  pass  noun stacks             0 runs of 3+ stacked nouns
+  pass  formatting              0 curly quotes, 0 emoji or symbols
+  note  sentence case headings  4 of 13 headings use title case
+
+
+  PASS, 0 hard failures
+

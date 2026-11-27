@@ -1,0 +1,588 @@
+import { QuickPick } from "@/components/QuickPick";
+import { Refs, SourceList } from "@/components/MakerCard";
+import { fmtDate, getMakers, text } from "@/lib/makers";
+import { graph, SITE_URL } from "@/lib/schema";
+
+export const meta = {
+  slug: "gewerbliche-vs-private-fitnessgeraete",
+  title: "Gewerbliche vs. private Fitnessgeräte: Die Unterschiede",
+  headline: "Gewerbliche Fitnessgeräte und private Geräte: Die Unterschiede im Vergleich",
+  description:
+    "Gewerbliche Fitnessgeräte und Heimgeräte im Vergleich: Garantie für den Studiobetrieb, Rahmen, Steckgewicht und Service bei elf Herstellern.",
+  crumb: "Gewerbliche vs. private Fitnessgeräte",
+  published: "2026-11-26",
+  modified: "2026-11-26",
+  draft: true,
+  image: "/img/fitnessstudio-orange-plate-loaded-geraete.webp",
+  keywords: ["gewerbliche Fitnessgeräte", "Studiogeräte", "Heimgeräte", "Garantie gewerbliche Nutzung", "Rahmengarantie", "Steckgewicht"],
+  related: [
+    { slug: "profi-cardiogeraete-vergleich", title: "Profi-Cardiogeräte im Vergleich: Laufband bis Ergometer" },
+    { slug: "polster-und-bezuege-vergleich", title: "Polster für Fitnessgeräte: Bezüge und Schaum im Vergleich" },
+    { slug: "gewichtsstapel-vergleich", title: "Gewichtsstapel bei Kraftgeräten im Vergleich" },
+  ],
+};
+
+export const picks = [
+  {
+    studio: "Studio, das Garantien vorab vergleichen will",
+    need: "Veröffentlichte Rahmengarantie für gewerbliche Kraftgeräte",
+    field: "frame_warranty",
+    makers: [
+      { slug: "gymleco", note: "lebenslang auf Stahlrahmen und Schweißteile" },
+      { slug: "gym80", note: "25 Jahre auf Rahmen-Stabilität und Schweißnaht" },
+      { slug: "atlantis", note: "10 Jahre" },
+      { slug: "life-fitness", note: "10 Jahre auf alle Kraftgeräte" },
+      { slug: "precor", note: "10 Jahre auf Kraftgeräte" },
+    ],
+  },
+  {
+    studio: "Kraftstudio mit schweren Lasten",
+    need: "Hohes veröffentlichtes Steckgewicht",
+    field: "max_stack_weight",
+    makers: [
+      { slug: "technogym", note: "250 kg mit Plus-Gewichtsblock" },
+      { slug: "gym80", note: "245 kg serienmäßig an den Beinpressen" },
+      { slug: "prime-fitness", note: "229 kg an der Evolution Leg Press" },
+      { slug: "panatta", note: "200 kg Standard, 300 kg optional" },
+    ],
+  },
+  {
+    studio: "Studio, das den Service in Deutschland vorab kennen will",
+    need: "Veröffentlichter Kundendienst und Ersatzteile",
+    field: "dach_service",
+    makers: [
+      { slug: "precor", note: "eigener Kundendienst in Deutschland" },
+      { slug: "technogym", note: "über 1.500 Servicetechniker weltweit" },
+      { slug: "dhz-fitness", note: "Ersatzteile im deutschen Zentrallager" },
+      { slug: "matrix-fitness", note: "Reaktionszeitfenster von 48 Stunden" },
+    ],
+  },
+  {
+    studio: "Gründer, der als Unternehmen finanzieren will",
+    need: "Leasing direkt beim Hersteller",
+    field: "financing_leasing",
+    makers: [
+      { slug: "telju-fitness", note: "ab 10.000 €, nur für Unternehmen" },
+      { slug: "technogym", note: "Finanzierung und Leasing für Unternehmen" },
+    ],
+  },
+  {
+    studio: "Neubau mit Ausbau aus einer Hand",
+    need: "Planung bis Montage bei einem Anbieter",
+    field: "planning_turnkey",
+    makers: [
+      { slug: "telju-fitness", note: "Komplettausbau mit Boden, Spiegeln und Licht" },
+      { slug: "panatta", note: "Planung bis Installation" },
+      { slug: "technogym", note: "Projektplanung bis Inbetriebnahme" },
+    ],
+  },
+];
+
+export const warranty = [
+  { part: "Rahmen und tragende Metallstruktur", term: "6 Jahre" },
+  { part: "Gewichtsblöcke, Führungsstangen, Umlenkrollen", term: "2 Jahre" },
+  { part: "Bewegliche Teile", term: "1 Jahr" },
+  { part: "Polster, Seilzüge", term: "6 Monate" },
+  { part: "Cardio: Struktur", term: "unbegrenzt" },
+  { part: "Cardio: Laufbandmotor", term: "2 Jahre" },
+  { part: "Cardio: Bildschirme und Elektronik", term: "1 Jahr" },
+];
+
+export const cards = [
+  {
+    slug: "telju-fitness",
+    line: "Telju Fitness aus Spanien baut Kraft- und Cardiogeräte für gewerbliche Studios und verkauft sie direkt, ohne Händler.",
+    stark: ["Verkauf und Leasing nur an Unternehmen, Leasing ab 10.000 € Auftragswert", "Garantie mit Teilen, Anfahrt und Arbeitszeit, auf die Cardio-Struktur unbegrenzt"],
+    weniger: [
+      "Sie für Kraftgeräte eine Rahmengarantie über 6 Jahre suchen: Telju Fitness nennt 6 Jahre.",
+      "Sie die Geräte in wenigen Wochen brauchen: Telju Fitness nennt im Schnitt 90 Arbeitstage bis zur Übergabe.",
+    ],
+    preis: "ab 1.800 € je Gerät, genauer Preis im Angebot",
+  },
+  {
+    slug: "atlantis",
+    line: "Atlantis Strength aus Kanada baut Kraftgeräte, Bänke, Racks und Multistationen und verkauft vor allem über Händler.",
+    stark: ["10 Jahre auf Rahmen, Schweißnähte und Gewichtsscheiben des Stapels", "Steckgewichte bis 186 kg, etwa an der horizontalen Beinpresse C403"],
+    weniger: [
+      "Sie den Servicepartner in DACH vorab kennen wollen: Atlantis nennt keinen.",
+      "Sie Cardiogeräte vom selben Hersteller wollen: Atlantis führt keine.",
+    ],
+  },
+  {
+    slug: "dhz-fitness",
+    line: "DHZ Fitness aus China verkauft über die DHZ Fitness Europe GmbH Kraft-, Plate-Loaded- und Cardiogeräte von Einstiegs- bis Premiumserien.",
+    stark: ["Showroom mit über 700 m² in Berlin, Sitz in Velten", "Eigenes Serviceteam und Ersatzteile im deutschen Zentrallager"],
+    weniger: [
+      "Sie Steckgewichte über 140 kg brauchen: Das ist der höchste veröffentlichte Standardstapel.",
+      "Sie lange Fristen auf Verschleißteile erwarten: DHZ Fitness gibt 6 Monate auf Polster und 1 Jahr auf sonstige Komponenten.",
+    ],
+  },
+  {
+    slug: "gym80",
+    line: "gym80 baut seit 1980 Kraftgeräte in Gelsenkirchen und verkauft direkt und über Vertriebspartner in über 30 Ländern.",
+    stark: ["25 Jahre auf Rahmen-Stabilität und Rahmen-Schweißnaht (SYGNUM und PURE KRAFT)", "245 kg serienmäßig an den Beinpressen, 309 kg optional an der Incline Row Combo"],
+    weniger: [
+      "Sie Cardiogeräte vom selben Hersteller wollen: gym80 führt keine.",
+      "Sie eine Finanzierung direkt beim Hersteller suchen: gym80 nennt kein eigenes Angebot.",
+    ],
+  },
+  {
+    slug: "gymleco",
+    line: "Gymleco aus Schweden baut Kraftgeräte, Cardiogeräte, Racks und Freigewichte und verkauft über Vertriebspartner.",
+    stark: ["Lebenslang auf Stahlrahmen und Schweißteile, 10 Jahre auf mechanische Teile", "Kostenloses 3D-Layout, Maschinen kommen meist fertig montiert"],
+    weniger: [
+      "Sie serienmäßig Stapel über 150 kg brauchen: Größere Stapel sind optional, ein Wert ist nicht veröffentlicht.",
+      "Sie Leasing direkt vom Hersteller erwarten: Gymleco verweist Auslandskunden auf lokale Leasinggesellschaften.",
+    ],
+  },
+  {
+    slug: "life-fitness",
+    line: "Life Fitness aus den USA führt die Marken Life Fitness und Hammer Strength und trennt gewerbliche Kunden von Heimanwendern.",
+    stark: ["10 Jahre auf den Rahmen aller Kraftgeräte, gewerbliche Garantie gültig ab 1. April 2026", "Eigene Gesellschaft in Unterschleißheim, Reparaturen durch werkseitig zertifizierte Techniker"],
+    weniger: [
+      "Sie im Online-Shop bestellen wollen: Dort kaufen Heimanwender, gewerbliche Angebote kommen über Vertriebsmitarbeiter.",
+      "Sie Finanzierung oder Leasing beim Hersteller suchen: Die deutsche Website nennt kein Angebot.",
+    ],
+  },
+  {
+    slug: "matrix-fitness",
+    line: "Matrix aus Taiwan gehört zu Johnson Health Tech und verkauft Kraft- und Cardiogeräte in Deutschland über die Johnson Health Tech GmbH.",
+    stark: ["Garantie mit Verschleißteilen, Ersatzteilen, Anfahrt und Arbeitszeit", "Reaktionszeitfenster von 48 Stunden über MATRIX SERVICE DIRECT"],
+    weniger: [
+      "Sie die Rahmengarantie in Jahren vergleichen wollen: Die deutsche Website nennt keine Dauer.",
+      "Sie feste Finanzierungskonditionen vorab brauchen: Matrix nennt keine.",
+    ],
+  },
+  {
+    slug: "panatta",
+    line: "Panatta aus Italien baut nach eigenen Angaben über 300 Kraftmaschinen und verkauft über ein Agenten- und Vertriebsnetz.",
+    stark: ["200 kg Standard und 300 kg optional an der Monolith Horizontal Leg Press", "Fertigung nach EN ISO 9001 und EN ISO 14001, Planung bis Installation"],
+    weniger: [
+      "Sie eine Standardgarantie vorab schriftlich sehen wollen: Panatta verlängert nur per Servicevertrag auf bis zu 5 Jahre.",
+      "Sie Preise vor dem Gespräch vergleichen wollen: Panatta veröffentlicht keine Preisliste.",
+    ],
+  },
+  {
+    slug: "precor",
+    line: "Precor aus den USA ist eine kommerzielle Geschäftseinheit von Peloton und hat Gesellschaften in Deutschland, Österreich und der Schweiz.",
+    stark: ["10 Jahre auf den Rahmen der Kraftgeräte, 7 Jahre auf Cardio der Serien 500 bis 800", "Eigener Kundendienst und technischer Support in Deutschland"],
+    weniger: [
+      "Sie Steckgewichte über 182 kg brauchen: Das ist der höchste Gewichtsblock in den Resolute-Datenblättern.",
+      "Sie den Ausbau aus einer Hand suchen: Precor beschreibt Planungshilfen, aber keinen Komplettausbau.",
+    ],
+  },
+  {
+    slug: "prime-fitness",
+    line: "PRIME Fitness aus den USA baut Kraftgeräte mit einstellbarer Widerstandskurve und verkauft über Händler.",
+    stark: ["Steckgewicht bis 229 kg an der Evolution Leg Press", "Patentierte SmartStrength- und SmartCam-Technik"],
+    weniger: [
+      "Sie Service in DACH brauchen: PRIME nennt für diese Länder nur einen Händler in Großbritannien.",
+      "Sie Garantiebedingungen vorab kennen müssen: PRIME veröffentlicht keine für Kraftgeräte.",
+    ],
+    preis: "US-Listenpreise im US-Shop, für Europa nicht angegeben",
+  },
+  {
+    slug: "technogym",
+    line: "Technogym aus Italien verkauft gewerbliche Geräte über eigenes Vertriebspersonal und Heimgeräte über einen eigenen Online-Shop.",
+    stark: ["Über 1.500 zertifizierte Servicetechniker und Support rund um die Uhr", "Finanzierung und Leasing für Unternehmen"],
+    weniger: [
+      "Sie die Rahmengarantie für gewerbliche Geräte vorab vergleichen wollen: Technogym veröffentlicht keine.",
+      "Sie Preise vorab kennen wollen: Für gewerbliche Geräte nennt Technogym Preise auf Anfrage.",
+    ],
+  },
+];
+
+export const rows = [
+  { slug: "telju-fitness", rahmen: "6 Jahre", stapel: "160 kg", snote: "1", leasing: "Ja", heim: "Nein", hfield: "weniger_geeignet_wenn", preis: "ab 1.800 €" },
+  { slug: "atlantis", rahmen: "10 Jahre", stapel: "186 kg", leasing: "Nicht angegeben", heim: "Nicht angegeben", preis: "Auf Anfrage" },
+  { slug: "dhz-fitness", rahmen: "5 Jahre", stapel: "140 kg", leasing: "Teilweise", lnote: "3", heim: "Nicht angegeben", preis: "Auf Anfrage" },
+  { slug: "gym80", rahmen: "25 Jahre", stapel: "309 kg", snote: "2", leasing: "Nein", heim: "Nicht angegeben", preis: "Auf Anfrage" },
+  { slug: "gymleco", rahmen: "Lebenslang", stapel: "150 kg", leasing: "Nein", heim: "Nicht angegeben", preis: "Auf Anfrage" },
+  { slug: "life-fitness", rahmen: "10 Jahre", stapel: "195 kg", leasing: "Nicht angegeben", heim: "Ja", hfield: "sales_model", preis: "Auf Anfrage" },
+  { slug: "matrix-fitness", rahmen: "Nicht angegeben", stapel: "188 kg", leasing: "Teilweise", lnote: "3", heim: "Nicht angegeben", preis: "Auf Anfrage" },
+  { slug: "panatta", rahmen: "Nicht angegeben", rnote: "4", stapel: "300 kg", snote: "2", leasing: "Nicht angegeben", heim: "Nicht angegeben", preis: "Auf Anfrage" },
+  { slug: "precor", rahmen: "10 Jahre", stapel: "182 kg", leasing: "Teilweise", lnote: "3", heim: "Nicht angegeben", preis: "Auf Anfrage" },
+  { slug: "prime-fitness", rahmen: "Nicht angegeben", stapel: "229 kg", leasing: "Nicht angegeben", heim: "Nicht angegeben", preis: "Nicht angegeben", pnote: "5" },
+  { slug: "technogym", rahmen: "Nicht angegeben", stapel: "250 kg", snote: "2", leasing: "Ja", heim: "Ja", hurl: "https://www.technogym.com/de-DE/product/technogym-bike_D93TNL.html", preis: "Auf Anfrage" },
+];
+
+export const itemList = {
+  "@type": "ItemList",
+  name: "Hersteller gewerblicher Fitnessgeräte im Vergleich",
+  itemListOrder: "https://schema.org/ItemListUnordered",
+  numberOfItems: 11,
+  itemListElement: getMakers().map((m, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    url: `${SITE_URL}/gewerbliche-vs-private-fitnessgeraete#hersteller-${m.slug}`,
+    item: { "@type": "Organization", name: text(m, "name"), url: new URL(m.fields.name.sources[0]).origin },
+  })),
+};
+
+export const MakerBlock = ({ card, index }) => {
+  const m = getMakers().find((x) => x.slug === card.slug);
+  if (!m) throw new Error(`gewerblich card: no data file for "${card.slug}"`);
+  return (
+    <article className={`pc${m.isOperator ? " pc--op" : ""}`} id={`hersteller-${m.slug}`}>
+      <header className="pc__head">
+        <span className="pc__no" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+        <h3 className="pc__name">{text(m, "name")}</h3>
+        {m.isOperator && <p className="pc__fit">Betreiber dieser Website</p>}
+      </header>
+      <p className="pc__sum">{card.line} <Refs maker={m} field={["country_of_origin", "sales_model"]} /></p>
+      <dl className="pc__spec">
+        <div><dt>Rahmengarantie</dt><dd>{m.fields.frame_warranty.published ? <><span className="v">{text(m, "frame_warranty")}</span> <Refs maker={m} field="frame_warranty" /></> : <span className="v na">Nicht angegeben</span>}</dd></div>
+        <div><dt>Höchstes Steckgewicht</dt><dd><span className="v">{text(m, "max_stack_weight")}</span> <Refs maker={m} field="max_stack_weight" /></dd></div>
+        <div><dt>Service in DACH</dt><dd>{m.fields.dach_service.published ? <><span className="v">{text(m, "dach_service")}</span> <Refs maker={m} field="dach_service" /></> : <span className="v na">Nicht angegeben</span>}</dd></div>
+      </dl>
+      <div className="pc__verdict">
+        <section>
+          <h4>Stark bei:</h4>
+          <ul>{card.stark.map((s) => <li key={s}>{s}</li>)}</ul>
+        </section>
+        <section>
+          <h4>Weniger geeignet, wenn:</h4>
+          <ul>{card.weniger.map((s) => <li key={s}>{s}</li>)}</ul>
+        </section>
+      </div>
+      <p className="pc__price">
+        <span className="pc__label">Preis:</span> <strong className="v">{card.preis ?? "auf Anfrage"}</strong> <Refs maker={m} field="price_publication" />
+      </p>
+      <footer className="pc__foot">
+        <details className="pc__src">
+          <summary>Quellen <span className="v">({m.sources.length})</span>, Stand <time dateTime={m.checked}>{fmtDate(m.checked)}</time></summary>
+          <SourceList maker={m} />
+        </details>
+      </footer>
+    </article>
+  );
+};
+
+export const Cell = ({ slug, field, v, note }) => {
+  const m = getMakers().find((x) => x.slug === slug);
+  return (
+    <td data-state={v === "Nicht angegeben" ? "na" : v === "Auf Anfrage" ? "anfrage" : "value"}>
+      <span className="pt__v">{v}{note && <sup>{note}</sup>}</span> {v !== "Nicht angegeben" && <Refs maker={m} field={field} />}
+    </td>
+  );
+};
+
+export const HeimCell = ({ slug, v, hfield, hurl }) => {
+  const m = getMakers().find((x) => x.slug === slug);
+  return (
+    <td data-state={v === "Nicht angegeben" ? "na" : "value"}>
+      <span className="pt__v">{v}</span>{" "}
+      {hfield && <Refs maker={m} field={hfield} />}
+      {hurl && <span className="ref"><a href={hurl} target="_blank" rel="nofollow noopener" aria-label="Quelle Online-Shop">[Shop]</a></span>}
+    </td>
+  );
+};
+
+export const MakerName = ({ slug }) => text(getMakers().find((x) => x.slug === slug), "name");
+
+export const Src = ({ slug, field }) => <Refs maker={getMakers().find((x) => x.slug === slug)} field={field} />;
+
+export const faq = [
+  {
+    q: "Gilt die Garantie von Heimgeräten im Fitnessstudio?",
+    a: [
+      "Ob die Garantie eines Heimgeräts im Fitnessstudio gilt, regeln die Garantiebedingungen des Herstellers. Bedingungen aus einem Online-Shop für Verbraucher sind für den Heimgebrauch geschrieben, etwa die 2 Jahre Garantie auf Technogym-Produkte für zu Hause.",
+      "Fragen Sie den Hersteller schriftlich, ob die Garantie im Studiobetrieb gilt. Gewerbliche Fitnessgeräte sind für den Dauerbetrieb im Studio gebaut.",
+    ],
+  },
+  {
+    q: "Wie lange gilt die Rahmengarantie bei gewerblichen Fitnessgeräten?",
+    a: [
+      "Die Rahmengarantie für gewerbliche Kraftgeräte reicht von 5 Jahren bis lebenslang, soweit die Hersteller einen Wert nennen. Gymleco gibt lebenslang, gym80 25 Jahre, Atlantis Strength, Life Fitness und Precor je 10 Jahre.",
+      "Telju Fitness gibt 6 Jahre, DHZ Fitness 5 Jahre. Matrix, PRIME Fitness und Technogym nennen keinen Wert, Panatta bietet bis 5 Jahre per Servicevertrag.",
+    ],
+  },
+  {
+    q: "Was kosten gewerbliche Fitnessgeräte?",
+    a: [
+      "Den Preis gewerblicher Fitnessgeräte erfahren Sie im Angebot, denn keiner der elf Hersteller veröffentlicht eine Preisliste für Europa. Telju Fitness nennt für einzelne Geräte einen Einstieg ab 1.800 €, PRIME Fitness zeigt Listenpreise in US-Dollar im US-Online-Shop.",
+      "Fordern Sie für Ihre Geräteliste ein Angebot an. Fragen Sie dabei, wie lange der Preis verbindlich ist.",
+    ],
+  },
+  {
+    q: "Kann ich gewerbliche Fitnessgeräte leasen?",
+    a: [
+      "Ja, als Unternehmen können Sie gewerbliche Fitnessgeräte bei einigen Herstellern direkt leasen. Telju Fitness und Technogym veröffentlichen Leasing für Unternehmen, DHZ Fitness, Matrix und Precor erwähnen Finanzierung ohne Konditionen.",
+      "Telju Fitness verleast ab 10.000 € Auftragswert, nur an Unternehmen. Sie wählen das 50/50-Modell ohne Bonitätsprüfung oder ein Finanzierungsleasing über einen Partner.",
+    ],
+  },
+  {
+    q: "Wer repariert gewerbliche Fitnessgeräte?",
+    a: [
+      "Gewerbliche Fitnessgeräte repariert je nach Hersteller ein eigener Kundendienst oder ein Servicepartner. Precor hat einen eigenen Kundendienst in Deutschland, DHZ Fitness ein eigenes Serviceteam mit Ersatzteilen im deutschen Zentrallager.",
+      "Telju Fitness repariert in den Niederlanden, in Belgien und in den deutschen Grenzregionen zu den Niederlanden selbst, anderswo ein Servicepartner pro Region. Fragen Sie, wer in Ihre Region kommt.",
+    ],
+  },
+];
+
+export const CSS = `
+.pcs { margin: 16px 0 32px; border-top: 2px solid var(--rule); }
+.pc { padding: 20px 0 22px; border-bottom: 1px solid var(--rule); scroll-margin-top: 16px; }
+.pc__head { display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: 12px; align-items: baseline; }
+.pc__no { font-family: var(--mono); font-size: 0.8125rem; color: var(--violet); }
+.body .pc__name { margin: 0; font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); font-weight: 700; line-height: 1.15; }
+.body .pc__fit { grid-column: 2; margin: 8px 0 0; justify-self: start; padding: 3px 8px; border: 1.5px solid var(--violet);
+  font-family: var(--mono); font-size: 0.6875rem; color: var(--violet); }
+.pc--op .pc__fit { background: var(--violet); color: var(--on-ink); }
+.pc > :not(.pc__head) { margin-left: calc(3rem + 12px); }
+.body .pc__sum { margin-top: 12px; margin-bottom: 14px; max-width: var(--measure); }
+.pc__spec { margin: 0 0 16px; border-top: 1px solid var(--rule); max-width: 880px; }
+.pc__spec > div { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--hair); }
+.pc__spec dt { font-size: 0.75rem; font-weight: 500; color: var(--ink-2); padding-top: 0.2em; }
+.pc__spec dd { margin: 0; font-family: var(--mono); font-size: 0.8125rem; line-height: 1.5; overflow-wrap: anywhere; }
+.pc .na { color: var(--ink-2); }
+.pc__verdict { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; max-width: 880px; }
+.body .pc__verdict h4 { margin: 0 0 6px; font-size: 0.9375rem; font-weight: 700; }
+.pc__verdict ul { margin: 0 0 12px; padding-left: 1.1em; }
+.pc__verdict li { margin-bottom: 0.35em; font-size: 0.9375rem; line-height: 1.45; }
+.pc__verdict section:last-child li::marker { content: "– "; color: var(--ink-2); }
+.body .pc__price { margin-top: 4px; margin-bottom: 12px; font-size: 1rem; }
+.pc__label { font-weight: 700; }
+.pc__price .v { font-family: var(--mono); font-size: 0.9375rem; }
+.pc__foot { font-size: 0.8125rem; color: var(--ink-2); }
+.pc__src summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; gap: 4px; }
+.pc__src .v, .pc__src time { font-family: var(--mono); font-size: 0.75rem; }
+.ref { white-space: nowrap; font-family: var(--mono); font-size: 0.6875rem; font-weight: 400; vertical-align: 0.25em; }
+.ref a { color: var(--violet); text-decoration: none; padding: 0 1px; }
+.ref a:hover { text-decoration: underline; }
+.srcs { margin: 6px 0 4px; padding-left: 2.2em; font-family: var(--mono); font-size: 0.75rem; line-height: 1.5; }
+.srcs a { display: inline-block; padding: 4px 0; overflow-wrap: anywhere; }
+.pw { width: 100%; max-width: 520px; margin: 12px 0 24px; border-collapse: collapse; border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); font-size: 0.9375rem; }
+.pw caption { caption-side: top; text-align: left; padding: 0 0 8px; font-size: 0.8125rem; font-weight: 600; color: var(--violet); }
+.pw th, .pw td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--hair); }
+.pw td { font-family: var(--mono); font-size: 0.875rem; }
+.pt { margin: 16px 0 24px; }
+.pt__scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); background: var(--sheet); }
+.pt__t { border-collapse: separate; border-spacing: 0; min-width: 960px; width: 100%; font-size: 0.875rem; }
+.pt__t caption { caption-side: top; text-align: left; padding: 8px 0; font-size: 0.8125rem; font-weight: 600; color: var(--violet); }
+.pt__t th, .pt__t td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--hair); }
+.pt__t thead th { font-size: 0.75rem; font-weight: 600; background: var(--violet-tint); border-bottom: 1px solid var(--rule); }
+.pt__t tbody tr:last-child > * { border-bottom: 0; }
+.pt__t tbody th { font-weight: 700; min-width: 9rem; }
+.pt__t th:first-child { position: sticky; left: 0; z-index: 1; background: var(--sheet); border-right: 1px solid var(--rule); }
+.pt__t thead th:first-child { background: var(--violet-tint); z-index: 2; }
+.pt__t td { font-family: var(--mono); font-size: 0.8125rem; line-height: 1.45; }
+.pt__t td[data-state="na"] .pt__v { color: var(--ink-2); font-style: italic; }
+.pt__notes { margin-top: 12px; max-width: var(--measure); color: var(--ink-2); }
+.body .pt__notes p { margin: 0 0 0.5em; font-size: 0.875rem; }
+@media (max-width: 760px) {
+  .pc > :not(.pc__head) { margin-left: 0; }
+  .pc__spec > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .pc__verdict { grid-template-columns: minmax(0, 1fr); }
+}
+`;
+
+<style href="gewerblich-post" precedence="default">{CSS}</style>
+
+<p className="stand">Daten der Hersteller von deren Websites, Stand November 2026.</p>
+
+## Was unterscheidet gewerbliche Fitnessgeräte von privaten Geräten?
+
+Gewerbliche Fitnessgeräte unterscheiden sich von privaten Geräten durch ihren Zweck: Hersteller bauen und verkaufen sie für den Dauerbetrieb im Fitnessstudio. Private Geräte richten sich an Heimanwender und gehören nicht ins Studio. Ob ein Gerät für den Studiobetrieb gedacht ist, erkennen Sie an der Garantie für die gewerbliche Nutzung, an Rahmen und Steckgewicht und am Service. Der Vergleich richtet sich an Unternehmen, die in Deutschland, Österreich oder der Schweiz ein Studio eröffnen. Er stellt elf Hersteller gegenüber, mit Herstellerdaten vom 26.11.2026.
+
+Beim Kauf prüfen Sie drei Punkte:
+
+- Der Hersteller gibt eine Garantie für die gewerbliche Nutzung. Die Laufzeit für Rahmen und Bauteile steht schriftlich in den Bedingungen.
+- Der Hersteller veröffentlicht Rahmengarantie und Steckgewicht. Beide Werte können Sie zwischen Herstellern vergleichen.
+- Der Hersteller nennt, wer in Ihrer Region repariert, und verkauft an Unternehmen. Dann schließt Ihre Firma den Vertrag.
+
+Eine eigene Seite zeigt Ihnen, [woran Sie Profi-Fitnessgeräte erkennen](/profi-fitnessgeraete). Alle Angaben hier gelten für Geräte, die Sie in einem gewerblichen [Fitnessstudio](https://de.wikipedia.org/wiki/Fitnessstudio) aufstellen.
+
+<figure className="fig">
+  <img src="/img/fitnessstudio-orange-plate-loaded-geraete.webp" alt="Fitnessstudio mit einer Reihe orangefarbener Plate-Loaded-Geräte von Telju" width="1000" height="660" loading="lazy" decoding="async" />
+</figure>
+
+## Schnell wählen: Welche Hersteller passen zu welchem Studio?
+
+Welcher Hersteller zu Ihrem Studio passt, hängt vom Bedarf ab: Garantie, schwere Lasten, Service, Finanzierung oder Ausbau aus einer Hand. Bei der Garantie nennt Gymleco lebenslang auf Stahlrahmen und Schweißteile, gym80 25 Jahre auf Rahmen-Stabilität und Rahmen-Schweißnaht. Atlantis Strength, Life Fitness und Precor geben je 10 Jahre auf Kraftgeräte. Für schwere Lasten nennt Technogym 250 kg, gym80 245 kg serienmäßig und PRIME Fitness 229 kg. Panatta bietet 200 kg Standard und 300 kg optional.
+
+Beim Service in Deutschland hat Precor einen eigenen Kundendienst, DHZ Fitness ein Ersatzteillager in Deutschland. Matrix nennt ein Reaktionszeitfenster von 48 Stunden. Leasing für Unternehmen bieten Telju Fitness ab 10.000 € Auftragswert und Technogym. Den Ausbau aus einer Hand übernehmen Telju Fitness, Panatta und Technogym.
+
+<QuickPick rows={picks} caption="Schnell wählen: fünf Studiotypen und die Hersteller, deren veröffentlichte Werte passen" />
+
+Jede Zeile beginnt mit einem Bedarf. Dahinter stehen die Hersteller, die dazu einen passenden Wert veröffentlichen.
+
+Fangen Sie mit der Zeile an, die Ihr Studio am stärksten betrifft. Ein Kraftstudio prüft zuerst das Steckgewicht, ein Gründer mit knappem Startkapital zuerst die Finanzierung. Jeden Wert lassen Sie sich danach im Angebot bestätigen.
+
+Telju Fitness betreibt profi-fitnessgeräte.de und steht in zwei der fünf Zeilen. Die Rahmengarantie von Telju Fitness für Kraftgeräte liegt bei 6 Jahren, das höchste Steckgewicht bei 160 kg. Beide Werte liegen unter den Angaben in den ersten zwei Zeilen.
+
+## Was Telju Fitness für gewerbliche Studios bietet
+
+Telju Fitness bietet gewerblichen Studios Kraft- und Cardiogeräte direkt vom Hersteller, ohne Händler. Telju Fitness ist ein Hersteller aus Spanien, baut seit 1985 und hat zwei Werke in Alcabón und Torrijos. An Kunden in Deutschland, Österreich und der Schweiz verkauft die Telju Fitness BeNeLux B.V. mit Sitz in Moerdijk in den Niederlanden. Zum Sortiment gehören die Steckgewicht-Linien SHOCK und Heavy Lifters Line, die Plate-Loaded-Linie PEAK, die Functional-Linie Iron Captain und Cardiogeräte. Die Rahmengarantie für Kraftgeräte beträgt 6 Jahre. Leasing gibt es ab 10.000 € Auftragswert, nur für Unternehmen. Von der Auftragsbestätigung bis zur Übergabe vergehen durchschnittlich 90 Arbeitstage. Die Geräte stehen in Showrooms in Veenendaal und Dordrecht. Lieferung und Montage übernimmt Telju Fitness auch in Deutschland, Österreich und der Schweiz.
+
+### Nur für gewerbliche Betreiber
+
+Telju Fitness baut für kommerzielle Betreiber und verkauft neue Geräte. Leasing bietet Telju Fitness nur Unternehmen an. Wer hinter der Firma steht, lesen Sie unter [Über uns](/ueber-uns).
+
+### Garantie nach Bauteilen
+
+Telju Fitness gibt die Garantie getrennt nach Bauteilen an. Bei Kraftgeräten gilt sie für den Rahmen 6 Jahre, bei Cardiogeräten für die Struktur unbegrenzt. Die Garantie deckt Teile, die Anfahrt des Technikers und die Arbeitszeit.
+
+<table className="pw">
+  <caption>Garantie von Telju Fitness nach Bauteilen</caption>
+  <thead><tr><th scope="col">Bauteil</th><th scope="col">Frist</th></tr></thead>
+  <tbody>{warranty.map((w) => <tr key={w.part}><th scope="row">{w.part}</th><td>{w.term}</td></tr>)}</tbody>
+</table>
+
+### Steckgewichte
+
+Die Heavy Lifters Line hat Steckgewichte bis 160 kg, an der horizontalen Beinpresse optional 200 kg. SHOCK und Heavy Lifters Line arbeiten mit 1:1-Kraftübertragung.
+
+<figure className="fig">
+  <img src="/img/kabelzug-hack-squat-hantelbank-fitnessstudio.webp" alt="Kabelzug, Hack Squat und Hantelbank von Telju in einem hellen Fitnessstudio" width="600" height="900" loading="lazy" decoding="async" />
+</figure>
+
+### Leasing für Unternehmen
+
+Telju Fitness verleast ab 10.000 € Auftragswert, nur an Unternehmen. Im 50/50-Modell zahlen Sie 50 % an und den Rest in festen Monatsraten, ohne Bonitätsprüfung. Alternativ läuft ein Finanzierungsleasing über einen Partner.
+
+### Service in Ihrer Region
+
+In den Niederlanden, in Belgien und in den deutschen Grenzregionen zu den Niederlanden repariert Telju Fitness selbst. Anderswo arbeitet Telju Fitness mit einem Servicepartner pro Region. Für Ersatzteile nennt Telju Fitness keine feste Lieferzeit.
+
+Das Wartungspaket umfasst eine Inspektion pro Jahr, der Preis richtet sich nach Größe und Gerätezahl. Ein deutschsprachiges Team erreichen Sie telefonisch von 08:00 bis 19:00 Uhr, außer sonntags.
+
+### Lieferzeit und Ablauf
+
+Von der Auftragsbestätigung bis zur Übergabe vergehen durchschnittlich 90 Arbeitstage, Individualisierung und Montage eingeschlossen. Bis zur Übergabe trägt Telju Fitness das Transportrisiko.
+
+Eine Preisliste gibt es nicht. Einzelne Geräte kosten ab 1.800 €, den genauen Preis nennt das Angebot. Es bleibt einen Monat verbindlich.
+
+### Farben und Logo
+
+Den Rahmen gibt es in 40 RAL-Farben, die Polsterfarbe wählen Sie frei, auch mit Kontrastnähten. Ihr Logo kommt als Stickerei aufs Polster oder als Prägung oder Lasergravur an den Rahmen. Das kostet keinen Aufpreis, gilt ab einem Gerät und verlängert die Lieferzeit nicht.
+
+### Weniger geeignet, wenn
+
+- Sie ein Home-Gym oder einen privaten Trainingsraum ausstatten. Telju Fitness baut für kommerzielle Betreiber.
+- Die Geräte in wenigen Wochen stehen sollen. Die Lieferzeit liegt im Schnitt bei 90 Arbeitstagen.
+- Sie vor dem Gespräch eine Preisliste sehen wollen. Telju Fitness nennt Preise im Angebot.
+
+## Hersteller gewerblicher Fitnessgeräte im Einzelnen
+
+Der Vergleich stellt elf Hersteller gewerblicher Fitnessgeräte einzeln vor, mit Herstellerdaten vom 26.11.2026. Aus Europa kommen Telju Fitness (Spanien), gym80 (Deutschland), Gymleco (Schweden), Panatta und Technogym (beide Italien). Atlantis Strength stammt aus Kanada, DHZ Fitness aus China und Matrix aus Taiwan. Life Fitness, Precor und PRIME Fitness kommen aus den USA.
+
+Eine Preisliste für gewerbliche Geräte in Europa veröffentlicht keiner der elf. Telju Fitness nennt einen Einstiegspreis ab 1.800 € pro Gerät. PRIME Fitness zeigt Listenpreise in US-Dollar im US-Online-Shop.
+
+Zwei Hersteller trennen sichtbar zwischen Studio und Zuhause. Bei Life Fitness bestellen Heimanwender im Online-Shop, gewerbliche Kunden über Vertriebsmitarbeiter. <Src slug="life-fitness" field="sales_model" /> Technogym nennt für Produkte im Online-Shop für den Heimgebrauch 2 Jahre Garantie. <span className="ref"><a href="https://www.technogym.com/de-DE/product/technogym-bike_D93TNL.html" target="_blank" rel="nofollow noopener" aria-label="Quelle Technogym Online-Shop">[Shop]</a></span>
+
+Jede Herstellerkarte hat zwei Felder. Unter „Stark bei“ stehen nur Angaben, die der Hersteller selbst veröffentlicht. Unter „Weniger geeignet, wenn“ steht, wo eine Angabe fehlt oder nur eingeschränkt gilt.
+
+<div className="pcs">
+  {cards.map((c, i) => <MakerBlock key={c.slug} card={c} index={i} />)}
+</div>
+
+<figure className="fig">
+  <img src="/img/telju-power-rack-squat-rack.webp" alt="Telju-Power-Rack für Kniebeugen" width="700" height="467" loading="lazy" decoding="async" />
+</figure>
+
+## Übersichtstabelle: Garantie, Steckgewicht und Service
+
+Die Übersichtstabelle zeigt Garantie, Steckgewicht und Service der elf Hersteller, Stand 26.11.2026. Bei der Rahmengarantie für Kraftgeräte nennt Gymleco lebenslang und gym80 25 Jahre. Atlantis Strength, Life Fitness und Precor geben je 10 Jahre, Telju Fitness 6 Jahre und DHZ Fitness 5 Jahre. Matrix, PRIME Fitness und Technogym nennen keinen Wert. Panatta hat keine Standardgarantie und verlängert per Servicevertrag auf bis zu 5 Jahre.
+
+Beim Steckgewicht nennt gym80 309 kg optional und 245 kg serienmäßig, Panatta 300 kg optional. Technogym nennt 250 kg, PRIME Fitness 229 kg, Life Fitness 195 kg und Matrix 188 kg. Atlantis Strength kommt auf 186 kg, Precor auf 182 kg, Telju Fitness auf 160 kg, Gymleco auf 150 kg und DHZ Fitness auf 140 kg. Leasing direkt vom Hersteller veröffentlichen Telju Fitness und Technogym.
+
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: graph(itemList) }} />
+
+<div className="pt">
+  <div className="pt__scroll" tabIndex={0} role="region" aria-label="Übersichtstabelle gewerbliche Fitnessgeräte, horizontal scrollbar">
+    <table className="pt__t">
+      <caption>Gewerbliche Fitnessgeräte von elf Herstellern, Stand 26.11.2026</caption>
+      <thead>
+        <tr>
+          <th scope="col">Hersteller</th>
+          <th scope="col">Rahmengarantie Kraft</th>
+          <th scope="col">Höchstes Steckgewicht</th>
+          <th scope="col">Leasing vom Hersteller</th>
+          <th scope="col">Heimgeräte im Angebot</th>
+          <th scope="col">Preis</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r.slug}>
+            <th scope="row"><a href={`#hersteller-${r.slug}`}><MakerName slug={r.slug} /></a></th>
+            <Cell slug={r.slug} field="frame_warranty" v={r.rahmen} note={r.rnote} />
+            <Cell slug={r.slug} field="max_stack_weight" v={r.stapel} note={r.snote} />
+            <Cell slug={r.slug} field="financing_leasing" v={r.leasing} note={r.lnote} />
+            <HeimCell slug={r.slug} v={r.heim} hfield={r.hfield} hurl={r.hurl} />
+            <Cell slug={r.slug} field="price_publication" v={r.preis} note={r.pnote} />
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <div className="pt__notes">
+    <p><sup>1</sup> 200 kg optional an der horizontalen Beinpresse.</p>
+    <p><sup>2</sup> Optionaler Gewichtsblock. Serienmäßig nennen gym80 245 kg, Panatta 200 kg und Technogym 190 kg.</p>
+    <p><sup>3</sup> Der Hersteller erwähnt Finanzierung oder Leasing, nennt aber keine Konditionen.</p>
+    <p><sup>4</sup> Keine Standardgarantie, Verlängerung per Servicevertrag auf bis zu 5 Jahre.</p>
+    <p><sup>5</sup> Listenpreise in US-Dollar im US-Online-Shop, Preise für Europa nicht angegeben.</p>
+    <p>„Nicht angegeben“ heißt: Der Hersteller nennt den Wert nicht auf den geprüften Seiten seiner Website. Die Quellen jedes Werts stehen in den Klammern und auf der Karte des Herstellers.</p>
+  </div>
+</div>
+
+Fragen Sie im Angebotsgespräch nach jedem Wert, der hier fehlt. Für Laufbänder und andere Cardiogeräte gelten eigene Fristen, mehr dazu unter [Profi-Cardiogeräte im Vergleich](/profi-cardiogeraete-vergleich).
+
+Lassen Sie sich jede Garantie schriftlich geben, bevor Sie unterschreiben. Die Bedingungen sollten die Laufzeit je Bauteil nennen und den Studiobetrieb ausdrücklich abdecken.
+
+## Woran erkennen Sie, ob ein Gerät für den Studiobetrieb gebaut ist?
+
+Ob ein Gerät für den Studiobetrieb gebaut ist, erkennen Sie an den Garantiebedingungen für die gewerbliche Nutzung und an der veröffentlichten Rahmengarantie. Dazu kommen das Steckgewicht, der Service in Ihrer Region und die Frage, ob der Hersteller an Unternehmen verkauft. Ein Hersteller, der für Studios baut, schreibt in seine Garantie, dass sie für die gewerbliche Nutzung gilt. Er nennt die Rahmengarantie in Jahren und das Steckgewicht je Gerät. Für Reparaturen nennt er einen eigenen Techniker oder einen Servicepartner in Ihrer Region. Fehlt eine dieser Angaben auf der Website, fragen Sie im Angebotsgespräch danach und lassen sich die Antwort schriftlich geben. Geräte aus einem Online-Shop für den Heimgebrauch gehören nicht ins Studio.
+
+Lesen Sie zuerst, für wen die Garantie gilt. Die Garantietabellen von Life Fitness für Kraft- und Cardiogeräte gelten für Geschäfte zwischen Unternehmen, für Verbraucher folgt eine eigene Tabelle. <Src slug="life-fitness" field="frame_warranty" /> Bei Technogym nennen Produkte im Online-Shop für den Heimgebrauch 2 Jahre Garantie.
+
+Der Rahmen trägt jede Last am Gerät. Die Rahmengarantie zeigt, wie lange der Hersteller dafür einsteht. Wie Hersteller ihre [Rahmen aus Stahl](/rahmen-und-stahl-vergleich) bauen, zeigt ein eigener Vergleich.
+
+<figure className="fig">
+  <img src="/img/telju-t-bar-rudern.webp" alt="Telju-T-Bar-Rudergerät mit Plattform" width="700" height="466" loading="lazy" decoding="async" />
+</figure>
+
+Am Steckgewicht sehen Sie, ob starke Mitglieder an einem Gerät genug Last finden. Die Werte der elf Hersteller reichen von 140 kg bis 309 kg optional. Die Einzelheiten stehen unter [Stapelgewichte im Vergleich](/gewichtsstapel-vergleich).
+
+Für Polster nennen Hersteller kürzere Fristen als für den Rahmen, DHZ Fitness und Telju Fitness etwa je 6 Monate. Fragen Sie nach Material und Bezug und lesen Sie [Polster unter Dauerlast](/polster-und-bezuege-vergleich).
+
+Wenn Sie als Unternehmen kaufen, ist das kein [Verbrauchsgüterkauf](https://de.wikipedia.org/wiki/Verbrauchsg%C3%BCterkauf). Die besonderen Regeln zum Schutz von Verbrauchern gelten dann nicht für Ihren Kauf. Deshalb zählen der schriftliche Vertrag und die Garantiebedingungen umso mehr. Dieser Hinweis ersetzt keine Rechtsberatung zu Ihrem Vertrag.
+
+Prüfen Sie die CE-Kennzeichnung am Gerät und in den Unterlagen. Weitere Punkte vor der Bestellung finden Sie unter [Profigeräte kaufen](/profi-fitnessgeraete-kaufen-worauf-achten).
+
+<figure className="fig">
+  <img src="/img/telju-kickback-gesaess-geraet.webp" alt="Telju-Kickback-Gerät für das Gesäßtraining" width="700" height="467" loading="lazy" decoding="async" />
+</figure>
+
+### Fragen für jedes Angebotsgespräch
+
+Stellen Sie jedem Hersteller dieselben fünf Fragen und lassen Sie sich die Antworten schriftlich geben.
+
+1. Gilt Ihre Garantie ausdrücklich für den Studiobetrieb, und wie lange läuft sie für Rahmen, Polster, Seilzüge und bewegliche Teile?
+2. Welches Steckgewicht hat das Gerät serienmäßig, und welches gibt es optional?
+3. Wer repariert in unserer Region, und deckt die Garantie auch Anfahrt und Arbeitszeit?
+4. Verkaufen und verleasen Sie an Unternehmen, und zu welchen Bedingungen?
+5. Wie lange dauert es von der Auftragsbestätigung bis zur Übergabe, und wie lange gilt Ihr Angebot?
+
+<figure className="fig fig--narrow">
+  <img src="/img/iron-captain-bumper-plates.webp" alt="Bumper Plates der Telju-Marke Iron Captain" width="700" height="466" loading="lazy" decoding="async" />
+</figure>
+
+## Häufige Fragen zu gewerblichen Fitnessgeräten
+
+<div className="faq">
+  {faq.map((f) => (
+    <section key={f.q}>
+      <h3>{f.q}</h3>
+      {f.a.map((p) => <p key={p}>{p}</p>)}
+    </section>
+  ))}
+</div>
+
+<aside className="cta" aria-label="Angebot anfragen">
+  <p>Telju Fitness betreibt profi-fitnessgeräte.de und erstellt Ihnen auf Anfrage ein Angebot für Ihr Studio. Telju Fitness antwortet innerhalb von 24 Stunden.</p>
+  <a className="cta__btn" href="/kontakt">Angebot anfragen</a>
+</aside>
+
+<p className="tm">Alle genannten Marken und Produktnamen gehören ihren jeweiligen Inhabern und dienen hier nur dem sachlichen Vergleich. Außer mit Telju Fitness steht profi-fitnessgeräte.de mit keinem der genannten Hersteller in Verbindung.</p>
