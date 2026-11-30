@@ -32,9 +32,9 @@ const IDENTITY: Row[] = [
     label: "Inhaltlich verantwortlich (§ 18 Abs. 2 MStV)",
     value: (
       <>
-        Ben Heringhaus
+        Ben Heringhaus, Telju Fitness BeNeLux B.V.
         <br />
-        Martinus Houttuynhof 67, 2341 PP Oegstgeest, Niederlande
+        Havenkant 2, 4781 AA Moerdijk, Niederlande
       </>
     ),
   },

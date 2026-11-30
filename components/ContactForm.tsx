@@ -2,9 +2,8 @@
 
 import { useState } from "react";
 
-// Target for this site's enquiries. The orchestrator fills in the real
-// Formspree form ID here; until then submissions fail with the error state.
-const ENDPOINT = "https://formspree.io/f/PENDING";
+// Formspree endpoint for this site's enquiries.
+const ENDPOINT = "https://formspree.io/f/mnjygjdp";
 
 // Domain in Unicode form, so the inbox shows which site the lead came from.
 const MAIL_SUBJECT = "Neue Anfrage: profi-fitnessgeräte.de";
