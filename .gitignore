@@ -15,3 +15,4 @@ PRODUCT.md
 .impeccable/
 .playwright-mcp/
 AGENTS.md
+evidence/**/drafter-output.txt
