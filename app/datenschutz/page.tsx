@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
-import { Byline } from "../_components/byline";
+import { Byline, formatDate } from "../_components/byline";
 import { breadcrumbs, graph, organization } from "@/lib/schema";
+
+// Last content change of this page (git log -1 --format=%cs). Shown in the byline
+// and read by app/sitemap.ts as lastModified; update it whenever the text changes.
+const MODIFIED = "2026-11-27";
 
 export const metadata: Metadata = {
   title: "Datenschutzhinweise",
@@ -44,7 +48,7 @@ export default function DatenschutzPage() {
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: graph(breadcrumbs([{ name: "Startseite", path: "/" }, { name: "Datenschutz", path: "/datenschutz" }])) }} />
       <h1 className="lead">Datenschutzhinweise</h1>
-      <Byline author="Redaktion" date="2026-11-26" />
+      <Byline author="Redaktion" date={MODIFIED} />
 
       <div className="body">
         <p>Dieses Blatt zeigt, welche Daten beim Besuch dieser Seite anfallen und wer sie verarbeitet.</p>
@@ -163,7 +167,7 @@ export default function DatenschutzPage() {
           aber an die Behörde in Ihrem eigenen Bundesland wenden.
         </p>
         <p className="note">
-          Stand: <time dateTime="2026-11-26">26.11.2026</time>
+          Stand: <time dateTime={MODIFIED}>{formatDate(MODIFIED)}</time>
         </p>
       </section>
     </article>

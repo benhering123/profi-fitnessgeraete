@@ -1,6 +1,10 @@
 import { Byline } from "./_components/byline";
 import { breadcrumbs, graph, organization } from "@/lib/schema";
 
+// Last content change of this page (git log -1 --format=%cs). Shown in the byline
+// and read by app/sitemap.ts as lastModified; update it whenever the text changes.
+const MODIFIED = "2026-11-26";
+
 const TOPICS = [
   { topic: "Gewerblich oder Heimgebrauch", scope: "Welche Bauart ein Studio braucht und warum", status: "in Arbeit" },
   { topic: "Kennwerte", scope: "Welche technischen Angaben Sie vor dem Kauf vergleichen sollten", status: "in Arbeit" },
@@ -12,7 +16,7 @@ export default function Home() {
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: graph(organization()) }} />
       <h1 className="lead">Profi-Fitnessgeräte für Studios: Bauart, Kennwerte, Haltbarkeit</h1>
-      <Byline author="Jay Whey" date="2026-11-25" />
+      <Byline author="Jay Whey" date={MODIFIED} />
 
       <div className="body">
         <p>

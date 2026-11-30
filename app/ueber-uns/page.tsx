@@ -4,6 +4,10 @@ import * as UeberUns from "@/content/ueber-uns.mdx";
 import { Byline } from "../_components/byline";
 import { breadcrumbs, faqPage, graph, organization, person, JAY_WHEY, type Faq } from "@/lib/schema";
 
+// Last content change of this page (including content/ueber-uns.mdx) (git log -1 --format=%cs). Shown in the byline
+// and read by app/sitemap.ts as lastModified; update it whenever the text changes.
+const MODIFIED = "2026-11-30";
+
 const Content = UeberUns.default;
 const faq = (UeberUns as unknown as { faq: Faq[] }).faq;
 
@@ -46,7 +50,7 @@ export default function UeberUnsPage() {
         </ol>
       </nav>
       <h1 className="lead">Über uns: Telju Fitness, Hersteller gewerblicher Fitnessgeräte</h1>
-      <Byline author="Jay Whey" date="2026-11-26" />
+      <Byline author="Jay Whey" date={MODIFIED} />
       <div className="body about">
         <Content components={{ a: A }} />
       </div>

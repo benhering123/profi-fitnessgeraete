@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
+import { formatDate } from "@/app/_components/byline";
 import { breadcrumbs, graph, organization, person, JAY_WHEY } from "@/lib/schema";
+
+// Last content change of this page (git log -1 --format=%cs). Shown in the byline
+// and read by app/sitemap.ts as lastModified; update it whenever the text changes.
+const MODIFIED = "2026-11-26";
 
 export const metadata: Metadata = {
   title: "Jay Whey (Jan Willem van der Klis), Autor",
@@ -48,6 +53,12 @@ export default function JayWheyPage() {
         <div className="cell">
           <dt>Funktion</dt>
           <dd>CMO, Telju Fitness BeNeLux B.V.</dd>
+        </div>
+        <div className="cell">
+          <dt>Stand</dt>
+          <dd>
+            <time dateTime={MODIFIED}>{formatDate(MODIFIED)}</time>
+          </dd>
         </div>
         <div className="cell cell--wide">
           <dt>Betreiber</dt>

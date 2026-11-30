@@ -3,6 +3,10 @@ import { Byline } from "../_components/byline";
 import { ContactForm } from "@/components/ContactForm";
 import { breadcrumbs, graph, organization } from "@/lib/schema";
 
+// Last content change of this page (git log -1 --format=%cs). Shown in the byline
+// and read by app/sitemap.ts as lastModified; update it whenever the text changes.
+const MODIFIED = "2026-11-26";
+
 export const metadata: Metadata = {
   title: "Anfrage zu Kennwerten | Kontakt",
   description:
@@ -76,7 +80,7 @@ export default function KontaktPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: graph(breadcrumbs([{ name: "Startseite", path: "/" }, { name: "Kontakt", path: "/kontakt" }])) }} />
       <style>{styles}</style>
       <h1 className="lead">Anfrage zu Kennwerten</h1>
-      <Byline author="Redaktion" date="2026-11-26" />
+      <Byline author="Redaktion" date={MODIFIED} />
 
       <div className="body">
         <p>
